@@ -6,12 +6,19 @@ We shipped the [Kathmandu Fashion Week website](https://nomor.tech/work/kathmand
 
 I’m building tools for working with multiple coding agents on one project. I want to start a task on my Mac, check it from my phone and pick up where I left off without explaining the project twice.
 
-## What I fixed in [T3 Code](https://github.com/pingdotgg/t3code)
+## My work on [T3 Code](https://github.com/pingdotgg/t3code)
 
-- [Preview kept browser focus after Stop](https://github.com/pingdotgg/t3code/pull/55508). Stopping a turn during startup left a listener running. I fixed it so Stop closes that listener before the next turn starts.
-- [OpenCode forms](https://github.com/pingdotgg/t3code/pull/55518). T3 let me submit one choice when OpenCode needed two. That failed the whole turn. Submit now waits for both.
+The team merged two of my fixes.
 
-The team also fixed two Codex bugs I reported. [One stray line could interrupt every thread sharing a process](https://github.com/pingdotgg/t3code/issues/52464). [Replies could stop streaming and repeated messages could disappear](https://github.com/pingdotgg/t3code/issues/52466).
+- [Preview focus after Stop](https://github.com/pingdotgg/t3code/pull/55508). If I hit Stop while a turn was starting, the agent could keep browser focus even after the next turn ended. Stop now closes the listener.
+- [OpenCode forms](https://github.com/pingdotgg/t3code/pull/55518). A form could ask for two choices, accept one and fail the whole turn. Submit now waits for both.
+
+They also fixed four bugs I reported.
+
+- A [second approval request or question](https://github.com/pingdotgg/t3code/issues/55724) could arrive without a phone alert.
+- Switching from Battery Saver to Performance could leave [quota checks on a 15-minute timer](https://github.com/pingdotgg/t3code/issues/55726).
+- One stray line of output could [interrupt every Codex thread sharing a process](https://github.com/pingdotgg/t3code/issues/52464).
+- Codex could [stop streaming replies and drop repeated messages](https://github.com/pingdotgg/t3code/issues/52466).
 
 Most of my client work is private. My contribution graph includes work mirrored from GitLab.
 
