@@ -1,17 +1,11 @@
 # ![Anand Shah · Kathmandu, Nepal](kathmandu.svg)
 
-I run [Nomor Technology](https://nomor.tech/). We build and maintain [web and mobile apps](https://nomor.tech/work/) in Nepal.
-
 I’m building tools to run coding agents across devices. I want to start work on my Mac and pick it up on my phone without explaining the project twice.
 
-**[Work with us](https://nomor.tech/contact/)** · [Follow on X](https://x.com/Shahanandnp) · [LinkedIn](https://www.linkedin.com/in/shahanandnp/)
+[Follow on X](https://x.com/Shahanandnp) · [LinkedIn](https://www.linkedin.com/in/shahanandnp/)
 
-## What I’ve shipped
+## My work on [T3 Code](https://github.com/pingdotgg/t3code)
 
-**[Kathmandu Fashion Week](https://nomor.tech/work/kathmandu-fashion-week/)**<br>
-We built the site where models and designers apply. The organisers use it to manage each edition.
-
-**[T3 Code](https://github.com/pingdotgg/t3code)**<br>
 My first two fixes shipped in the [December 14 nightly](https://github.com/pingdotgg/t3code/releases/tag/v0.1.17-nightly.20261214.6214).
 
 - I fixed a bug that left the agent [holding browser focus](https://github.com/pingdotgg/t3code/pull/55508) if I hit Stop during startup.
@@ -44,4 +38,6 @@ One command in OpenCode wrote thousands of copies of its growing output to SQLit
 
 ---
 
-Most of my client work is private. My contribution graph includes work mirrored from GitLab.
+See what my team builds at [nomor.tech](https://nomor.tech/).
+
+My contribution graph includes work mirrored from GitLab.
