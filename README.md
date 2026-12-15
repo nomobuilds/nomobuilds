@@ -4,16 +4,22 @@ I run [Nomor Technology](https://nomor.tech/) in Kathmandu, Nepal. We build and 
 
 We shipped the [Kathmandu Fashion Week website](https://nomor.tech/work/kathmandu-fashion-week/) in under a week. Models and designers apply there, and the organisers manage each edition in one place.
 
-I’m building tools for working with multiple coding agents on one project. I want to start a task on my Mac, check it from my phone and pick up where I left off without explaining the project twice.
+I’m building tools to run several coding agents on one project. I want to start work on my Mac and pick it up on my phone without explaining the project twice.
 
 ## My work on [T3 Code](https://github.com/pingdotgg/t3code)
 
-The team merged two of my fixes.
+### Merged
 
-- [Preview focus after Stop](https://github.com/pingdotgg/t3code/pull/55508). If I hit Stop while a turn was starting, the agent could keep browser focus even after the next turn ended. Stop now closes the listener.
+- [Preview focus](https://github.com/pingdotgg/t3code/pull/55508). Hitting Stop as a turn started could leave the agent holding browser focus. Stop now releases it.
 - [OpenCode forms](https://github.com/pingdotgg/t3code/pull/55518). A form could ask for two choices, accept one and fail the whole turn. Submit now waits for both.
 
-They also fixed four bugs I reported.
+### In review
+
+- [Command output](https://github.com/pingdotgg/t3code/pull/55712). In my test, one command produced 2,187 SQLite rows. My patch saved 3 rows and replayed all 8,740 characters.
+- [MCP settings](https://github.com/pingdotgg/t3code/pull/56265). The agent could use a server I’d enabled for one project. Tools still said “Turned off”. My patch shows the project’s setting.
+- [Antigravity search](https://github.com/pingdotgg/t3code/pull/55835). Searching by command gave me `/bro`. Searching by plugin gave me `$bro`. My patch keeps `/bro` either way.
+
+### Bugs I reported and the team fixed
 
 - A [second approval request or question](https://github.com/pingdotgg/t3code/issues/55724) could arrive without a phone alert.
 - Switching from Battery Saver to Performance could leave [quota checks on a 15-minute timer](https://github.com/pingdotgg/t3code/issues/55726).
