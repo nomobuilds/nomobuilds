@@ -6,8 +6,10 @@ I’m building tools to run coding agents across devices. I want to start work o
 
 ## My work on [T3 Code](https://github.com/pingdotgg/t3code)
 
-The team has merged four of my fixes.
+The team has merged six of my fixes.
 
+- [Two links in a row](https://github.com/pingdotgg/t3code/pull/57607) · I shared a second link while I was still picking a thread for the first. The second link disappeared. Now I can accept or skip each one. [Android demo](https://github.com/pingdotgg/t3code/pull/57607#issuecomment-7779176973)
+- [The same link twice](https://github.com/pingdotgg/t3code/pull/57548) · If I dismissed the picker, the app ignored that link the next time. Now I can try again or share the same link with two different threads. [iOS demo](https://github.com/pingdotgg/t3code/pull/57548#issuecomment-7776636429)
 - [Offline chats](https://github.com/pingdotgg/t3code/pull/57474) · I queued a chat offline and simulated a failed read on restart. Sending a second chat erased the first. The mobile app now retries the read and keeps both.
 - [Agent status](https://github.com/pingdotgg/t3code/pull/57476) · A finished run could still say “Working” if the server restarted while the relay was down. The server now sends the result when it reconnects.
 
@@ -16,7 +18,6 @@ My first two fixes shipped in the [December 14 nightly](https://github.com/pingd
 ### Mobile patches up for review
 
 - [Protect drafts in other threads](https://github.com/pingdotgg/t3code/pull/57547) if I start typing before the app can load them.
-- [Let me share the same link again](https://github.com/pingdotgg/t3code/pull/57548) if I dismiss the picker or want to send it to another thread.
 - [Reopen the issue I was reading](https://github.com/pingdotgg/t3code/pull/57473) when I switch back to the Issues tab in split view on iPad.
 
 ### One command, 2,175 rows
