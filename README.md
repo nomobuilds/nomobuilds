@@ -6,33 +6,58 @@ I’m building tools to run coding agents across devices. I want to start work o
 
 ## My work on [T3 Code](https://github.com/pingdotgg/t3code)
 
-My first two fixes shipped in the [December 14 nightly](https://github.com/pingdotgg/t3code/releases/tag/v0.1.17-nightly.20261214.6214).
+The team has merged four of my fixes.
 
-- I fixed a bug that left the agent [holding browser focus](https://github.com/pingdotgg/t3code/pull/55508) if I hit Stop during startup.
-- An [OpenCode form](https://github.com/pingdotgg/t3code/pull/55518) that asks for two choices now waits for both. It used to accept one and fail the whole turn.
+- [Offline chats](https://github.com/pingdotgg/t3code/pull/57474) · I queued a chat offline and simulated a failed read on restart. Sending a second chat erased the first. The mobile app now retries the read and keeps both.
+- [Agent status](https://github.com/pingdotgg/t3code/pull/57476) · A finished run could still say “Working” if the server restarted while the relay was down. The server now sends the result when it reconnects.
 
-## What I’m testing
+My first two fixes shipped in the [December 14 nightly](https://github.com/pingdotgg/t3code/releases/tag/v0.1.17-nightly.20261214.6214). Hitting [Stop](https://github.com/pingdotgg/t3code/pull/55508) during startup now releases browser focus. [OpenCode forms](https://github.com/pingdotgg/t3code/pull/55518) that ask for two choices wait for both.
 
-One command in OpenCode wrote thousands of copies of its growing output to SQLite. I [sent a patch](https://github.com/pingdotgg/t3code/pull/55712) and [tested the follow-up](https://github.com/pingdotgg/t3code/pull/55770#issuecomment-7738534340). Across three runs on each version, the median dropped from **2,175 rows to 12**. Both kept the same last 8,000 characters.
+### Mobile patches up for review
+
+- [Protect drafts in other threads](https://github.com/pingdotgg/t3code/pull/57547) if I start typing before the app can load them.
+- [Let me share the same link again](https://github.com/pingdotgg/t3code/pull/57548) if I dismiss the picker or want to send it to another thread.
+- [Reopen the issue I was reading](https://github.com/pingdotgg/t3code/pull/57473) when I switch back to the Issues tab in split view on iPad.
+
+### One command, 2,175 rows
+
+T3 Code kept saving the entire output of an OpenCode command as it grew. I [sent a patch](https://github.com/pingdotgg/t3code/pull/55712) and [tested the follow-up](https://github.com/pingdotgg/t3code/pull/55770#issuecomment-7738534340). Across three runs per version, the median dropped from **2,175 SQLite rows to 12**. Both versions kept the same last 8,000 characters.
 
 <details>
-<summary>More patches in review and on my fork</summary>
+<summary>15 bugs I reported that other contributors fixed</summary>
 
-- [Project settings](https://github.com/pingdotgg/t3code/pull/56265) · I enabled an MCP server for one project. Tools still said “Turned off”. My patch shows the setting for that project.
-- [Antigravity search](https://github.com/pingdotgg/t3code/pull/55835) · Searching by command gave me `/bro`. Searching by plugin gave me `$bro`. My patch keeps `/bro` either way.
-- [Mobile Voice on my fork](https://github.com/nomobuilds/t3-fork/commit/8e546b2ef337d1ccdf7d31bc7d51bda2f94e0578) · The app checked every second and cancelled each 1.5-second request. I let the first one finish. In [my test](https://github.com/pingdotgg/t3code/issues/56316#issuecomment-7725448862), the screen went from “Tap to cancel” to “Ready”.
+**Mobile**
+
+- [Rotating an Android phone](https://github.com/pingdotgg/t3code/issues/57469) could leave Nitro thinking it was still on screen after I switched apps.
+- [Thread search](https://github.com/pingdotgg/t3code/issues/57416) missed older chats and ignored two-character queries.
+- A [space in a file path](https://github.com/pingdotgg/t3code/issues/56731) took PR highlighting from zero extra file reads to six in my test.
+- A [second approval request or question](https://github.com/pingdotgg/t3code/issues/55724) could arrive without a phone alert.
+
+**Web**
+
+- [Restoring a prompt in another tab](https://github.com/pingdotgg/t3code/issues/56725) could lose a screenshot that was still saving.
+- [Copy as CSV](https://github.com/pingdotgg/t3code/issues/56724) collapsed repeated spaces inside code, making different values look identical.
+- [Removing an environment](https://github.com/pingdotgg/t3code/issues/57382) left drafts and attachment data in the browser.
+- A [PR review guide](https://github.com/pingdotgg/t3code/issues/56313) could look stuck because the app kept cancelling the request that would have shown the error.
+
+**Server, Git and agents**
+
+- [Thread recovery](https://github.com/pingdotgg/t3code/issues/56312) made 64 million comparisons to filter 32,000 history items in my test.
+- A [commit signing failure](https://github.com/pingdotgg/t3code/issues/57381) during a stack rebase showed up as a merge conflict.
+- [Rewinding past `/clear`](https://github.com/pingdotgg/t3code/issues/57379) could bring back the wrong Claude session.
+- [Rolling back a task](https://github.com/pingdotgg/t3code/issues/57380) could warn me about repositories it had already restored.
+- Switching from Battery Saver to Performance could leave [quota checks on a 15-minute timer](https://github.com/pingdotgg/t3code/issues/55726).
+- One stray line of output could [interrupt every Codex thread sharing a process](https://github.com/pingdotgg/t3code/issues/52464).
+- Codex could [stop streaming replies and drop repeated messages](https://github.com/pingdotgg/t3code/issues/52466).
 
 </details>
 
 <details>
-<summary>Bugs I reported that the T3 Code team fixed</summary>
+<summary>Earlier patches and experiments on my fork</summary>
 
-- [Thread recovery](https://github.com/pingdotgg/t3code/issues/56312) made 64 million comparisons to filter 32,000 history items in my test.
-- A [PR review guide](https://github.com/pingdotgg/t3code/issues/56313) could look stuck because the app kept cancelling the request that would have shown the error.
-- A [second approval request or question](https://github.com/pingdotgg/t3code/issues/55724) could arrive without a phone alert.
-- Switching from Battery Saver to Performance could leave [quota checks on a 15-minute timer](https://github.com/pingdotgg/t3code/issues/55726).
-- One stray line of output could [interrupt every Codex thread sharing a process](https://github.com/pingdotgg/t3code/issues/52464).
-- Codex could [stop streaming replies and drop repeated messages](https://github.com/pingdotgg/t3code/issues/52466).
+- [Project settings](https://github.com/pingdotgg/t3code/pull/56265) · I enabled an MCP server for one project. Tools still said “Turned off”. My patch showed the setting for that project.
+- [Antigravity search](https://github.com/pingdotgg/t3code/pull/55835) · Searching by command gave me `/bro`. Searching by plugin gave me `$bro`. My patch kept `/bro` either way.
+- [Mobile Voice](https://github.com/nomobuilds/t3-fork/commit/8e546b2ef337d1ccdf7d31bc7d51bda2f94e0578) · The app checked every second and cancelled each 1.5-second request. I let the first one finish. In [my test](https://github.com/pingdotgg/t3code/issues/56316#issuecomment-7725448862), the screen went from “Tap to cancel” to “Ready”.
 
 </details>
 
