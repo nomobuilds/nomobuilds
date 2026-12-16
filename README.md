@@ -6,7 +6,9 @@ I’m building tools to run coding agents across devices. I want to start work o
 
 ## My work on [T3 Code](https://github.com/pingdotgg/t3code)
 
-The team has merged six of my fixes. Two nightly releases credit me for five of them.
+The team has merged seven of my fixes. Two nightly releases credit me for five of them.
+
+[Back to the same issue on iPad](https://github.com/pingdotgg/t3code/pull/57473) · Switching to Chats and back used to leave me at “Select an issue.” Now the issue I was reading stays open in split view. [iPad demo](https://github.com/pingdotgg/t3code/pull/57473#issuecomment-7784829041)
 
 [Two links in a row](https://github.com/pingdotgg/t3code/pull/57607) · I shared a second link while I was still picking a thread for the first. The second link disappeared. Now I can accept or skip each one. [Android demo](https://github.com/pingdotgg/t3code/pull/57607#issuecomment-7779176973)
 
@@ -25,8 +27,9 @@ The [December 14 nightly](https://github.com/pingdotgg/t3code/releases/tag/v0.1.
 
 ### Mobile patches up for review
 
-- [Protect drafts in other threads](https://github.com/pingdotgg/t3code/pull/57547) if I start typing before the app can load them.
-- [Reopen the issue I was reading](https://github.com/pingdotgg/t3code/pull/57473) when I switch back to the Issues tab in split view on iPad.
+- [Keep queued messages separate](https://github.com/pingdotgg/t3code/pull/57826) · I hit Save on one message and opened the next. When the upload finished, my text and file landed on the wrong message.
+- [Keep unsent PR reviews](https://github.com/pingdotgg/t3code/pull/57819) · I simulated a failed read. Saving a second review wiped my first one, right down to the line comments. My patch retries when I reopen the review.
+- [Protect drafts in other threads](https://github.com/pingdotgg/t3code/pull/57547) · If the app can’t load my saved drafts, typing in one thread shouldn’t wipe the others.
 
 ### One command, 2,175 rows
 
