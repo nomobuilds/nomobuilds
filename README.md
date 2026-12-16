@@ -6,14 +6,22 @@ I’m building tools to run coding agents across devices. I want to start work o
 
 ## My work on [T3 Code](https://github.com/pingdotgg/t3code)
 
-The team has merged six of my fixes.
+The team has merged six of my fixes. Two nightly releases credit me for five of them.
 
-- [Two links in a row](https://github.com/pingdotgg/t3code/pull/57607) · I shared a second link while I was still picking a thread for the first. The second link disappeared. Now I can accept or skip each one. [Android demo](https://github.com/pingdotgg/t3code/pull/57607#issuecomment-7779176973)
+[Two links in a row](https://github.com/pingdotgg/t3code/pull/57607) · I shared a second link while I was still picking a thread for the first. The second link disappeared. Now I can accept or skip each one. [Android demo](https://github.com/pingdotgg/t3code/pull/57607#issuecomment-7779176973)
+
+### Release credits
+
+Three of my fixes shipped in the [December 16 nightly](https://github.com/pingdotgg/t3code/releases/tag/v0.1.17-nightly.20261216.6329).
+
 - [The same link twice](https://github.com/pingdotgg/t3code/pull/57548) · If I dismissed the picker, the app ignored that link the next time. Now I can try again or share the same link with two different threads. [iOS demo](https://github.com/pingdotgg/t3code/pull/57548#issuecomment-7776636429)
 - [Offline chats](https://github.com/pingdotgg/t3code/pull/57474) · I queued a chat offline and simulated a failed read on restart. Sending a second chat erased the first. The mobile app now retries the read and keeps both.
 - [Agent status](https://github.com/pingdotgg/t3code/pull/57476) · A finished run could still say “Working” if the server restarted while the relay was down. The server now sends the result when it reconnects.
 
-My first two fixes shipped in the [December 14 nightly](https://github.com/pingdotgg/t3code/releases/tag/v0.1.17-nightly.20261214.6214). Hitting [Stop](https://github.com/pingdotgg/t3code/pull/55508) during startup now releases browser focus. [OpenCode forms](https://github.com/pingdotgg/t3code/pull/55518) that ask for two choices wait for both.
+The [December 14 nightly](https://github.com/pingdotgg/t3code/releases/tag/v0.1.17-nightly.20261214.6214) listed me under **New Contributors** for my first two fixes.
+
+- Hitting [Stop](https://github.com/pingdotgg/t3code/pull/55508) during startup now releases browser focus.
+- [OpenCode forms](https://github.com/pingdotgg/t3code/pull/55518) that ask for two choices wait for both.
 
 ### Mobile patches up for review
 
