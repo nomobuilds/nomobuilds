@@ -1,118 +1,195 @@
 # ![Anand Shah · Kathmandu, Nepal](kathmandu.svg)
 
-I’m building tools to run coding agents across devices. I want to start work on my Mac and pick it up on my phone without explaining the project twice.
+I’m Anand, an engineer, systems architect and founder of [Nomor Technology](https://nomor.tech/) in Kathmandu. I build tools for coding agents. I want to start work on my Mac, pick it up on my phone and keep going without explaining the project twice.
 
-[Follow on X](https://x.com/Shahanandnp) · [LinkedIn](https://www.linkedin.com/in/shahanandnp/)
+[Follow on X](https://x.com/Shahanandnp) · [LinkedIn](https://www.linkedin.com/in/shahanandnp/) · [Nomor](https://nomor.tech/)
 
-## I’ve started contributing to [Freefall](https://github.com/walidboulanouar/freefall)
+## [T3 Code](https://github.com/pingdotgg/t3code)
 
-I can tell Freefall what to click on my Mac. My [first PR](https://github.com/walidboulanouar/freefall/pull/1683) clears 36 type errors across Live sessions and the benchmark. I added tests for two cases I care about. When there’s no exact match, the chooser can pick a control or leave everything alone. When there’s no connection, the app reports a provider error. The PR is still a draft.
+![10 merged PRs · 5 nightly release credits · 27 other reports fixed by contributors](t3-results.svg)
 
-## My work on [T3 Code](https://github.com/pingdotgg/t3code)
-
-I’ve had [ten fixes merged](https://github.com/pingdotgg/t3code/pulls?q=is%3Apr+author%3Anomobuilds+is%3Amerged), seven of them on mobile. All ten are credited across five nightly releases. Other contributors have fixed **25 bugs I reported**, including eight from my latest SQLite benchmarks.
-
-### Two errors in 60,000 items
-
-I built a test thread with 1,000 Codex runs and put two errors in the last one. T3 Code already knew which run to check, but SQLite read all 60,000 items in the thread. When I tried an existing index on the thread and run IDs, SQLite found the same two errors after reading **60 items**.
+Seven of [my 10 fixes](https://github.com/pingdotgg/t3code/pulls?q=is%3Apr+author%3Anomobuilds+is%3Amerged) are on mobile. The team fixed 27 other [bugs I reported](https://github.com/pingdotgg/t3code/issues?q=is%3Aissue+author%3Anomobuilds).
 
 <details>
-<summary>Eight SQLite reports and the fixes they led to</summary>
+<summary><strong>10 fixes with demos · 5 nightly credits</strong></summary>
 
-I timed individual queries on synthetic data and checked that both versions returned the same results.
+The team recorded each fix before and after. The first link is my report when I filed one, followed by the merged PR and the demo.
 
-- [Previous Codex run](https://github.com/pingdotgg/t3code/issues/58303) · Looking up those two errors took 12.84 ms. With the index on thread and run, it took 0.02 ms. [Fix #58317](https://github.com/pingdotgg/t3code/pull/58317)
-- [Reconnecting to a chat](https://github.com/pingdotgg/t3code/issues/58292) · The server read 48 MiB of missed updates just to count the bytes. SQLite could give it the size of most updates directly. [Fix #58309](https://github.com/pingdotgg/t3code/pull/58309)
-- [Guest links](https://github.com/pingdotgg/t3code/issues/58298) · I tested one invite lookup against 24,000 threads. SQLite searched unrelated chats to find it. An index now points straight to the shared thread. [Fix #58310](https://github.com/pingdotgg/t3code/pull/58310)
-- [Database upgrades](https://github.com/pingdotgg/t3code/issues/58291) · Reading 60,000 messages in the order SQLite stored them cut the read step of migration 134 from 102.2 ms to 44.3 ms. [Fix #58296](https://github.com/pingdotgg/t3code/pull/58296)
-- [Worktree cleanup](https://github.com/pingdotgg/t3code/issues/58299) · Of 32,000 sessions in my test, only 12 needed checking. The safety checks now skip stopped sessions before loading their data. [Fix #58318](https://github.com/pingdotgg/t3code/pull/58318)
-- [Codex usage](https://github.com/pingdotgg/t3code/issues/58302) · SQLite scanned 80,000 events to find the service tier for four turns. The lookup now reads only run updates. [Fix #58328](https://github.com/pingdotgg/t3code/pull/58328)
-- [Background cleanup](https://github.com/pingdotgg/t3code/issues/58307) · Finding the latest event in each stream took 44 ms across a million events. My alternative took 2.36 ms but ran slower on short histories. The fix breaks the work into batches. [Fix #58334](https://github.com/pingdotgg/t3code/pull/58334)
-- [Deleting the original chat after a fork](https://github.com/pingdotgg/t3code/issues/58308) · My fork kept 599 of 600 runs. Checking just the last run for attachments cut the query from 101 ms to 3.61 ms. [Fix #58332](https://github.com/pingdotgg/t3code/pull/58332)
+**[Dec 17 · Nightly 6360](https://github.com/pingdotgg/t3code/releases/tag/v0.1.17-nightly.20261217.6360)**
+
+- Cancel an edit without a late photo turning up the next time I open the message. [#58200](https://github.com/pingdotgg/t3code/issues/58200) → [#58204](https://github.com/pingdotgg/t3code/pull/58204) · [iPhone demo](https://github.com/pingdotgg/t3code/pull/58204#issuecomment-7796191200)
+
+**[Dec 16 · Nightly 6345](https://github.com/pingdotgg/t3code/releases/tag/v0.1.17-nightly.20261216.6345)**
+
+- Finish saving a photo to message A without overwriting message B. [#57823](https://github.com/pingdotgg/t3code/issues/57823) → [#57826](https://github.com/pingdotgg/t3code/pull/57826) · [iPhone demo](https://github.com/pingdotgg/t3code/pull/57826#issuecomment-7786568111)
+- Recover my unsent PR review and line comments after a failed read. [#57817](https://github.com/pingdotgg/t3code/issues/57817) → [#57819](https://github.com/pingdotgg/t3code/pull/57819) · [Android demo](https://github.com/pingdotgg/t3code/pull/57819#issuecomment-7787514675)
+
+**[Dec 16 · Nightly 6339](https://github.com/pingdotgg/t3code/releases/tag/v0.1.17-nightly.20261216.6339)**
+
+- Switch tabs and come back to the same issue in split view. [#57473](https://github.com/pingdotgg/t3code/pull/57473) · [iPad demo](https://github.com/pingdotgg/t3code/pull/57473#issuecomment-7784829041)
+- Keep a second link I shared while I was still choosing where to send the first. [#57602](https://github.com/pingdotgg/t3code/issues/57602) → [#57607](https://github.com/pingdotgg/t3code/pull/57607) · [Android demo](https://github.com/pingdotgg/t3code/pull/57607#issuecomment-7779176973)
+
+**[Dec 16 · Nightly 6329](https://github.com/pingdotgg/t3code/releases/tag/v0.1.17-nightly.20261216.6329)**
+
+- Share the same link again after dismissing the picker. [#57546](https://github.com/pingdotgg/t3code/issues/57546) → [#57548](https://github.com/pingdotgg/t3code/pull/57548) · [iOS demo](https://github.com/pingdotgg/t3code/pull/57548#issuecomment-7776636429)
+- Queue a second offline chat after a restart without losing the first one. [#57474](https://github.com/pingdotgg/t3code/pull/57474) · [iOS demo](https://github.com/pingdotgg/t3code/pull/57474#issuecomment-7773967328)
+- Update the relay from Working to Done on restart if it missed the end of a run. [#57476](https://github.com/pingdotgg/t3code/pull/57476) · [Relay demo](https://github.com/pingdotgg/t3code/pull/57476#issuecomment-7774173385)
+
+**[Dec 14 · Nightly 6214](https://github.com/pingdotgg/t3code/releases/tag/v0.1.17-nightly.20261214.6214)** · My first two fixes landed together under **New Contributors**.
+
+- Let the browser release focus after I hit Stop during startup. [#52467](https://github.com/pingdotgg/t3code/issues/52467) → [#55508](https://github.com/pingdotgg/t3code/pull/55508) · [Stop demo](https://github.com/pingdotgg/t3code/pull/55508#issuecomment-7692503962)
+- Wait for all the required choices in an OpenCode form. [#52465](https://github.com/pingdotgg/t3code/issues/52465) → [#55518](https://github.com/pingdotgg/t3code/pull/55518) · [Form demo](https://github.com/pingdotgg/t3code/pull/55518#issuecomment-7691189479)
 
 </details>
 
-### Release credits
-
-**[December 17 · Nightly 6360](https://github.com/pingdotgg/t3code/releases/tag/v0.1.17-nightly.20261217.6360)**
-
-- [A photo that came back after Cancel](https://github.com/pingdotgg/t3code/pull/58204) · Canceling an edit while the phone was copying a photo could leave it attached the next time I opened the queued message. Now the app drops the late copy. [iPhone demo](https://github.com/pingdotgg/t3code/pull/58204#issuecomment-7796191200)
-
-**[December 16 · Nightly 6345](https://github.com/pingdotgg/t3code/releases/tag/v0.1.17-nightly.20261216.6345)**
-
-- [Queued messages](https://github.com/pingdotgg/t3code/pull/57826) · I hit Save on one message and opened the next. When the photo finished uploading, my edit landed on the wrong message. Now the second message keeps its own text and attachments. [iPhone demo](https://github.com/pingdotgg/t3code/pull/57826#issuecomment-7786568111)
-- [Unsent PR reviews](https://github.com/pingdotgg/t3code/pull/57819) · I simulated a failed read. Saving a second review wiped my first one, right down to the line comments. Now the app retries when I reopen the review. [Android demo](https://github.com/pingdotgg/t3code/pull/57819#issuecomment-7787514675)
-
-**[December 16 · Nightly 6339](https://github.com/pingdotgg/t3code/releases/tag/v0.1.17-nightly.20261216.6339)**
-
-- [Back to the same issue on iPad](https://github.com/pingdotgg/t3code/pull/57473) · Switching to Chats and back used to leave me at “Select an issue.” Now the issue I was reading stays open in split view. [iPad demo](https://github.com/pingdotgg/t3code/pull/57473#issuecomment-7784829041)
-- [Two links in a row](https://github.com/pingdotgg/t3code/pull/57607) · I shared a second link while I was still picking a thread for the first. The second link disappeared. Now I can accept or skip each one. [Android demo](https://github.com/pingdotgg/t3code/pull/57607#issuecomment-7779176973)
-
-**[December 16 · Nightly 6329](https://github.com/pingdotgg/t3code/releases/tag/v0.1.17-nightly.20261216.6329)**
-
-- [The same link twice](https://github.com/pingdotgg/t3code/pull/57548) · If I dismissed the picker, the app ignored that link the next time. Now I can try again or share the same link with two different threads. [iOS demo](https://github.com/pingdotgg/t3code/pull/57548#issuecomment-7776636429)
-- [Offline chats](https://github.com/pingdotgg/t3code/pull/57474) · I queued a chat offline and simulated a failed read on restart. Sending a second chat erased the first. The mobile app now retries the read and keeps both.
-- [Agent status](https://github.com/pingdotgg/t3code/pull/57476) · A finished run could still say “Working” if the server restarted while the relay was down. The server now sends the result when it reconnects.
-
-**[December 14 · Nightly 6214](https://github.com/pingdotgg/t3code/releases/tag/v0.1.17-nightly.20261214.6214)** · My first two fixes landed together. The team listed me under **New Contributors**.
-
-- Hitting [Stop](https://github.com/pingdotgg/t3code/pull/55508) during startup now releases browser focus.
-- [OpenCode forms](https://github.com/pingdotgg/t3code/pull/55518) that ask for two choices wait for both.
-
-### Mobile patches up for review
-
-- [Share to the right machine](https://github.com/pingdotgg/t3code/pull/58275) · With two machines paired, New Chat showed the connected one, but the link I shared went into the offline machine’s draft. My patch keeps the link with the machine on screen.
-- [Keep my settings](https://github.com/pingdotgg/t3code/pull/58208) · I changed the font size after a failed startup read. That reset my theme, language and hidden tabs. My patch reads the file again before saving.
-- [Protect drafts in other threads](https://github.com/pingdotgg/t3code/pull/57547) · If the app can’t load my saved drafts, typing in one thread shouldn’t wipe the others.
-
-I’ve also got a [fix up for review on my fork](https://github.com/nomobuilds/t3-fork/pull/1). In my test, I started editing a queued message while a photo was uploading. When the first send failed, Save picked up the wrong text. Now it keeps the words I typed in the edit.
-
-### One command, 2,175 rows
-
-T3 Code kept saving the entire output of an OpenCode command as it grew. I [sent a patch](https://github.com/pingdotgg/t3code/pull/55712) and [tested the follow-up](https://github.com/pingdotgg/t3code/pull/55770#issuecomment-7738534340). Across three runs per version, the median dropped from **2,175 SQLite rows to 12**. Both versions kept the same last 8,000 characters.
+### What I’m testing
 
 <details>
-<summary>17 more reports that led to fixes</summary>
+<summary><strong>Five benchmarks with upstream patches</strong></summary>
+
+I timed the same work two ways on synthetic data. These are warm local measurements. Each report links to a small example. The team tested the patches separately.
+
+- [Cleaning up cancelled workflows](https://github.com/pingdotgg/t3code/issues/58414) · Only five runs needed cleanup. The server loaded 5,000 inputs every 15 seconds. Filtering first cut the read from **23.92 ms to 1.14 ms**. [Patch #58434](https://github.com/pingdotgg/t3code/pull/58434)
+- [Waiting for a signal](https://github.com/pingdotgg/t3code/issues/58415) · One lookup returned 10,000 payloads to use one. I got **19.63 ms down to 0.061 ms**. The [upstream patch](https://github.com/pingdotgg/t3code/pull/58433) uses the simpler option I suggested. If we’ve skipped three signals, read at most four.
+- [Removing queued messages](https://github.com/pingdotgg/t3code/issues/58419) · After eight removals, checking recent runs first cut my test from **481,334 SQLite instructions to 1,710**. I checked the oldest-match case too. [Patch #58432](https://github.com/pingdotgg/t3code/pull/58432)
+- [Opening a side chat](https://github.com/pingdotgg/t3code/issues/58420) · With 10,000 rolled-back items in the way, an existing index cut the time to build the same 32 lines from **8.68 ms to 1.31 ms**. [Patch #58436](https://github.com/pingdotgg/t3code/pull/58436)
+- [Expiring old signals](https://github.com/pingdotgg/t3code/issues/58421) · Two indexes took the idle sweep from **9.15 ms to 0.28 ms**. They cost 1.875 MiB and slowed writes in my test. The team’s [separate benchmark](https://github.com/pingdotgg/t3code/pull/58437) measured a similar improvement in reads and more variation in writes.
+
+</details>
+
+<details>
+<summary><strong>Two ways a draft can disappear</strong></summary>
+
+**[Nitro · A photo sends, then the next draft disappears](https://github.com/pingdotgg/t3code/issues/58428)**
+
+I sent “first” with a photo, reopened the thread and typed “second” while it was still uploading. On the iPhone simulator I saw “second” reach disk. When the photo landed, “second” stayed on screen but disappeared from disk. I went back to Chats, reopened the thread and found an empty composer.
+
+**[React Native · Typing while an offline message comes back](https://github.com/pingdotgg/t3code/issues/58418)**
+
+I queued a photo offline and switched off its model. When I reconnected, the app put the message back under my draft. I typed “EXTRA INPUT” and watched those words disappear when the save finished. I delayed the upload and the first save to get that order. [Julius reproduced it in a test](https://github.com/pingdotgg/t3code/issues/58418#issuecomment-7801587649). After the report closed, I [reproduced it on an iPhone simulator](https://github.com/pingdotgg/t3code/issues/58418#issuecomment-7802218017).
+
+</details>
+
+<details>
+<summary><strong>Three mobile patches · two iPhone tests</strong></summary>
+
+- [Keep drafts in other threads](https://github.com/pingdotgg/t3code/pull/57547) · When a read failed, typing in one chat could wipe another. On an iPhone simulator I checked that the saved draft kept its text and thread mention. [Report](https://github.com/pingdotgg/t3code/issues/57544) · [Before and after](https://github.com/pingdotgg/t3code/pull/57547#issuecomment-7800996761)
+- [Keep my settings](https://github.com/pingdotgg/t3code/pull/58208) · After a failed startup read, I changed the text size. My patch kept my theme, language, queue setting and hidden tab. [Report](https://github.com/pingdotgg/t3code/issues/58205) · [Before and after](https://github.com/pingdotgg/t3code/pull/58208#issuecomment-7800867594)
+- [Share to the right machine](https://github.com/pingdotgg/t3code/pull/58275) · New Chat showed the connected machine while the link went into the offline machine’s draft. My patch keeps the link with the machine on screen. [Report](https://github.com/pingdotgg/t3code/issues/58270)
+
+</details>
+
+### Reports that led to fixes
+
+I planted two errors in the last of 1,000 simulated Codex runs. SQLite read **60,000 items** to find them. With an existing index, it read **60 items**. [My test went from 12.84 ms to 0.02 ms](https://github.com/pingdotgg/t3code/issues/58303).
+
+<details>
+<summary><strong>11 SQLite reports the team fixed</strong></summary>
+
+These are my measurements on synthetic data. The links go from each report to the team's fix. In a few cases they chose a different approach.
+
+**Finding one thing in a long history**
+
+- Look up errors in one Codex run using both the thread and run IDs. [#58303](https://github.com/pingdotgg/t3code/issues/58303) → [#58317](https://github.com/pingdotgg/t3code/pull/58317)
+- Get the latest 25 runs of a workflow without sorting its entire history. [#58297](https://github.com/pingdotgg/t3code/issues/58297) → [#58323](https://github.com/pingdotgg/t3code/pull/58323)
+- Steer an active run by looking up its attempt ID. Parsing every older run made long threads expensive. [#58305](https://github.com/pingdotgg/t3code/issues/58305) → [#58329](https://github.com/pingdotgg/t3code/pull/58329)
+- Open one guest invite without parsing the histories of 24,000 threads. [#58298](https://github.com/pingdotgg/t3code/issues/58298) → [#58310](https://github.com/pingdotgg/t3code/pull/58310)
+- Identify the service tier for four Codex turns without scanning 80,000 unrelated events. [#58302](https://github.com/pingdotgg/t3code/issues/58302) → [#58328](https://github.com/pingdotgg/t3code/pull/58328)
+
+**Reconnects, cleanup and upgrades**
+
+- The server fetched 48 MiB of missed updates just to count the bytes. SQLite can return most of the sizes directly. [#58292](https://github.com/pingdotgg/t3code/issues/58292) → [#58309](https://github.com/pingdotgg/t3code/pull/58309)
+- Only 12 of my 32,000 sessions needed a worktree safety check. The rest had stopped. [#58299](https://github.com/pingdotgg/t3code/issues/58299) → [#58318](https://github.com/pingdotgg/t3code/pull/58318)
+- Across a million events my query took 2.36 ms instead of 44 ms. It was slower on short histories. The team chose batches. [#58307](https://github.com/pingdotgg/t3code/issues/58307) → [#58334](https://github.com/pingdotgg/t3code/pull/58334)
+- A fork kept 599 of 600 runs. Checking just the leftover run for attachments cut the lookup from 101 ms to 3.61 ms. [#58308](https://github.com/pingdotgg/t3code/issues/58308) → [#58332](https://github.com/pingdotgg/t3code/pull/58332)
+- Reading 60,000 messages in storage order cut the read step of migration 134 from 102.2 ms to 44.3 ms. [#58291](https://github.com/pingdotgg/t3code/issues/58291) → [#58296](https://github.com/pingdotgg/t3code/pull/58296)
+- Skipping results already marked for display cut migration 149’s update from 1,333 ms to 684 ms on 240,000 rows. The same 300 rows changed. [#58215](https://github.com/pingdotgg/t3code/issues/58215) → [#58234](https://github.com/pingdotgg/t3code/pull/58234)
+
+</details>
+
+<details>
+<summary><strong>16 fixes on mobile, web and server</strong></summary>
 
 **Mobile**
 
 - Editing a [queued message](https://github.com/pingdotgg/t3code/issues/57415) could replace my unsent draft and send its attachments with the wrong message. [Fix](https://github.com/pingdotgg/t3code/pull/57532)
-- [Rotating an Android phone](https://github.com/pingdotgg/t3code/issues/57469) could leave Nitro thinking it was still on screen after I switched apps.
-- [Thread search](https://github.com/pingdotgg/t3code/issues/57416) missed older chats and ignored two-character queries.
-- A [space in a file path](https://github.com/pingdotgg/t3code/issues/56731) took PR highlighting from zero extra file reads to six in my test.
-- A [second approval request or question](https://github.com/pingdotgg/t3code/issues/55724) could arrive without a phone alert.
+- [Rotating an Android phone](https://github.com/pingdotgg/t3code/issues/57469) could leave Nitro thinking it was still on screen after I switched apps. [Fix](https://github.com/pingdotgg/t3code/pull/57507)
+- [Thread search](https://github.com/pingdotgg/t3code/issues/57416) missed older chats and ignored two-character queries. [Fix](https://github.com/pingdotgg/t3code/pull/57438)
+- A [space in a file path](https://github.com/pingdotgg/t3code/issues/56731) took PR highlighting from zero extra file reads to six in my test. [Fix](https://github.com/pingdotgg/t3code/pull/56747)
+- A [second approval request or question](https://github.com/pingdotgg/t3code/issues/55724) could arrive without a phone alert. [Fix](https://github.com/pingdotgg/t3code/pull/55735)
 
 **Web**
 
-- [Restoring a prompt in another tab](https://github.com/pingdotgg/t3code/issues/56725) could lose a screenshot that was still saving.
-- [Copy as CSV](https://github.com/pingdotgg/t3code/issues/56724) collapsed repeated spaces inside code, making different values look identical.
-- [Removing an environment](https://github.com/pingdotgg/t3code/issues/57382) left drafts and attachment data in the browser.
-- A [PR review guide](https://github.com/pingdotgg/t3code/issues/56313) could look stuck because the app kept cancelling the request that would have shown the error.
+- [Restoring a prompt in another tab](https://github.com/pingdotgg/t3code/issues/56725) could lose a screenshot that was still saving. [Fix](https://github.com/pingdotgg/t3code/pull/56800)
+- [Copy as CSV](https://github.com/pingdotgg/t3code/issues/56724) collapsed repeated spaces inside code, making different values look identical. [Fix](https://github.com/pingdotgg/t3code/pull/56738)
+- [Removing an environment](https://github.com/pingdotgg/t3code/issues/57382) left drafts and attachment data in the browser. [Fix](https://github.com/pingdotgg/t3code/pull/57394)
+- A [PR review guide](https://github.com/pingdotgg/t3code/issues/56313) could look stuck because the app kept cancelling the request that would have shown the error. [Fix](https://github.com/pingdotgg/t3code/pull/56334)
 
 **Server, Git and agents**
 
-- A [SQLite migration](https://github.com/pingdotgg/t3code/issues/58215) reread large tool results it had already marked for display. In one test on 240,000 synthetic rows, [skipping them](https://github.com/pingdotgg/t3code/pull/58234) cut the median update time from 1,333 ms to 684 ms. The same 300 rows changed.
-- [Thread recovery](https://github.com/pingdotgg/t3code/issues/56312) made 64 million comparisons to filter 32,000 history items in my test.
-- A [commit signing failure](https://github.com/pingdotgg/t3code/issues/57381) during a stack rebase showed up as a merge conflict.
-- [Rewinding past `/clear`](https://github.com/pingdotgg/t3code/issues/57379) could bring back the wrong Claude session.
-- [Rolling back a task](https://github.com/pingdotgg/t3code/issues/57380) could warn me about repositories it had already restored.
-- Switching from Battery Saver to Performance could leave [quota checks on a 15-minute timer](https://github.com/pingdotgg/t3code/issues/55726).
-- One stray line of output could [interrupt every Codex thread sharing a process](https://github.com/pingdotgg/t3code/issues/52464).
-- Codex could [stop streaming replies and drop repeated messages](https://github.com/pingdotgg/t3code/issues/52466).
+- [Thread recovery](https://github.com/pingdotgg/t3code/issues/56312) made 64 million comparisons to filter 32,000 history items in my test. [Fix](https://github.com/pingdotgg/t3code/pull/56326)
+- A [commit signing failure](https://github.com/pingdotgg/t3code/issues/57381) during a stack rebase showed up as a merge conflict. [Fix](https://github.com/pingdotgg/t3code/pull/57402)
+- [Rewinding past `/clear`](https://github.com/pingdotgg/t3code/issues/57379) could bring back the wrong Claude session. [Fix](https://github.com/pingdotgg/t3code/pull/57398)
+- [Rolling back a task](https://github.com/pingdotgg/t3code/issues/57380) could warn me about repositories it had already restored. [Fix](https://github.com/pingdotgg/t3code/pull/57404)
+- Switching from Battery Saver to Performance could leave [quota checks on a 15-minute timer](https://github.com/pingdotgg/t3code/issues/55726). [Fix](https://github.com/pingdotgg/t3code/pull/55738)
+- One stray line of output could [interrupt every Codex thread sharing a process](https://github.com/pingdotgg/t3code/issues/52464). [Fix](https://github.com/pingdotgg/t3code/pull/52479)
+- Codex could [stop streaming replies and drop repeated messages](https://github.com/pingdotgg/t3code/issues/52466). [Fix](https://github.com/pingdotgg/t3code/pull/52483)
+
+</details>
+
+### On my fork and upstream
+
+<details>
+<summary><strong>OpenCode and five fork experiments</strong></summary>
+
+OpenCode kept saving the full output of a command as it grew. I [sent an early patch](https://github.com/pingdotgg/t3code/pull/55712) and [tested the follow-up](https://github.com/pingdotgg/t3code/pull/55770#issuecomment-7738534340). Over three runs per version, the median fell from **2,175 SQLite rows to 12**. Both kept the same final 8,000 characters.
+
+I keep these experiments on [my fork](https://github.com/nomobuilds/t3-fork). I count the upstream fixes separately.
+
+- [Queued edits](https://github.com/nomobuilds/t3-fork/pull/1) · Keep what I typed if a separate photo send fails while I’m editing a queued message. [Reproduction](https://github.com/pingdotgg/t3code/issues/58279)
+- [Codex errors](https://github.com/nomobuilds/t3-fork/pull/2) · Read one run’s errors in order without sorting them again.
+- [Fork attachments](https://github.com/nomobuilds/t3-fork/pull/3) · Skip tool outputs outside the range a fork can release.
+- [Steering fallback](https://github.com/nomobuilds/t3-fork/pull/4) · Find the right run even if its attempt link is missing or stale.
+- [Worktree recovery](https://github.com/nomobuilds/t3-fork/pull/5) · Keep stopped sessions out of the recovery scan.
 
 </details>
 
 <details>
-<summary>Earlier patches and experiments on my fork</summary>
+<summary><strong>Other reports and earlier patches</strong></summary>
 
+**Phone and relay**
+
+- [Additional Claude accounts](https://github.com/pingdotgg/t3code/issues/57467) · I could add another account but couldn’t inspect or remove it from my phone.
+- [iOS widgets](https://github.com/pingdotgg/t3code/issues/57414) · Dropping a bad URL shifted the list, so the next update could hit the wrong counter.
+- [Busy threads](https://github.com/pingdotgg/t3code/issues/57413) · Five active threads could crowd a completion or failure alert out of the relay.
+- [Permission changes](https://github.com/pingdotgg/t3code/issues/57412) · The mode on screen could differ from the one the next turn used.
+- [iPhone alerts](https://github.com/pingdotgg/t3code/issues/52468) · I looked into what happens when a push or Live Activity update fails temporarily.
+- [Loading older chats](https://github.com/pingdotgg/t3code/issues/57468) · A hidden list could keep asking for the same page.
+
+**Earlier experiments**
+
+- [Codex events](https://github.com/pingdotgg/t3code/issues/52463) · A change in the shape of a completion or error event could leave a turn stuck.
 - [Project settings](https://github.com/pingdotgg/t3code/pull/56265) · I enabled an MCP server for one project. Tools still said “Turned off”. My patch showed the setting for that project.
 - [Antigravity search](https://github.com/pingdotgg/t3code/pull/55835) · Searching by command gave me `/bro`. Searching by plugin gave me `$bro`. My patch kept `/bro` either way.
 - [Mobile Voice](https://github.com/nomobuilds/t3-fork/commit/8e546b2ef337d1ccdf7d31bc7d51bda2f94e0578) · The app checked every second and cancelled each 1.5-second request. I let the first one finish. In [my test](https://github.com/pingdotgg/t3code/issues/56316#issuecomment-7725448862), the screen went from “Tap to cancel” to “Ready”.
 
 </details>
 
----
+## [Freefall](https://github.com/walidboulanouar/freefall)
 
-See what my team builds at [nomor.tech](https://nomor.tech/).
+If I tell an agent to click a button on my Mac and there’s no exact match, I want it to be able to leave the screen alone. That’s one of the cases I tested in [my first patch](https://github.com/walidboulanouar/freefall/pull/1683).
+
+<details>
+<summary><strong>Three patches for Freefall</strong></summary>
+
+I checked each branch against the same v0.3.0 baseline for [the typing work](https://github.com/walidboulanouar/freefall/issues/1673). These are independent mypy counts for the macOS and Linux targets.
+
+- [Live sessions and benchmarks](https://github.com/walidboulanouar/freefall/pull/1683) · **134 → 98 errors**. I tested both paths when the chooser can’t find an exact match and what happens when there’s no provider connection.
+- [Platform adapters and the CLI](https://github.com/walidboulanouar/freefall/pull/1690) · **134 → 96**. I traced how the CLI closes audio streams and handles optional platform imports.
+- [Command parsing and dispatch](https://github.com/walidboulanouar/freefall/pull/1691) · **134 → 102**. I kept coordinates, labels and task verbs distinct and added a test that preserves both backslashes in a [Windows path](https://github.com/walidboulanouar/freefall/issues/1713).
+
+</details>
+
+---
 
 My contribution graph includes work mirrored from GitLab.
