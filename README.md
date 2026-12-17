@@ -6,12 +6,68 @@ I’m Anand, an engineer, systems architect and founder of [Nomor Technology](ht
 
 ## [T3 Code](https://github.com/pingdotgg/t3code)
 
-![10 merged PRs · 5 nightly release credits · 31 other reports fixed by contributors](t3-results.svg)
+![10 merged PRs · 5 nightly release credits · 32 other reports fixed by contributors](t3-results.svg)
 
-Seven of [my 10 fixes](https://github.com/pingdotgg/t3code/pulls?q=is%3Apr+author%3Anomobuilds+is%3Amerged) are on mobile. By [Dec 17, 2026](https://github.com/pingdotgg/t3code/commit/0d349bda35beffbf85f77cd8db5772567a2d5ab6), the team had fixed 31 other [bugs I reported](https://github.com/pingdotgg/t3code/issues?q=is%3Aissue+author%3Anomobuilds).
+Seven of [my 10 merged fixes](https://github.com/pingdotgg/t3code/pulls?q=is%3Apr+author%3Anomobuilds+is%3Amerged) are on mobile. As of [Dec 17, 2026](https://github.com/pingdotgg/t3code/commit/1c54c92ad8e713c99313cb63e8a554a02a98be42), other contributors had fixed 32 of the [58 bugs I reported](https://github.com/pingdotgg/t3code/issues?q=is%3Aissue+author%3Anomobuilds).
+
+### SQLite performance
+
+I’m focusing on what gets slower as a project grows. In one test the server spent **91 ms** checking 1,024 child workflows. None had finished. I changed one index and got the same empty result in **0.72 ms**.
 
 <details>
-<summary><strong>10 fixes with demos · 5 nightly credits</strong></summary>
+<summary><strong>5 new reports with runnable examples</strong></summary>
+
+I ran the queries on synthetic databases on macOS and Linux. These are my Mac timings for the original code and a possible fix.
+
+- [Waiting for child workflows](https://github.com/pingdotgg/t3code/issues/58465) · Doubling the number of children from 512 to 1,024 quadrupled the work. Looking up each child by both parent and wait cut **5.25 million SQLite instructions to 11,271**. The wider index cost 44 KiB for 5,000 children.
+- [Loading 25 older chats](https://github.com/pingdotgg/t3code/issues/58466) · With 10,000 chats in one project, reusing the global index cut the read from **17.58 ms to 2.64 ms**. With only 25 chats in that project, it went from **0.26 ms to 0.74 ms**. I’d keep the fast path for small projects.
+- [Sending an MCP app note](https://github.com/pingdotgg/t3code/issues/58467) · Every send looked through 5,000 runs for a context reset that never happened. Indexing just the resets cut the lookup from **4.88 ms to 0.36 ms**.
+- [Keeping a deleted chat’s history for a fork](https://github.com/pingdotgg/t3code/issues/58468) · One archived fork still needed the original conversation. Starting with fork sources kept 10,000 unrelated chats out of the recursion. That cut the check from **18.55 ms to 5.51 ms**. An index brought it to **0.39 ms**.
+- [Resuming a workflow](https://github.com/pingdotgg/t3code/issues/58469) · After each wait, the server reread finished steps. Across 1,024 simulated waits, indexing running steps cut the SQL time from **68.19 ms to 9.31 ms**, including the writes.
+
+</details>
+
+<details>
+<summary><strong>5 team fixes · workflows and chat history</strong></summary>
+
+All five fixes landed on main. The links pair my measurements with the team’s patches.
+
+- [Cleaning up cancelled workflows](https://github.com/pingdotgg/t3code/issues/58414) · Only five runs needed cleanup. The server loaded 5,000 inputs every 15 seconds. Filtering in SQLite cut the read from **23.92 ms to 1.14 ms**. [Merged #58434](https://github.com/pingdotgg/t3code/pull/58434)
+- [Waiting for a signal](https://github.com/pingdotgg/t3code/issues/58415) · The server loaded 10,000 messages to return one. I measured **19.63 ms → 0.061 ms** by filtering in SQL. The team tried my simpler suggestion. After skipping three signals, read at most four. Their test went from **44.4 ms to 0.072 ms**. [Merged #58433](https://github.com/pingdotgg/t3code/pull/58433)
+- [Removing queued messages](https://github.com/pingdotgg/t3code/issues/58419) · I removed eight messages and counted **481,334 SQLite instructions** to find the right run for the sidebar. My experiment checked the nearest eight runs first and used **1,710**. The team kept one query and started the search at the nearest run. [Merged #58432](https://github.com/pingdotgg/t3code/pull/58432)
+- [Opening a side chat](https://github.com/pingdotgg/t3code/issues/58420) · With 10,000 rolled-back items in the way, using an existing index cut the time to build the same 32 lines from **8.68 ms to 1.31 ms**. [Merged #58436](https://github.com/pingdotgg/t3code/pull/58436)
+- [Expiring old signals](https://github.com/pingdotgg/t3code/issues/58421) · Two indexes took the idle sweep from **9.15 ms to 0.28 ms**. They cost 1.875 MiB and slowed writes in my test. The team saw a similar improvement in reads. Their write timings varied between runs. [Merged #58437](https://github.com/pingdotgg/t3code/pull/58437)
+
+</details>
+
+<details>
+<summary><strong>11 earlier fixes · reads and migrations</strong></summary>
+
+I planted two errors in the last of 1,000 simulated Codex runs. SQLite read **60,000 items** to find them. With an existing index, it read **60 items**. [My test went from 12.84 ms to 0.02 ms](https://github.com/pingdotgg/t3code/issues/58303).
+
+**Finding one thing in a long history**
+
+- Look up errors in one Codex run using both the thread and run IDs. [#58303](https://github.com/pingdotgg/t3code/issues/58303) → [#58317](https://github.com/pingdotgg/t3code/pull/58317)
+- Get the latest 25 runs of a workflow without sorting its entire history. [#58297](https://github.com/pingdotgg/t3code/issues/58297) → [#58323](https://github.com/pingdotgg/t3code/pull/58323)
+- Steer an active run by looking up its attempt ID. Parsing every older run made long threads expensive. [#58305](https://github.com/pingdotgg/t3code/issues/58305) → [#58329](https://github.com/pingdotgg/t3code/pull/58329)
+- Open one guest invite without parsing the histories of 24,000 threads. [#58298](https://github.com/pingdotgg/t3code/issues/58298) → [#58310](https://github.com/pingdotgg/t3code/pull/58310)
+- Identify the service tier for four Codex turns without scanning 80,000 unrelated events. [#58302](https://github.com/pingdotgg/t3code/issues/58302) → [#58328](https://github.com/pingdotgg/t3code/pull/58328)
+
+**Reconnects, cleanup and upgrades**
+
+- The server fetched 48 MiB of missed updates just to count the bytes. SQLite can return most of the sizes directly. [#58292](https://github.com/pingdotgg/t3code/issues/58292) → [#58309](https://github.com/pingdotgg/t3code/pull/58309)
+- Only 12 of my 32,000 sessions needed a worktree safety check. The rest had stopped. [#58299](https://github.com/pingdotgg/t3code/issues/58299) → [#58318](https://github.com/pingdotgg/t3code/pull/58318)
+- Across a million events my query took 2.36 ms instead of 44 ms. It was slower on short histories. The team chose batches. [#58307](https://github.com/pingdotgg/t3code/issues/58307) → [#58334](https://github.com/pingdotgg/t3code/pull/58334)
+- A fork kept 599 of 600 runs. Checking just the leftover run for attachments cut the lookup from 101 ms to 3.61 ms. [#58308](https://github.com/pingdotgg/t3code/issues/58308) → [#58332](https://github.com/pingdotgg/t3code/pull/58332)
+- Reading 60,000 messages in storage order cut the read step of migration 134 from 102.2 ms to 44.3 ms. [#58291](https://github.com/pingdotgg/t3code/issues/58291) → [#58296](https://github.com/pingdotgg/t3code/pull/58296)
+- Skipping results already marked for display cut migration 149’s update from 1,333 ms to 684 ms on 240,000 rows. The same 300 rows changed. [#58215](https://github.com/pingdotgg/t3code/issues/58215) → [#58234](https://github.com/pingdotgg/t3code/pull/58234)
+
+</details>
+
+### Mobile, web and server
+
+<details>
+<summary><strong>My 10 fixes · demos and release credits</strong></summary>
 
 The team recorded each fix before and after. The first link is my report when I filed one, followed by the merged PR and the demo.
 
@@ -42,21 +98,6 @@ The team recorded each fix before and after. The first link is my report when I 
 
 </details>
 
-### Recent tests
-
-<details>
-<summary><strong>Five benchmarks with upstream patches</strong></summary>
-
-I measured these queries on synthetic data with a warm cache. I linked my examples and the team’s own tests below.
-
-- [Cleaning up cancelled workflows](https://github.com/pingdotgg/t3code/issues/58414) · Only five runs needed cleanup. The server loaded 5,000 inputs every 15 seconds. Filtering in SQLite cut the read from **23.92 ms to 1.14 ms**. [Merged #58434](https://github.com/pingdotgg/t3code/pull/58434)
-- [Waiting for a signal](https://github.com/pingdotgg/t3code/issues/58415) · The server loaded 10,000 messages to return one. I measured **19.63 ms → 0.061 ms** by filtering in SQL. The team tried my simpler suggestion. After skipping three signals, read at most four. Their test went from **44.4 ms to 0.072 ms**. [Merged #58433](https://github.com/pingdotgg/t3code/pull/58433)
-- [Removing queued messages](https://github.com/pingdotgg/t3code/issues/58419) · I removed eight messages and counted **481,334 SQLite instructions** to find the right run for the sidebar. My experiment checked the nearest eight runs first and used **1,710**. The team kept one query and started the search at the nearest run. [Merged #58432](https://github.com/pingdotgg/t3code/pull/58432)
-- [Opening a side chat](https://github.com/pingdotgg/t3code/issues/58420) · With 10,000 rolled-back items in the way, using an existing index cut the time to build the same 32 lines from **8.68 ms to 1.31 ms**. [Patch #58436](https://github.com/pingdotgg/t3code/pull/58436)
-- [Expiring old signals](https://github.com/pingdotgg/t3code/issues/58421) · Two indexes took the idle sweep from **9.15 ms to 0.28 ms**. They cost 1.875 MiB and slowed writes in my test. The team saw a similar improvement in reads. Their write timings varied between runs. [Merged #58437](https://github.com/pingdotgg/t3code/pull/58437)
-
-</details>
-
 <details>
 <summary><strong>Two ways a draft can disappear</strong></summary>
 
@@ -76,34 +117,6 @@ I queued a photo offline and switched off its model. When I reconnected, the app
 - [Keep drafts in other threads](https://github.com/pingdotgg/t3code/pull/57547) · When a read failed, typing in one chat could wipe another. On an iPhone simulator I checked that the saved draft kept its text and thread mention. [Report](https://github.com/pingdotgg/t3code/issues/57544) · [Before and after](https://github.com/pingdotgg/t3code/pull/57547#issuecomment-7800996761)
 - [Keep my settings](https://github.com/pingdotgg/t3code/pull/58208) · After a failed startup read, I changed the text size. My patch kept my theme, language, queue setting and hidden tab. [Report](https://github.com/pingdotgg/t3code/issues/58205) · [Before and after](https://github.com/pingdotgg/t3code/pull/58208#issuecomment-7800867594)
 - [Share to the right machine](https://github.com/pingdotgg/t3code/pull/58275) · New Chat showed the connected machine while the link went into the offline machine’s draft. My patch keeps the link with the machine on screen. [Report](https://github.com/pingdotgg/t3code/issues/58270)
-
-</details>
-
-### Reports that led to fixes
-
-I planted two errors in the last of 1,000 simulated Codex runs. SQLite read **60,000 items** to find them. With an existing index, it read **60 items**. [My test went from 12.84 ms to 0.02 ms](https://github.com/pingdotgg/t3code/issues/58303).
-
-<details>
-<summary><strong>11 earlier SQLite reports the team fixed</strong></summary>
-
-These are my measurements on synthetic data. The links go from each report to the team's fix. In a few cases they chose a different approach.
-
-**Finding one thing in a long history**
-
-- Look up errors in one Codex run using both the thread and run IDs. [#58303](https://github.com/pingdotgg/t3code/issues/58303) → [#58317](https://github.com/pingdotgg/t3code/pull/58317)
-- Get the latest 25 runs of a workflow without sorting its entire history. [#58297](https://github.com/pingdotgg/t3code/issues/58297) → [#58323](https://github.com/pingdotgg/t3code/pull/58323)
-- Steer an active run by looking up its attempt ID. Parsing every older run made long threads expensive. [#58305](https://github.com/pingdotgg/t3code/issues/58305) → [#58329](https://github.com/pingdotgg/t3code/pull/58329)
-- Open one guest invite without parsing the histories of 24,000 threads. [#58298](https://github.com/pingdotgg/t3code/issues/58298) → [#58310](https://github.com/pingdotgg/t3code/pull/58310)
-- Identify the service tier for four Codex turns without scanning 80,000 unrelated events. [#58302](https://github.com/pingdotgg/t3code/issues/58302) → [#58328](https://github.com/pingdotgg/t3code/pull/58328)
-
-**Reconnects, cleanup and upgrades**
-
-- The server fetched 48 MiB of missed updates just to count the bytes. SQLite can return most of the sizes directly. [#58292](https://github.com/pingdotgg/t3code/issues/58292) → [#58309](https://github.com/pingdotgg/t3code/pull/58309)
-- Only 12 of my 32,000 sessions needed a worktree safety check. The rest had stopped. [#58299](https://github.com/pingdotgg/t3code/issues/58299) → [#58318](https://github.com/pingdotgg/t3code/pull/58318)
-- Across a million events my query took 2.36 ms instead of 44 ms. It was slower on short histories. The team chose batches. [#58307](https://github.com/pingdotgg/t3code/issues/58307) → [#58334](https://github.com/pingdotgg/t3code/pull/58334)
-- A fork kept 599 of 600 runs. Checking just the leftover run for attachments cut the lookup from 101 ms to 3.61 ms. [#58308](https://github.com/pingdotgg/t3code/issues/58308) → [#58332](https://github.com/pingdotgg/t3code/pull/58332)
-- Reading 60,000 messages in storage order cut the read step of migration 134 from 102.2 ms to 44.3 ms. [#58291](https://github.com/pingdotgg/t3code/issues/58291) → [#58296](https://github.com/pingdotgg/t3code/pull/58296)
-- Skipping results already marked for display cut migration 149’s update from 1,333 ms to 684 ms on 240,000 rows. The same 300 rows changed. [#58215](https://github.com/pingdotgg/t3code/issues/58215) → [#58234](https://github.com/pingdotgg/t3code/pull/58234)
 
 </details>
 
