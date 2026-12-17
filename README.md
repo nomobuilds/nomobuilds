@@ -6,9 +6,9 @@ I’m Anand, an engineer, systems architect and founder of [Nomor Technology](ht
 
 ## [T3 Code](https://github.com/pingdotgg/t3code)
 
-![10 merged PRs · 5 nightly release credits · 27 other reports fixed by contributors](t3-results.svg)
+![10 merged PRs · 5 nightly release credits · 31 other reports fixed by contributors](t3-results.svg)
 
-Seven of [my 10 fixes](https://github.com/pingdotgg/t3code/pulls?q=is%3Apr+author%3Anomobuilds+is%3Amerged) are on mobile. The team fixed 27 other [bugs I reported](https://github.com/pingdotgg/t3code/issues?q=is%3Aissue+author%3Anomobuilds).
+Seven of [my 10 fixes](https://github.com/pingdotgg/t3code/pulls?q=is%3Apr+author%3Anomobuilds+is%3Amerged) are on mobile. By [Dec 17, 2026](https://github.com/pingdotgg/t3code/commit/0d349bda35beffbf85f77cd8db5772567a2d5ab6), the team had fixed 31 other [bugs I reported](https://github.com/pingdotgg/t3code/issues?q=is%3Aissue+author%3Anomobuilds).
 
 <details>
 <summary><strong>10 fixes with demos · 5 nightly credits</strong></summary>
@@ -42,18 +42,18 @@ The team recorded each fix before and after. The first link is my report when I 
 
 </details>
 
-### What I’m testing
+### Recent tests
 
 <details>
 <summary><strong>Five benchmarks with upstream patches</strong></summary>
 
-I timed the same work two ways on synthetic data. These are warm local measurements. Each report links to a small example. The team tested the patches separately.
+I measured these queries on synthetic data with a warm cache. I linked my examples and the team’s own tests below.
 
-- [Cleaning up cancelled workflows](https://github.com/pingdotgg/t3code/issues/58414) · Only five runs needed cleanup. The server loaded 5,000 inputs every 15 seconds. Filtering first cut the read from **23.92 ms to 1.14 ms**. [Patch #58434](https://github.com/pingdotgg/t3code/pull/58434)
-- [Waiting for a signal](https://github.com/pingdotgg/t3code/issues/58415) · One lookup returned 10,000 payloads to use one. I got **19.63 ms down to 0.061 ms**. The [upstream patch](https://github.com/pingdotgg/t3code/pull/58433) uses the simpler option I suggested. If we’ve skipped three signals, read at most four.
-- [Removing queued messages](https://github.com/pingdotgg/t3code/issues/58419) · After eight removals, checking recent runs first cut my test from **481,334 SQLite instructions to 1,710**. I checked the oldest-match case too. [Patch #58432](https://github.com/pingdotgg/t3code/pull/58432)
-- [Opening a side chat](https://github.com/pingdotgg/t3code/issues/58420) · With 10,000 rolled-back items in the way, an existing index cut the time to build the same 32 lines from **8.68 ms to 1.31 ms**. [Patch #58436](https://github.com/pingdotgg/t3code/pull/58436)
-- [Expiring old signals](https://github.com/pingdotgg/t3code/issues/58421) · Two indexes took the idle sweep from **9.15 ms to 0.28 ms**. They cost 1.875 MiB and slowed writes in my test. The team’s [separate benchmark](https://github.com/pingdotgg/t3code/pull/58437) measured a similar improvement in reads and more variation in writes.
+- [Cleaning up cancelled workflows](https://github.com/pingdotgg/t3code/issues/58414) · Only five runs needed cleanup. The server loaded 5,000 inputs every 15 seconds. Filtering in SQLite cut the read from **23.92 ms to 1.14 ms**. [Merged #58434](https://github.com/pingdotgg/t3code/pull/58434)
+- [Waiting for a signal](https://github.com/pingdotgg/t3code/issues/58415) · The server loaded 10,000 messages to return one. I measured **19.63 ms → 0.061 ms** by filtering in SQL. The team tried my simpler suggestion. After skipping three signals, read at most four. Their test went from **44.4 ms to 0.072 ms**. [Merged #58433](https://github.com/pingdotgg/t3code/pull/58433)
+- [Removing queued messages](https://github.com/pingdotgg/t3code/issues/58419) · I removed eight messages and counted **481,334 SQLite instructions** to find the right run for the sidebar. My experiment checked the nearest eight runs first and used **1,710**. The team kept one query and started the search at the nearest run. [Merged #58432](https://github.com/pingdotgg/t3code/pull/58432)
+- [Opening a side chat](https://github.com/pingdotgg/t3code/issues/58420) · With 10,000 rolled-back items in the way, using an existing index cut the time to build the same 32 lines from **8.68 ms to 1.31 ms**. [Patch #58436](https://github.com/pingdotgg/t3code/pull/58436)
+- [Expiring old signals](https://github.com/pingdotgg/t3code/issues/58421) · Two indexes took the idle sweep from **9.15 ms to 0.28 ms**. They cost 1.875 MiB and slowed writes in my test. The team saw a similar improvement in reads. Their write timings varied between runs. [Merged #58437](https://github.com/pingdotgg/t3code/pull/58437)
 
 </details>
 
@@ -84,7 +84,7 @@ I queued a photo offline and switched off its model. When I reconnected, the app
 I planted two errors in the last of 1,000 simulated Codex runs. SQLite read **60,000 items** to find them. With an existing index, it read **60 items**. [My test went from 12.84 ms to 0.02 ms](https://github.com/pingdotgg/t3code/issues/58303).
 
 <details>
-<summary><strong>11 SQLite reports the team fixed</strong></summary>
+<summary><strong>11 earlier SQLite reports the team fixed</strong></summary>
 
 These are my measurements on synthetic data. The links go from each report to the team's fix. In a few cases they chose a different approach.
 
