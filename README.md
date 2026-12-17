@@ -4,9 +4,15 @@ I’m building tools to run coding agents across devices. I want to start work o
 
 [Follow on X](https://x.com/Shahanandnp) · [LinkedIn](https://www.linkedin.com/in/shahanandnp/)
 
+## I’ve started contributing to [Freefall](https://github.com/walidboulanouar/freefall)
+
+I can tell Freefall what to click on my Mac. My [first PR](https://github.com/walidboulanouar/freefall/pull/1683) clears 36 type errors across Live sessions and the benchmark. I added tests for two cases I care about. When there’s no exact match, the chooser can pick a control or leave everything alone. When there’s no connection, the app reports a provider error. The PR is still a draft.
+
 ## My work on [T3 Code](https://github.com/pingdotgg/t3code)
 
-I’ve had [nine fixes merged](https://github.com/pingdotgg/t3code/pulls?q=is%3Apr+author%3Anomobuilds+is%3Amerged), six of them on mobile. All nine are credited across four nightly releases.
+I’ve had [ten fixes merged](https://github.com/pingdotgg/t3code/pulls?q=is%3Apr+author%3Anomobuilds+is%3Amerged), seven of them on mobile. Nine are credited across four nightly releases.
+
+My tenth fix was for [a photo that came back after Cancel](https://github.com/pingdotgg/t3code/pull/58204). Canceling an edit while the phone was copying a photo could leave it attached the next time I opened the queued message. Now the app drops the late copy. [iPhone demo](https://github.com/pingdotgg/t3code/pull/58204#issuecomment-7796191200)
 
 ### Release credits
 
@@ -33,19 +39,22 @@ I’ve had [nine fixes merged](https://github.com/pingdotgg/t3code/pulls?q=is%3A
 
 ### Mobile patches up for review
 
+- [Share to the right machine](https://github.com/pingdotgg/t3code/pull/58275) · With two machines paired, New Chat showed the connected one, but the link I shared went into the offline machine’s draft. My patch keeps the link with the machine on screen.
 - [Keep my settings](https://github.com/pingdotgg/t3code/pull/58208) · I changed the font size after a failed startup read. That reset my theme, language and hidden tabs. My patch reads the file again before saving.
-- [Leave canceled photos out](https://github.com/pingdotgg/t3code/pull/58204) · I canceled an edit while a photo was copying. When I reopened the message, the photo started uploading anyway. My patch drops that late copy.
 - [Protect drafts in other threads](https://github.com/pingdotgg/t3code/pull/57547) · If the app can’t load my saved drafts, typing in one thread shouldn’t wipe the others.
+
+I’ve also got a [fix up for review on my fork](https://github.com/nomobuilds/t3-fork/pull/1). In my test, I started editing a queued message while a photo was uploading. When the first send failed, Save picked up the wrong text. Now it keeps the words I typed in the edit.
 
 ### One command, 2,175 rows
 
 T3 Code kept saving the entire output of an OpenCode command as it grew. I [sent a patch](https://github.com/pingdotgg/t3code/pull/55712) and [tested the follow-up](https://github.com/pingdotgg/t3code/pull/55770#issuecomment-7738534340). Across three runs per version, the median dropped from **2,175 SQLite rows to 12**. Both versions kept the same last 8,000 characters.
 
 <details>
-<summary>15 bugs I reported that other contributors fixed</summary>
+<summary>17 bugs I reported that other contributors fixed</summary>
 
 **Mobile**
 
+- Editing a [queued message](https://github.com/pingdotgg/t3code/issues/57415) could replace my unsent draft and send its attachments with the wrong message. [Fix](https://github.com/pingdotgg/t3code/pull/57532)
 - [Rotating an Android phone](https://github.com/pingdotgg/t3code/issues/57469) could leave Nitro thinking it was still on screen after I switched apps.
 - [Thread search](https://github.com/pingdotgg/t3code/issues/57416) missed older chats and ignored two-character queries.
 - A [space in a file path](https://github.com/pingdotgg/t3code/issues/56731) took PR highlighting from zero extra file reads to six in my test.
@@ -60,6 +69,7 @@ T3 Code kept saving the entire output of an OpenCode command as it grew. I [sent
 
 **Server, Git and agents**
 
+- A [SQLite migration](https://github.com/pingdotgg/t3code/issues/58215) reread large tool results it had already marked for display. In one test on 240,000 synthetic rows, [skipping them](https://github.com/pingdotgg/t3code/pull/58234) cut the median update time from 1,333 ms to 684 ms. The same 300 rows changed.
 - [Thread recovery](https://github.com/pingdotgg/t3code/issues/56312) made 64 million comparisons to filter 32,000 history items in my test.
 - A [commit signing failure](https://github.com/pingdotgg/t3code/issues/57381) during a stack rebase showed up as a merge conflict.
 - [Rewinding past `/clear`](https://github.com/pingdotgg/t3code/issues/57379) could bring back the wrong Claude session.
