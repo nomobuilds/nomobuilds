@@ -6,24 +6,37 @@ I’m Anand, an engineer, systems architect and founder of [Nomor Technology](ht
 
 ## [T3 Code](https://github.com/pingdotgg/t3code)
 
-![10 merged PRs · 5 nightly release credits · 32 other reports fixed by contributors](t3-results.svg)
+![10 merged PRs · 5 nightly release credits · 34 other reports fixed by contributors](t3-results.svg)
 
-Seven of [my 10 merged fixes](https://github.com/pingdotgg/t3code/pulls?q=is%3Apr+author%3Anomobuilds+is%3Amerged) are on mobile. As of [Dec 17, 2026](https://github.com/pingdotgg/t3code/commit/1c54c92ad8e713c99313cb63e8a554a02a98be42), other contributors had fixed 32 of the [58 bugs I reported](https://github.com/pingdotgg/t3code/issues?q=is%3Aissue+author%3Anomobuilds).
+Seven of [my 10 merged fixes](https://github.com/pingdotgg/t3code/pulls?q=is%3Apr+author%3Anomobuilds+is%3Amerged) are on mobile. As of [Dec 17, 2026](https://github.com/pingdotgg/t3code/commit/2bb955a9f137a7c5bb2783cfdb2fc8e720ffe404), other contributors had fixed 34 of the [58 bugs I reported](https://github.com/pingdotgg/t3code/issues?q=is%3Aissue+author%3Anomobuilds).
 
 ### SQLite performance
 
-I’m focusing on what gets slower as a project grows. In one test the server spent **91 ms** checking 1,024 child workflows. None had finished. I changed one index and got the same empty result in **0.72 ms**.
+T3 checks child workflows every 15 seconds. With 1,024 running, it took **91.14 ms** to find that none had finished. Indexing each child by parent and wait cut my test to **0.72 ms**.
+
+![My synthetic benchmarks in milliseconds per server call, original to trial. Child checks 91.14 to 0.72, older chats 17.58 to 2.64, MCP notes 4.88 to 0.36, fork checks 18.55 to 0.39, workflow resume 0.99 to 0.14.](t3-sqlite.svg)
 
 <details>
-<summary><strong>5 new reports with runnable examples</strong></summary>
+<summary><strong>Context</strong> · My setup and the tradeoffs</summary>
 
-I ran the queries on synthetic databases on macOS and Linux. These are my Mac timings for the original code and a possible fix.
+**The small project was slower.** I asked for 25 older chats. When one project owned all 10,000 chats, using the global index cut the read from **17.58 ms to 2.64 ms**. When the project owned just 25, the same change slowed it from **0.26 ms to 0.74 ms**. [Julius’s patch](https://github.com/pingdotgg/t3code/pull/58487) uses an index that starts with the project ID.
 
-- [Waiting for child workflows](https://github.com/pingdotgg/t3code/issues/58465) · Doubling the number of children from 512 to 1,024 quadrupled the work. Looking up each child by both parent and wait cut **5.25 million SQLite instructions to 11,271**. The wider index cost 44 KiB for 5,000 children.
-- [Loading 25 older chats](https://github.com/pingdotgg/t3code/issues/58466) · With 10,000 chats in one project, reusing the global index cut the read from **17.58 ms to 2.64 ms**. With only 25 chats in that project, it went from **0.26 ms to 0.74 ms**. I’d keep the fast path for small projects.
-- [Sending an MCP app note](https://github.com/pingdotgg/t3code/issues/58467) · Every send looked through 5,000 runs for a context reset that never happened. Indexing just the resets cut the lookup from **4.88 ms to 0.36 ms**.
-- [Keeping a deleted chat’s history for a fork](https://github.com/pingdotgg/t3code/issues/58468) · One archived fork still needed the original conversation. Starting with fork sources kept 10,000 unrelated chats out of the recursion. That cut the check from **18.55 ms to 5.51 ms**. An index brought it to **0.39 ms**.
-- [Resuming a workflow](https://github.com/pingdotgg/t3code/issues/58469) · After each wait, the server reread finished steps. Across 1,024 simulated waits, indexing running steps cut the SQL time from **68.19 ms to 9.31 ms**, including the writes.
+**Writes count too.** The wider workflow index took another 44 KiB for 5,000 children. Inserting 500 children took 4.99 ms, up from 4.63 ms. The index for resuming workflows paid off even with writes included. I timed 1,024 waits at **68.19 ms before and 9.31 ms after**.
+
+**How to read the chart.** I timed calls to the SQLite worker in [T3 Code at 0761a25](https://github.com/pingdotgg/t3code/commit/0761a2508d57bf4d1af97be5c8ecc43a7d6cea60) on an M4 Pro with synthetic data. I took the median of 17 paired runs after three warmups and calculated speedups before rounding. I compared 1,851 pairs of query results on macOS and repeated those checks on Linux. These timings exclude the network and screen rendering.
+
+</details>
+
+<details>
+<summary><strong>5 reports</strong> · 5 PRs · 1 merged</summary>
+
+Each report includes a small example you can run. The chart shows my experiments. The PRs show what the T3 team changed.
+
+- **[Child checks](https://github.com/pingdotgg/t3code/issues/58465)** · Doubling the number of children quadrupled the work because each wait checked every sibling. Matching on both parent and wait cut the work from 5.25 million SQLite instructions to 11,271. [Open #58485](https://github.com/pingdotgg/t3code/pull/58485)
+- **[Older chats](https://github.com/pingdotgg/t3code/issues/58466)** · The server parsed a whole project to return 25 chats. Julius indexed the fields used by the project filter. [Open #58487](https://github.com/pingdotgg/t3code/pull/58487)
+- **[MCP notes](https://github.com/pingdotgg/t3code/issues/58467)** · One app note made every send search 5,000 runs for a `/clear` that never happened. Indexing only the resets cut the lookup to 0.36 ms. [Open #58483](https://github.com/pingdotgg/t3code/pull/58483)
+- **[Fork checks](https://github.com/pingdotgg/t3code/issues/58468)** · An archived fork still needed a deleted chat. Starting from fork sources kept 10,000 unrelated chats out of the search. The query alone took 5.51 ms. An index brought it to 0.39 ms. [Open #58492](https://github.com/pingdotgg/t3code/pull/58492)
+- **[Workflow resume](https://github.com/pingdotgg/t3code/issues/58469)** · The server reread 5,000 finished steps to find one active timer. The fix indexes only running steps. In the team’s separate Linux test, a resume went from **0.512 ms to 0.027 ms**. [Merged #58476](https://github.com/pingdotgg/t3code/pull/58476)
 
 </details>
 
@@ -103,7 +116,7 @@ The team recorded each fix before and after. The first link is my report when I 
 
 **[Nitro · A photo sends, then the next draft disappears](https://github.com/pingdotgg/t3code/issues/58428)**
 
-I sent “first” with a photo, reopened the thread and typed “second” while it was still uploading. On the iPhone simulator I saw “second” reach disk. When the photo landed, “second” stayed on screen but disappeared from disk. I went back to Chats, reopened the thread and found an empty composer.
+I sent “first” with a photo, reopened the thread and typed “second” while it was still uploading. On the iPhone simulator I saw “second” reach disk. When the photo landed, “second” stayed on screen but disappeared from disk. I went back to Chats, reopened the thread and found an empty composer. [Julius’s fix](https://github.com/pingdotgg/t3code/pull/58446) keeps the newer draft when the upload finishes.
 
 **[React Native · Typing while an offline message comes back](https://github.com/pingdotgg/t3code/issues/58418)**
 
