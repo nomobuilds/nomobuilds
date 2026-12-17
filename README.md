@@ -6,29 +6,35 @@ I’m building tools to run coding agents across devices. I want to start work o
 
 ## My work on [T3 Code](https://github.com/pingdotgg/t3code)
 
-The team has merged seven of my fixes. Two nightly releases credit me for five of them.
-
-[Back to the same issue on iPad](https://github.com/pingdotgg/t3code/pull/57473) · Switching to Chats and back used to leave me at “Select an issue.” Now the issue I was reading stays open in split view. [iPad demo](https://github.com/pingdotgg/t3code/pull/57473#issuecomment-7784829041)
-
-[Two links in a row](https://github.com/pingdotgg/t3code/pull/57607) · I shared a second link while I was still picking a thread for the first. The second link disappeared. Now I can accept or skip each one. [Android demo](https://github.com/pingdotgg/t3code/pull/57607#issuecomment-7779176973)
+I’ve had [nine fixes merged](https://github.com/pingdotgg/t3code/pulls?q=is%3Apr+author%3Anomobuilds+is%3Amerged), six of them on mobile. All nine are credited across four nightly releases.
 
 ### Release credits
 
-Three of my fixes shipped in the [December 16 nightly](https://github.com/pingdotgg/t3code/releases/tag/v0.1.17-nightly.20261216.6329).
+**[December 16 · Nightly 6345](https://github.com/pingdotgg/t3code/releases/tag/v0.1.17-nightly.20261216.6345)**
+
+- [Queued messages](https://github.com/pingdotgg/t3code/pull/57826) · I hit Save on one message and opened the next. When the photo finished uploading, my edit landed on the wrong message. Now the second message keeps its own text and attachments. [iPhone demo](https://github.com/pingdotgg/t3code/pull/57826#issuecomment-7786568111)
+- [Unsent PR reviews](https://github.com/pingdotgg/t3code/pull/57819) · I simulated a failed read. Saving a second review wiped my first one, right down to the line comments. Now the app retries when I reopen the review. [Android demo](https://github.com/pingdotgg/t3code/pull/57819#issuecomment-7787514675)
+
+**[December 16 · Nightly 6339](https://github.com/pingdotgg/t3code/releases/tag/v0.1.17-nightly.20261216.6339)**
+
+- [Back to the same issue on iPad](https://github.com/pingdotgg/t3code/pull/57473) · Switching to Chats and back used to leave me at “Select an issue.” Now the issue I was reading stays open in split view. [iPad demo](https://github.com/pingdotgg/t3code/pull/57473#issuecomment-7784829041)
+- [Two links in a row](https://github.com/pingdotgg/t3code/pull/57607) · I shared a second link while I was still picking a thread for the first. The second link disappeared. Now I can accept or skip each one. [Android demo](https://github.com/pingdotgg/t3code/pull/57607#issuecomment-7779176973)
+
+**[December 16 · Nightly 6329](https://github.com/pingdotgg/t3code/releases/tag/v0.1.17-nightly.20261216.6329)**
 
 - [The same link twice](https://github.com/pingdotgg/t3code/pull/57548) · If I dismissed the picker, the app ignored that link the next time. Now I can try again or share the same link with two different threads. [iOS demo](https://github.com/pingdotgg/t3code/pull/57548#issuecomment-7776636429)
 - [Offline chats](https://github.com/pingdotgg/t3code/pull/57474) · I queued a chat offline and simulated a failed read on restart. Sending a second chat erased the first. The mobile app now retries the read and keeps both.
 - [Agent status](https://github.com/pingdotgg/t3code/pull/57476) · A finished run could still say “Working” if the server restarted while the relay was down. The server now sends the result when it reconnects.
 
-The [December 14 nightly](https://github.com/pingdotgg/t3code/releases/tag/v0.1.17-nightly.20261214.6214) listed me under **New Contributors** for my first two fixes.
+**[December 14 · Nightly 6214](https://github.com/pingdotgg/t3code/releases/tag/v0.1.17-nightly.20261214.6214)** · My first two fixes landed together. The team listed me under **New Contributors**.
 
 - Hitting [Stop](https://github.com/pingdotgg/t3code/pull/55508) during startup now releases browser focus.
 - [OpenCode forms](https://github.com/pingdotgg/t3code/pull/55518) that ask for two choices wait for both.
 
 ### Mobile patches up for review
 
-- [Keep queued messages separate](https://github.com/pingdotgg/t3code/pull/57826) · I hit Save on one message and opened the next. When the upload finished, my text and file landed on the wrong message.
-- [Keep unsent PR reviews](https://github.com/pingdotgg/t3code/pull/57819) · I simulated a failed read. Saving a second review wiped my first one, right down to the line comments. My patch retries when I reopen the review.
+- [Keep my settings](https://github.com/pingdotgg/t3code/pull/58208) · I changed the font size after a failed startup read. That reset my theme, language and hidden tabs. My patch reads the file again before saving.
+- [Leave canceled photos out](https://github.com/pingdotgg/t3code/pull/58204) · I canceled an edit while a photo was copying. When I reopened the message, the photo started uploading anyway. My patch drops that late copy.
 - [Protect drafts in other threads](https://github.com/pingdotgg/t3code/pull/57547) · If the app can’t load my saved drafts, typing in one thread shouldn’t wipe the others.
 
 ### One command, 2,175 rows
