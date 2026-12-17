@@ -66,7 +66,7 @@ I sent “first” with a photo, reopened the thread and typed “second” whil
 
 **[React Native · Typing while an offline message comes back](https://github.com/pingdotgg/t3code/issues/58418)**
 
-If a queued message can’t use its original provider, the app puts it back in the composer. I made a photo finish uploading while the app was saving that draft. The retry wiped the words I’d just added. Moving the upload to either side of that save kept the words in both tests. [Julius reproduced the failing test](https://github.com/pingdotgg/t3code/issues/58418#issuecomment-7801587649) and closed the report pending an app reproduction.
+I queued a photo offline and switched off its model. When I reconnected, the app put the message back under my draft. I typed “EXTRA INPUT” and watched those words disappear when the save finished. I delayed the upload and the first save to get that order. [Julius reproduced it in a test](https://github.com/pingdotgg/t3code/issues/58418#issuecomment-7801587649). After the report closed, I [reproduced it on an iPhone simulator](https://github.com/pingdotgg/t3code/issues/58418#issuecomment-7802218017).
 
 </details>
 
@@ -79,9 +79,9 @@ If a queued message can’t use its original provider, the app puts it back in t
 
 </details>
 
-### Two errors in 60,000 items
+### Reports that led to fixes
 
-I put two errors in the last of 1,000 Codex runs. SQLite read **60,000 items** to find them. Using an existing index, it found both after reading **60 items**. [My test went from 12.84 ms to 0.02 ms](https://github.com/pingdotgg/t3code/issues/58303).
+I planted two errors in the last of 1,000 simulated Codex runs. SQLite read **60,000 items** to find them. With an existing index, it read **60 items**. [My test went from 12.84 ms to 0.02 ms](https://github.com/pingdotgg/t3code/issues/58303).
 
 <details>
 <summary><strong>11 SQLite reports the team fixed</strong></summary>
@@ -136,6 +136,8 @@ These are my measurements on synthetic data. The links go from each report to th
 - Codex could [stop streaming replies and drop repeated messages](https://github.com/pingdotgg/t3code/issues/52466). [Fix](https://github.com/pingdotgg/t3code/pull/52483)
 
 </details>
+
+### On my fork and upstream
 
 <details>
 <summary><strong>OpenCode and five fork experiments</strong></summary>
