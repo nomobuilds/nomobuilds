@@ -1,8 +1,12 @@
 # ![Anand Shah · Kathmandu, Nepal](kathmandu.svg)
 
+<img align="right" src="mascot.png" width="104" alt="Anand Shah mascot portrait" />
+
 I’m Anand, an engineer, systems architect and founder of [Nomor Technology](https://nomor.tech/) in Kathmandu. I build tools for coding agents. I want to start work on my Mac, pick it up on my phone and keep going without explaining the project twice.
 
 [Follow on X](https://x.com/Shahanandnp) · [LinkedIn](https://www.linkedin.com/in/shahanandnp/) · [Nomor](https://nomor.tech/)
+
+<br clear="right" />
 
 ## [T3 Code](https://github.com/pingdotgg/t3code)
 
@@ -76,6 +80,10 @@ I planted two errors in the last of 1,000 simulated Codex runs. SQLite read **60
 - Skipping results already marked for display cut migration 149’s update from 1,333 ms to 684 ms on 240,000 rows. The same 300 rows changed. [#58215](https://github.com/pingdotgg/t3code/issues/58215) → [#58234](https://github.com/pingdotgg/t3code/pull/58234)
 
 </details>
+
+Eight of the 22 merged fixes from the Dec 17 pass had paired synthetic timings, led by the 30-second cancellation sweep (**5.78 ms → 0.039 ms**) and ACP’s 4 MiB terminal buffer (**3,881 ms → 33.6 ms**).
+
+![Eight merged fixes from the Dec 17 pass in milliseconds, base to after. Cancel sweep 5.78 to 0.039, ACP buffer 3,881 to 33.6, Submit result 21.73 to 0.233, PR Stop guard 20.68 to 0.23, Pi rewind 62.77 to 0.841, Signal lookup 1.87 to 0.027, Steer recovery 7.93 to 0.749, Workflow snaps 30.63 to 4.89.](t3-perf-merged.svg)
 
 <details>
 <summary><strong>22 team fixes · workflows, orchestration, adapters and compaction</strong></summary>
@@ -206,6 +214,10 @@ All three passed CI with iPhone simulator checks; I closed them on Dec 19 to fre
 </details>
 
 ### On my fork and upstream
+
+On Dec 19 I ran a fresh pass across server, relay, terminal and mobile code, opening 3 small performance PRs and 17 standalone reports. Bars below use a log10 scale because speedups run from **13.9×** to **4,060×**.
+
+![Dec 19 optimization pass in milliseconds, base to trial on a log10 bar scale. Open PRs: Transcript EOF 2.71 to 0.0007, ACP shutdown 181.3 to 2.28, Checkpoint diff 19.96 to 1.44. Top open reports: Transfer scan 3.99 to 0.0020, Thread FTS CTE 2.47 to 0.019, Thread links 51.91 to 0.509, Claude plugins 6.25 to 0.079, Plan fence 15.35 to 0.257, Nitro models 12.48 to 0.230.](t3-perf-dec19.svg)
 
 <details>
 <summary><strong>3 open performance PRs · Dec 19</strong></summary>

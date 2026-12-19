@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="731" viewBox="0 0 672 455" role="img" aria-labelledby="title description">
+  <title id="title">Eight merged fixes from the Dec 17 T3 Code pass</title>
+  <desc id="description">Median time per call in milliseconds, base then after. Cancel sweep 5.78 to 0.039. ACP buffer 3,881 to 33.6. Submit result 21.73 to 0.233. PR Stop guard 20.68 to 0.23. Pi rewind 62.77 to 0.841. Signal lookup 1.87 to 0.027. Steer recovery 7.93 to 0.749. Workflow snaps 30.63 to 4.89.</desc>
+  <defs>
+    <linearGradient id="night" x2="1" y2=".3">
+      <stop stop-color="#10233a"/>
+      <stop offset="1" stop-color="#202a46"/>
+    </linearGradient>
+    <linearGradient id="mint">
+      <stop stop-color="#5cc2bb"/>
+      <stop offset="1" stop-color="#9bedd2"/>
+    </linearGradient>
+  </defs>
+  <rect width="672" height="455" rx="16" fill="url(#night)"/>
+  <path fill="#ffffff" opacity=".05" d="M0 16Q0 0 16 0h640q16 0 16 16v39H0Z"/>
+  <path d="M0 55h672M22 104h628M22 153h628M22 202h628M22 251h628M22 300h628M22 349h628M22 398h628" fill="none" stroke="#3d506a"/>
+  <g fill="none" stroke="#8be2cf" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="34" cy="27" r="10"/>
+    <path d="m29 27 3.5 3.5L39.5 23.5"/>
+  </g>
+  <g font-family="Arial, Helvetica, sans-serif" font-size="22" fill="#dbe5f3" font-weight="600">
+    <text x="56" y="36">Merged fix</text>
+    <text x="323" y="36" text-anchor="end">Base (ms)</text>
+    <text x="449" y="36" text-anchor="end">After (ms)</text>
+    <text x="561" y="36" text-anchor="middle">Speedup</text>
+  </g>
+  <g font-family="Arial, Helvetica, sans-serif" font-size="24" fill="#f4f8ff">
+    <g transform="translate(0 80)">
+      <text x="22" y="8">Cancel sweep</text>
+      <text x="323" y="8" text-anchor="end" fill="#ffc29e">5.78</text>
+      <text x="449" y="8" text-anchor="end" fill="#93eed4" font-weight="700">0.039</text>
+      <rect x="475" y="-5" width="92" height="10" rx="3" fill="#40536c"/>
+      <rect x="475" y="-5" width="92.00" height="10" rx="3" fill="url(#mint)"/>
+      <text x="650" y="8" text-anchor="end" font-weight="700">148×</text>
+    </g>
+    <g transform="translate(0 129)">
+      <text x="22" y="8">ACP buffer</text>
+      <text x="323" y="8" text-anchor="end" fill="#ffc29e">3,881</text>
+      <text x="449" y="8" text-anchor="end" fill="#93eed4" font-weight="700">33.6</text>
+      <rect x="475" y="-5" width="92" height="10" rx="3" fill="#40536c"/>
+      <rect x="475" y="-5" width="71.70" height="10" rx="3" fill="url(#mint)"/>
+      <text x="650" y="8" text-anchor="end" font-weight="700">116×</text>
+    </g>
+    <g transform="translate(0 178)">
+      <text x="22" y="8">Submit result</text>
+      <text x="323" y="8" text-anchor="end" fill="#ffc29e">21.73</text>
+      <text x="449" y="8" text-anchor="end" fill="#93eed4" font-weight="700">0.233</text>
+      <rect x="475" y="-5" width="92" height="10" rx="3" fill="#40536c"/>
+      <rect x="475" y="-5" width="57.89" height="10" rx="3" fill="url(#mint)"/>
+      <text x="650" y="8" text-anchor="end" font-weight="700">93×</text>
+    </g>
+    <g transform="translate(0 227)">
+      <text x="22" y="8">PR Stop guard</text>
+      <text x="323" y="8" text-anchor="end" fill="#ffc29e">20.68</text>
+      <text x="449" y="8" text-anchor="end" fill="#93eed4" font-weight="700">0.23</text>
+      <rect x="475" y="-5" width="92" height="10" rx="3" fill="#40536c"/>
+      <rect x="475" y="-5" width="55.81" height="10" rx="3" fill="url(#mint)"/>
+      <text x="650" y="8" text-anchor="end" font-weight="700">90×</text>
+    </g>
+    <g transform="translate(0 276)">
+      <text x="22" y="8">Pi rewind</text>
+      <text x="323" y="8" text-anchor="end" fill="#ffc29e">62.77</text>
+      <text x="449" y="8" text-anchor="end" fill="#93eed4" font-weight="700">0.841</text>
+      <rect x="475" y="-5" width="92" height="10" rx="3" fill="#40536c"/>
+      <rect x="475" y="-5" width="46.33" height="10" rx="3" fill="url(#mint)"/>
+      <text x="650" y="8" text-anchor="end" font-weight="700">75×</text>
+    </g>
+    <g transform="translate(0 325)">
+      <text x="22" y="8">Signal lookup</text>
+      <text x="323" y="8" text-anchor="end" fill="#ffc29e">1.87</text>
+      <text x="449" y="8" text-anchor="end" fill="#93eed4" font-weight="700">0.027</text>
+      <rect x="475" y="-5" width="92" height="10" rx="3" fill="#40536c"/>
+      <rect x="475" y="-5" width="42.99" height="10" rx="3" fill="url(#mint)"/>
+      <text x="650" y="8" text-anchor="end" font-weight="700">69×</text>
+    </g>
+    <g transform="translate(0 374)">
+      <text x="22" y="8">Steer recovery</text>
+      <text x="323" y="8" text-anchor="end" fill="#ffc29e">7.93</text>
+      <text x="449" y="8" text-anchor="end" fill="#93eed4" font-weight="700">0.749</text>
+      <rect x="475" y="-5" width="92" height="10" rx="3" fill="#40536c"/>
+      <rect x="475" y="-5" width="6.57" height="10" rx="3" fill="url(#mint)"/>
+      <text x="650" y="8" text-anchor="end" font-weight="700">10.6×</text>
+    </g>
+    <g transform="translate(0 423)">
+      <text x="22" y="8">Workflow snaps</text>
+      <text x="323" y="8" text-anchor="end" fill="#ffc29e">30.63</text>
+      <text x="449" y="8" text-anchor="end" fill="#93eed4" font-weight="700">4.89</text>
+      <rect x="475" y="-5" width="92" height="10" rx="3" fill="#40536c"/>
+      <rect x="475" y="-5" width="3.89" height="10" rx="3" fill="url(#mint)"/>
+      <text x="650" y="8" text-anchor="end" font-weight="700">6.3×</text>
+    </g>
+  </g>
+</svg>
