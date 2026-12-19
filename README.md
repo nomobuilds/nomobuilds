@@ -6,9 +6,9 @@ I’m Anand, an engineer, systems architect and founder of [Nomor Technology](ht
 
 ## [T3 Code](https://github.com/pingdotgg/t3code)
 
-![10 merged PRs · 5 nightly release credits · 34 other reports fixed by contributors](t3-results.svg)
+![10 merged PRs · 6 release credits (v0.1.17 and 5 nightlies) · 60 other reports fixed by contributors](t3-results.svg)
 
-Seven of [my 10 merged fixes](https://github.com/pingdotgg/t3code/pulls?q=is%3Apr+author%3Anomobuilds+is%3Amerged) are on mobile. As of [Dec 17, 2026](https://github.com/pingdotgg/t3code/commit/2bb955a9f137a7c5bb2783cfdb2fc8e720ffe404), other contributors had fixed 34 of the [58 bugs I reported](https://github.com/pingdotgg/t3code/issues?q=is%3Aissue+author%3Anomobuilds).
+Seven of [my 10 merged fixes](https://github.com/pingdotgg/t3code/pulls?q=is%3Apr+author%3Anomobuilds+is%3Amerged) are on mobile. As of [Dec 19, 2026](https://github.com/pingdotgg/t3code/commit/6a1c30f51c942549613bcc5059eb7b6d43720d00), other contributors had fixed 60 of the [84 bugs I reported](https://github.com/pingdotgg/t3code/issues?q=is%3Aissue+author%3Anomobuilds).
 
 ### SQLite performance
 
@@ -28,14 +28,14 @@ T3 checks child workflows every 15 seconds. With 1,024 running, it took **91.14 
 </details>
 
 <details>
-<summary><strong>5 reports</strong> · 5 PRs · 1 merged</summary>
+<summary><strong>5 reports</strong> · 5 PRs · all 5 merged</summary>
 
 Each report includes a small example you can run. The chart shows my experiments. The PRs show what the T3 team changed.
 
-- **[Child checks](https://github.com/pingdotgg/t3code/issues/58465)** · Doubling the number of children quadrupled the work because each wait checked every sibling. Matching on both parent and wait cut the work from 5.25 million SQLite instructions to 11,271. [Open #58485](https://github.com/pingdotgg/t3code/pull/58485)
-- **[Older chats](https://github.com/pingdotgg/t3code/issues/58466)** · The server parsed a whole project to return 25 chats. Julius indexed the fields used by the project filter. [Open #58487](https://github.com/pingdotgg/t3code/pull/58487)
-- **[MCP notes](https://github.com/pingdotgg/t3code/issues/58467)** · One app note made every send search 5,000 runs for a `/clear` that never happened. Indexing only the resets cut the lookup to 0.36 ms. [Open #58483](https://github.com/pingdotgg/t3code/pull/58483)
-- **[Fork checks](https://github.com/pingdotgg/t3code/issues/58468)** · An archived fork still needed a deleted chat. Starting from fork sources kept 10,000 unrelated chats out of the search. The query alone took 5.51 ms. An index brought it to 0.39 ms. [Open #58492](https://github.com/pingdotgg/t3code/pull/58492)
+- **[Child checks](https://github.com/pingdotgg/t3code/issues/58465)** · Doubling the number of children quadrupled the work because each wait checked every sibling. Matching on both parent and wait cut the work from 5.25 million SQLite instructions to 11,271. [Merged #58485](https://github.com/pingdotgg/t3code/pull/58485)
+- **[Older chats](https://github.com/pingdotgg/t3code/issues/58466)** · The server parsed a whole project to return 25 chats. Julius indexed the fields used by the project filter. [Merged #58487](https://github.com/pingdotgg/t3code/pull/58487)
+- **[MCP notes](https://github.com/pingdotgg/t3code/issues/58467)** · One app note made every send search 5,000 runs for a `/clear` that never happened. Indexing only the resets cut the lookup to 0.36 ms. [Merged #58483](https://github.com/pingdotgg/t3code/pull/58483)
+- **[Fork checks](https://github.com/pingdotgg/t3code/issues/58468)** · An archived fork still needed a deleted chat. Starting from fork sources kept 10,000 unrelated chats out of the search. The query alone took 5.51 ms. An index brought it to 0.39 ms. [Merged #58492](https://github.com/pingdotgg/t3code/pull/58492)
 - **[Workflow resume](https://github.com/pingdotgg/t3code/issues/58469)** · The server reread 5,000 finished steps to find one active timer. The fix indexes only running steps. In the team’s separate Linux test, a resume went from **0.512 ms to 0.027 ms**. [Merged #58476](https://github.com/pingdotgg/t3code/pull/58476)
 
 </details>
@@ -77,12 +77,52 @@ I planted two errors in the last of 1,000 simulated Codex runs. SQLite read **60
 
 </details>
 
+<details>
+<summary><strong>22 team fixes · workflows, orchestration, adapters and compaction</strong></summary>
+
+From a 26-report pass across database scans, provider adapters and background compaction (22 merged, 2 with open PRs, 2 closed without a fix). Timings come from synthetic fixtures on Apple silicon and exclude network and model time.
+
+**Workflows and orchestration**
+
+- [Cancellation sweep](https://github.com/pingdotgg/t3code/issues/58536) · With 10,000 cancelled runs and no running steps, the 30-second sweep went from **5.78 ms to 0.039 ms**. [Merged #58575](https://github.com/pingdotgg/t3code/pull/58575)
+- [Workflow signal delivery](https://github.com/pingdotgg/t3code/issues/58537) · Across 10,000 waits, a named signal lookup went from **1.87 ms to 0.027 ms**. [Merged #58572](https://github.com/pingdotgg/t3code/pull/58572)
+- [Open questions by kind](https://github.com/pingdotgg/t3code/issues/58569) · Starts from matching waits instead of scanning 40,000 finished runs. [Merged #58622](https://github.com/pingdotgg/t3code/pull/58622)
+- [First workflow snapshot](https://github.com/pingdotgg/t3code/issues/58571) · On 100 workflows × 250 steps, counts steps per run instead of ranking them (**30.63 ms → 4.89 ms** on the patched store). [Merged #58605](https://github.com/pingdotgg/t3code/pull/58605)
+- [Structured result submission](https://github.com/pingdotgg/t3code/issues/58554) · Reads only the known run on 4,000 runs (**21.73 ms → 0.233 ms**). [Merged #58589](https://github.com/pingdotgg/t3code/pull/58589)
+- [Agent PR watch Stop check](https://github.com/pingdotgg/t3code/issues/58555) · Reads only the last executed run instead of 4,000 (**20.68 ms → 0.23 ms** in the local guard). [Merged #58614](https://github.com/pingdotgg/t3code/pull/58614)
+- [Recovering unread steers](https://github.com/pingdotgg/t3code/issues/58565) · Recovers 12 unread messages with one outbox lookup instead of 12 (**7.93 ms → 0.749 ms**). [Merged #58591](https://github.com/pingdotgg/t3code/pull/58591)
+- [Alternating active threads](https://github.com/pingdotgg/t3code/issues/58584) · Keeps the turn-start decode cache across an `A → B → A` switch. [Merged #58609](https://github.com/pingdotgg/t3code/pull/58609)
+- [Delegated question alerts](https://github.com/pingdotgg/t3code/issues/58587) · Reads only the parent’s queued runs instead of 8,000 past runs. [Merged #58615](https://github.com/pingdotgg/t3code/pull/58615)
+
+**Provider adapters**
+
+- [ACP client terminal buffer](https://github.com/pingdotgg/t3code/issues/58538) · Under 64-byte writes, rolling the 4 MiB buffer dropped from **3,881 ms to 33.6 ms**. [Merged #58553](https://github.com/pingdotgg/t3code/pull/58553)
+- [Pi branch rewind](https://github.com/pingdotgg/t3code/issues/58545) · Matches runs to native turns in linear time across 4,000 runs (**62.77 ms → 0.841 ms**). [Merged #58580](https://github.com/pingdotgg/t3code/pull/58580)
+- [Sparse ACP updates](https://github.com/pingdotgg/t3code/issues/58573) · Skips re-encoding unchanged tool output across 500 input-only updates (**1,000 → 0** encodings). [Merged #58634](https://github.com/pingdotgg/t3code/pull/58634)
+- [Cached MCP tool results](https://github.com/pingdotgg/t3code/issues/58577) · Evicts identical-input tool results together at the 65-item cache limit. [Merged #58641](https://github.com/pingdotgg/t3code/pull/58641)
+- [Cursor Task recovery](https://github.com/pingdotgg/t3code/issues/58578) · Gives saved Task steps without native call IDs distinct item IDs. [Merged #58618](https://github.com/pingdotgg/t3code/pull/58618)
+
+**Context compaction**
+
+- [Latest user correction on handoff](https://github.com/pingdotgg/t3code/issues/58590) · A bare `/compact` no longer displaces the latest user correction on a long provider switch. [Merged #58638](https://github.com/pingdotgg/t3code/pull/58638)
+- [Idle `/compact` lock race](https://github.com/pingdotgg/t3code/issues/58592) · An idle request waiting for the thread lock no longer undoes a Snooze or Settle that landed first. [Merged #58620](https://github.com/pingdotgg/t3code/pull/58620)
+- [Unwatched usage updates](https://github.com/pingdotgg/t3code/issues/58594) · Stops storing every redundant usage tick on unwatched threads. [Merged #58623](https://github.com/pingdotgg/t3code/pull/58623)
+- [Background compaction scans](https://github.com/pingdotgg/t3code/issues/58595) · Skips invalidation on non-compaction turn items (**524,288 → 0** checks at 128 preparations). [Merged #58619](https://github.com/pingdotgg/t3code/pull/58619)
+- [Turn-end checkpoint timing](https://github.com/pingdotgg/t3code/issues/58602) · Idle compaction waits for the turn-end checkpoint inside the last two minutes of a five-minute cache. [Merged #58628](https://github.com/pingdotgg/t3code/pull/58628)
+- [Duplicate compaction runs](https://github.com/pingdotgg/t3code/issues/58604) · The idle timer waits for a matching background copy instead of starting a second foreground summary. [Merged #58633](https://github.com/pingdotgg/t3code/pull/58633)
+- [Session cache invalidation](https://github.com/pingdotgg/t3code/issues/58606) · Unrelated session changes no longer re-check every thread for background compaction. [Merged #58642](https://github.com/pingdotgg/t3code/pull/58642)
+- [Claude transcript parsing](https://github.com/pingdotgg/t3code/issues/58612) · Applying a prepared compaction parses each transcript once (**236.26 ms → 107.31 ms** on 3,000 turns). [Merged #58636](https://github.com/pingdotgg/t3code/pull/58636)
+
+</details>
+
 ### Mobile, web and server
 
 <details>
 <summary><strong>My 10 fixes · demos and release credits</strong></summary>
 
 The team recorded each fix before and after. The first link is my report when I filed one, followed by the merged PR and the demo.
+
+**[Dec 19 · v0.1.17](https://github.com/pingdotgg/t3code/releases/tag/v0.1.17)** · Stable release shipping my first two fixes ([#55508](https://github.com/pingdotgg/t3code/pull/55508) and [#55518](https://github.com/pingdotgg/t3code/pull/55518)).
 
 **[Dec 17 · Nightly 6360](https://github.com/pingdotgg/t3code/releases/tag/v0.1.17-nightly.20261217.6360)**
 
@@ -125,11 +165,13 @@ I queued a photo offline and switched off its model. When I reconnected, the app
 </details>
 
 <details>
-<summary><strong>Three mobile patches · two iPhone tests</strong></summary>
+<summary><strong>Three closed mobile patches · iPhone simulator tests</strong></summary>
+
+All three passed CI with iPhone simulator checks; I closed them on Dec 19 to free up upstream PR slots while keeping the branches on my fork.
 
 - [Keep drafts in other threads](https://github.com/pingdotgg/t3code/pull/57547) · When a read failed, typing in one chat could wipe another. On an iPhone simulator I checked that the saved draft kept its text and thread mention. [Report](https://github.com/pingdotgg/t3code/issues/57544) · [Before and after](https://github.com/pingdotgg/t3code/pull/57547#issuecomment-7800996761)
 - [Keep my settings](https://github.com/pingdotgg/t3code/pull/58208) · After a failed startup read, I changed the text size. My patch kept my theme, language, queue setting and hidden tab. [Report](https://github.com/pingdotgg/t3code/issues/58205) · [Before and after](https://github.com/pingdotgg/t3code/pull/58208#issuecomment-7800867594)
-- [Share to the right machine](https://github.com/pingdotgg/t3code/pull/58275) · New Chat showed the connected machine while the link went into the offline machine’s draft. My patch keeps the link with the machine on screen. [Report](https://github.com/pingdotgg/t3code/issues/58270)
+- [Share to the right machine](https://github.com/pingdotgg/t3code/pull/58275) · New Chat showed the connected machine while the link went into the offline machine’s draft. My patch keeps the link with the machine on screen. [Report](https://github.com/pingdotgg/t3code/issues/58270) · [Before and after](https://github.com/pingdotgg/t3code/issues/58270#issuecomment-7804459468)
 
 </details>
 
@@ -170,7 +212,7 @@ I queued a photo offline and switched off its model. When I reconnected, the app
 
 OpenCode kept saving the full output of a command as it grew. I [sent an early patch](https://github.com/pingdotgg/t3code/pull/55712) and [tested the follow-up](https://github.com/pingdotgg/t3code/pull/55770#issuecomment-7738534340). Over three runs per version, the median fell from **2,175 SQLite rows to 12**. Both kept the same final 8,000 characters.
 
-I keep these experiments on [my fork](https://github.com/nomobuilds/t3-fork). I count the upstream fixes separately.
+I closed these five fork staging PRs on Dec 19 after upstream fixed four of them (`#58299`, `#58303`, `#58305`, `#58308`) and closed `#58279` as not planned. The branches remain on [my fork](https://github.com/nomobuilds/t3-fork), and I count upstream fixes separately.
 
 - [Queued edits](https://github.com/nomobuilds/t3-fork/pull/1) · Keep what I typed if a separate photo send fails while I’m editing a queued message. [Reproduction](https://github.com/pingdotgg/t3code/issues/58279)
 - [Codex errors](https://github.com/nomobuilds/t3-fork/pull/2) · Read one run’s errors in order without sorting them again.
@@ -185,12 +227,17 @@ I keep these experiments on [my fork](https://github.com/nomobuilds/t3-fork). I 
 
 **Phone and relay**
 
-- [Additional Claude accounts](https://github.com/pingdotgg/t3code/issues/57467) · I could add another account but couldn’t inspect or remove it from my phone.
-- [iOS widgets](https://github.com/pingdotgg/t3code/issues/57414) · Dropping a bad URL shifted the list, so the next update could hit the wrong counter.
-- [Busy threads](https://github.com/pingdotgg/t3code/issues/57413) · Five active threads could crowd a completion or failure alert out of the relay.
-- [Permission changes](https://github.com/pingdotgg/t3code/issues/57412) · The mode on screen could differ from the one the next turn used.
-- [iPhone alerts](https://github.com/pingdotgg/t3code/issues/52468) · I looked into what happens when a push or Live Activity update fails temporarily.
+- [Additional Claude accounts](https://github.com/pingdotgg/t3code/issues/57467) · I could add another account but couldn’t inspect or remove it from my phone. [Open #57490](https://github.com/pingdotgg/t3code/pull/57490)
+- [iOS widgets](https://github.com/pingdotgg/t3code/issues/57414) · Dropping a bad URL shifted the list, so the next update could hit the wrong counter. [Open #57459](https://github.com/pingdotgg/t3code/pull/57459)
+- [Busy threads](https://github.com/pingdotgg/t3code/issues/57413) · Five active threads could crowd a completion or failure alert out of the relay. [Open #57501](https://github.com/pingdotgg/t3code/pull/57501)
+- [Permission changes](https://github.com/pingdotgg/t3code/issues/57412) · The mode on screen could differ from the one the next turn used. [Open #58460](https://github.com/pingdotgg/t3code/pull/58460)
+- [iPhone alerts](https://github.com/pingdotgg/t3code/issues/52468) · I looked into what happens when a push or Live Activity update fails temporarily. [Open #54146](https://github.com/pingdotgg/t3code/pull/54146)
 - [Loading older chats](https://github.com/pingdotgg/t3code/issues/57468) · A hidden list could keep asking for the same page.
+
+**Server and compaction (open)**
+
+- [Live MCP question lookup](https://github.com/pingdotgg/t3code/issues/58581) · Answering one live question decoded the thread’s entire run and attempt history. [Open #58608](https://github.com/pingdotgg/t3code/pull/58608)
+- [Pre-compaction Claude usage](https://github.com/pingdotgg/t3code/issues/58617) · The idle timer could reuse old token counts after a completed Claude compaction with no new count. [Open #58637](https://github.com/pingdotgg/t3code/pull/58637)
 
 **Earlier experiments**
 
