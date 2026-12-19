@@ -10,9 +10,9 @@ I’m Anand, an engineer, systems architect and founder of [Nomor Technology](ht
 
 ## [T3 Code](https://github.com/pingdotgg/t3code)
 
-![10 merged PRs · 6 release credits (v0.1.17 and 5 nightlies) · 60 other reports fixed by contributors](t3-results.svg)
+![11 merged PRs · 6 release credits (v0.1.17 and 5 nightlies) · 66 other reports fixed by contributors](t3-results.svg)
 
-Seven of [my 10 merged fixes](https://github.com/pingdotgg/t3code/pulls?q=is%3Apr+author%3Anomobuilds+is%3Amerged) are on mobile, and [3 performance patches](https://github.com/pingdotgg/t3code/pulls?q=is%3Apr+author%3Anomobuilds+is%3Aopen) are open in review. As of [Dec 19, 2026](https://github.com/pingdotgg/t3code/commit/b7d2c80ab99f4cb91e8048b9cc98712115ab135f), other contributors had fixed 60 of the [101 bugs I reported](https://github.com/pingdotgg/t3code/issues?q=is%3Aissue+author%3Anomobuilds).
+Seven of [my 11 merged fixes](https://github.com/pingdotgg/t3code/pulls?q=is%3Apr+author%3Anomobuilds+is%3Amerged) are on mobile, and [3 performance patches](https://github.com/pingdotgg/t3code/pulls?q=is%3Apr+author%3Anomobuilds+is%3Aopen) are open in review. As of [Dec 19, 2026](https://github.com/pingdotgg/t3code/commit/3419a689e7b6f784f43eadfb8ca4bc1e904906d0), other contributors had fixed 66 of the [114 bugs I reported](https://github.com/pingdotgg/t3code/issues?q=is%3Aissue+author%3Anomobuilds).
 
 ### SQLite performance
 
@@ -126,9 +126,13 @@ From a 26-report pass across database scans, provider adapters and background co
 ### Mobile, web and server
 
 <details>
-<summary><strong>My 10 fixes · demos and release credits</strong></summary>
+<summary><strong>My 11 fixes · demos and release credits</strong></summary>
 
-The team recorded each fix before and after. The first link is my report when I filed one, followed by the merged PR and the demo.
+The team recorded each shipped fix before and after. The first link is my report when I filed one, followed by the merged PR and demo where available.
+
+**Dec 19 · Merged on main** *(not yet in a release tag)*
+
+- Memoize POSIX process depths and stop re-sorting on every signal iteration during ACP shutdown. [#60132](https://github.com/pingdotgg/t3code/pull/60132) · **181.3 ms → 2.28 ms** (300 processes, synthetic)
 
 **[Dec 19 · v0.1.17](https://github.com/pingdotgg/t3code/releases/tag/v0.1.17)** · Stable release shipping my first two fixes ([#55508](https://github.com/pingdotgg/t3code/pull/55508) and [#55518](https://github.com/pingdotgg/t3code/pull/55518)).
 
@@ -215,64 +219,89 @@ All three passed CI with iPhone simulator checks; I closed them on Dec 19 to fre
 
 ### On my fork and upstream
 
-On Dec 19 I ran a fresh pass across server, relay, terminal and mobile code, opening 3 small performance PRs and 17 standalone reports. Bars below use a log10 scale because speedups run from **13.9×** to **4,060×**.
+On Dec 19 I ran three verified performance passes across server, relay, terminal, desktop and mobile code: **4 PRs** (`1` merged, `3` open) and **30 standalone reports** (`6` already merged by Julius, `5` with open PRs). Bars below use a log10 scale because speedups run from **13.9×** to **4,060×**.
 
-![Dec 19 optimization pass in milliseconds, base to trial on a log10 bar scale. Open PRs: Transcript EOF 2.71 to 0.0007, ACP shutdown 181.3 to 2.28, Checkpoint diff 19.96 to 1.44. Top open reports: Transfer scan 3.99 to 0.0020, Thread FTS CTE 2.47 to 0.019, Thread links 51.91 to 0.509, Claude plugins 6.25 to 0.079, Plan fence 15.35 to 0.257, Nitro models 12.48 to 0.230.](t3-perf-dec19.svg)
+![Dec 19 optimization pass in milliseconds, base to trial on a log10 bar scale. Dec 19 PRs: Transcript EOF 2.71 to 0.0007, Split search 7.54 to 0.092, ACP shutdown (merged) 181.3 to 2.28, Checkpoint diff 19.96 to 1.44. Top Dec 19 reports: Remote tasks 2.83 to 0.0012, Transfer scan (merged) 3.99 to 0.0020, CDP payload 1.65 to 0.0008, Thread FTS CTE (merged) 2.47 to 0.019, Queue readdir 54.52 to 0.465, Word glyphs 1.43 to 0.013, Thread links 51.91 to 0.509, MCP registry 4.89 to 0.057.](t3-perf-dec19.svg)
 
 <details>
-<summary><strong>3 open performance PRs · Dec 19</strong></summary>
+<summary><strong>4 Dec 19 performance PRs · 1 merged, 3 open</strong></summary>
 
-Small, single-problem patches against [main @ ceac7e8b3d](https://github.com/pingdotgg/t3code/commit/ceac7e8b3d4b29384ee13721b9859e75102186a1) verified with paired-median benchmarks and exact output equivalence on Apple silicon.
+Small, single-problem patches verified with paired-median benchmarks and exact output equivalence on Apple silicon.
 
-- [Checkpoint file equality](https://github.com/pingdotgg/t3code/pull/60131) · Compare checkpoint file summaries directly instead of `Schema.toEquivalence` (**19.96 ms → 1.44 ms** on 1,000 files × 100 calls).
-- [ACP process-tree shutdown](https://github.com/pingdotgg/t3code/pull/60132) · Memoize POSIX process depths and stop re-sorting on every signal iteration (**181.3 ms → 2.28 ms** across 300 processes).
-- [Usage transcript EOF](https://github.com/pingdotgg/t3code/pull/60133) · Skip EOF state decode when a transcript has no unfinished tail (**2.71 ms → 0.0007 ms** on 2,000 states).
+- [ACP process-tree shutdown](https://github.com/pingdotgg/t3code/pull/60132) · Memoize POSIX process depths and stop re-sorting on every signal iteration (**181.3 ms → 2.28 ms** across 300 processes). **Merged**
+- [Checkpoint file equality](https://github.com/pingdotgg/t3code/pull/60131) · Compare checkpoint file summaries directly instead of `Schema.toEquivalence` (**19.96 ms → 1.44 ms** on 1,000 files × 100 calls). Open
+- [Usage transcript EOF](https://github.com/pingdotgg/t3code/pull/60133) · Skip EOF state decode when a transcript has no unfinished tail (**2.71 ms → 0.0007 ms** on 2,000 states). Open
+- [Split search offsets](https://github.com/pingdotgg/t3code/pull/60192) · Build the grapheme offset table lazily once per `splitSearchText` call (**7.54 ms → 0.092 ms** on CJK, 81.6×). Open
 
 </details>
 
 <details>
-<summary><strong>17 open performance reports · SQLite, relay, adapters, terminal and UI</strong></summary>
+<summary><strong>30 Dec 19 performance reports · 6 merged, 5 open PRs, 19 open</strong></summary>
 
-Filed on Dec 19 against [main @ ceac7e8b3d](https://github.com/pingdotgg/t3code/commit/ceac7e8b3d4b29384ee13721b9859e75102186a1). Timings come from standalone paired-median benchmarks and EXPLAIN QUERY PLAN checks on macOS (Node v26 / SQLite 3.54.1) and exclude network and screen rendering.
+Filed on Dec 19 across Waves 1–3 against [main @ ceac7e8b3d](https://github.com/pingdotgg/t3code/commit/ceac7e8b3d4b29384ee13721b9859e75102186a1). Timings come from standalone paired-median benchmarks and EXPLAIN QUERY PLAN checks on macOS (Node v26 / SQLite 3.54.1) and exclude network and screen rendering.
 
-**SQLite and relay**
+**SQLite, server and relay**
 
-- [Context-transfer cleanup scan](https://github.com/pingdotgg/t3code/issues/60136) · `purgeableThreads` scans all `context_transfers` for pending `merge_back` rows (**3.99 ms → 0.0020 ms** with a partial covering index on 30,000 rows).
-- [Thread search CTE](https://github.com/pingdotgg/t3code/issues/60137) · `messageHitsQuery` materializes and JSON-parses all active threads before FTS5 `MATCH` (**2.47 ms → 0.019 ms** on 3,000 threads and 20,000 FTS rows).
+- [Remote delegated tasks scan](https://github.com/pingdotgg/t3code/issues/60182) · `has_remote_tasks` and `getOpenRemoteDelegatedTasks` scan all `app_owned` subagents with `NULL` `child_thread_id` (**2.83 ms → 0.0012 ms** on 15,000 rows).
+- [Context-transfer cleanup scan](https://github.com/pingdotgg/t3code/issues/60136) · `purgeableThreads` scans all `context_transfers` for pending `merge_back` rows (**3.99 ms → 0.0020 ms** on 30,000 rows). [Merged #60161](https://github.com/pingdotgg/t3code/pull/60161)
+- [Thread search CTE](https://github.com/pingdotgg/t3code/issues/60137) · `messageHitsQuery` materializes and JSON-parses all active threads before FTS5 `MATCH` (**2.47 ms → 0.019 ms** on 3,000 threads and 20,000 FTS rows). [Merged #60176](https://github.com/pingdotgg/t3code/pull/60176)
 - [Relay FCM token cache](https://github.com/pingdotgg/t3code/issues/60138) · `fcmDeliveryQueue` rebuilds `FcmClient` per 1-second batch, defeating the 50-minute Google OAuth2 cache (**10.64 ms → 6.91 ms** local RSA-2048 signing across 20 batches, plus 19 fewer OAuth2 exchanges).
-- [Relay hook inbox scans](https://github.com/pingdotgg/t3code/issues/60139) · `HookInboxStore.hold` runs two full-table `SUM(length(body))` BLOB scans per webhook and TTL deletion scans unindexed `received_at` (**24.72 ms → 6.96 ms** on 800 × 32 KiB hooks).
+- [Relay hook inbox scans](https://github.com/pingdotgg/t3code/issues/60139) · `HookInboxStore.hold` runs two full-table `SUM(length(body))` BLOB scans per webhook and TTL deletion scans unindexed `received_at` (**24.72 ms → 6.96 ms** on 800 × 32 KiB hooks). [Merged #60164](https://github.com/pingdotgg/t3code/pull/60164)
+- [Relay source map decode](https://github.com/pingdotgg/t3code/issues/60186) · `decodeSourceMap` runs three passes with per-segment closures and `2**shift` math (**15.42 ms → 3.75 ms** on 200,000 segments).
+- [Task-cache queue draining](https://github.com/pingdotgg/t3code/issues/60195) · `drainTelemetry` re-reads and sorts the full queue directory on every send (**54.52 ms → 0.465 ms** for 100 sends across 1,500 files).
+- [MCP session registry cloning](https://github.com/pingdotgg/t3code/issues/60183) · `McpSessionRegistry` clones the entire `Map` on every `resolve` and `touch` (**4.89 ms → 0.057 ms** across 2,000 sessions × 100 updates).
 
-**Adapters, server and sync**
+**Adapters, sync and desktop**
 
 - [ACP terminal retention](https://github.com/pingdotgg/t3code/issues/60140) · `agentTerminalsById` never evicts exited terminals, holding up to 1.28 MiB per terminal in server memory (source-verified).
-- [Claude marketplace decode](https://github.com/pingdotgg/t3code/issues/60142) · `readMarketplaceEntry` eagerly Schema-decodes all entries on every enabled plugin lookup (**6.25 ms → 0.079 ms** on 500 entries × 100 lookups).
-- [Shell stream batching](https://github.com/pingdotgg/t3code/issues/60148) · A `cursor` heartbeat sharing a batch with `thread.patched` bypasses the O(1) active-thread fast path (**5.05 ms** and `0/199` fast-path hits vs **0.734 ms** and `199/199` hits on 2,000 threads).
-- [ACP v1 session decode](https://github.com/pingdotgg/t3code/issues/60149) · `decodeSessionUpdate` falls through 4 non-matching union branches on every v1 streaming chunk (**11.45 ms → 1.89 ms** on 10,000 frames).
+- [Claude marketplace decode](https://github.com/pingdotgg/t3code/issues/60142) · `readMarketplaceEntry` eagerly Schema-decodes all entries on every enabled plugin lookup (**6.25 ms → 0.079 ms** on 500 entries × 100 lookups). [Merged #60162](https://github.com/pingdotgg/t3code/pull/60162)
+- [Shell stream batching](https://github.com/pingdotgg/t3code/issues/60148) · A `cursor` heartbeat sharing a batch with `thread.patched` bypasses the O(1) active-thread fast path (**5.05 ms** and `0/199` hits vs **0.734 ms** and `199/199` hits on 2,000 threads).
+- [ACP v1 session decode](https://github.com/pingdotgg/t3code/issues/60149) · `decodeSessionUpdate` falls through 4 non-matching union branches on every v1 streaming chunk (**11.45 ms → 1.89 ms** on 10,000 frames). [Merged #60172](https://github.com/pingdotgg/t3code/pull/60172)
 - [Usage day formatter](https://github.com/pingdotgg/t3code/issues/60153) · `makeUsageDayFormatter` runs up to 192 `Intl` calls per non-UTC day via 15-minute slots (**9.79 ms → 4.19 ms** across 50,000 records over 90 days, verified across 4 time zones).
+- [PR check deduplication](https://github.com/pingdotgg/t3code/issues/60198) · `dedupeChecks` re-parses repeated timestamps with `DateTime.make` and builds `JSON.stringify` keys (**1.30 ms → 0.323 ms** on 1,000 entries).
+- [Desktop CDP payload budget](https://github.com/pingdotgg/t3code/issues/60194) · `fitsPayloadBudget` regex-scans multi-MB base64 frames even when worst-case escaped size fits in budget (**1.65 ms → 0.0008 ms** on a 2.88 MB frame).
+- [Safari cookie overlap scan](https://github.com/pingdotgg/t3code/issues/60188) · `parseBinaryCookies` validates range overlaps quadratically per page (**1.02 ms** at 1,000 → **3.42 ms** at 2,000 cookies; **9.06 ms** at 4,000).
 
-**Terminal**
+**Terminal and shared**
 
-- [OSC 52 chunk sanitization](https://github.com/pingdotgg/t3code/issues/60147) · `sanitizeTerminalHistoryChunk` scales super-quadratically on multi-chunk OSC 52 sequences (**1.10 ms** at 128 KiB → **9.55 ms** at 256 KiB).
-- [Styled terminal redraws](https://github.com/pingdotgg/t3code/issues/60150) · `normalizeTerminalOutput` scales quadratically on styled Unicode `\r` overwrites (**15.48 ms** at R=200 → **60.39 ms** at R=400).
-- [Terminal link glob scans](https://github.com/pingdotgg/t3code/issues/60151) · `openingEmphasisBefore` scans quadratically on lines with repeated `*` glob paths (**22.65 ms** at 1,000 → **84.69 ms** at 2,000).
+- [OSC 52 chunk sanitization](https://github.com/pingdotgg/t3code/issues/60147) · `sanitizeTerminalHistoryChunk` scales super-quadratically on multi-chunk OSC 52 sequences (**1.10 ms** at 128 KiB → **9.55 ms** at 256 KiB). [Open #60173](https://github.com/pingdotgg/t3code/pull/60173)
+- [Styled terminal redraws](https://github.com/pingdotgg/t3code/issues/60150) · `normalizeTerminalOutput` scales quadratically on styled Unicode `\r` overwrites (**15.48 ms** at R=200 → **60.39 ms** at R=400). [Open #60193](https://github.com/pingdotgg/t3code/pull/60193)
+- [Terminal link glob scans](https://github.com/pingdotgg/t3code/issues/60151) · `openingEmphasisBefore` scans quadratically on lines with repeated `*` glob paths (**22.65 ms** at 1,000 → **84.69 ms** at 2,000). [Open #60179](https://github.com/pingdotgg/t3code/pull/60179)
+- [PNG signature scan](https://github.com/pingdotgg/t3code/issues/60184) · `extractPng` invokes nested `findIndex`/`every` callbacks per byte instead of `Uint8Array.prototype.indexOf` (**11.48 ms → 2.37 ms** on a 2 MiB prefix).
+- [Read-aloud position scan](https://github.com/pingdotgg/t3code/issues/60185) · `readAloudPosition` rescans the block prefix per word (`O(W·L·F)`, **4.24 ms** at 200 words → **17.93 ms** at 400).
+- [Native math regex backtrack](https://github.com/pingdotgg/t3code/issues/60187) · `mayHoldNativeMath` scales quadratically on repeated `$` tokens (**0.817 ms** at 400 → **3.26 ms** at 800 tokens).
 
 **Markdown, web and mobile**
 
 - [Thread link AST fallback](https://github.com/pingdotgg/t3code/issues/60141) · `replaceThreadLinks` falls back to full `remark-parse` whenever markdown has both a list item and a fence (**51.91 ms → 0.509 ms** on 2,000 bullets).
-- [EPUB SVG attribute scan](https://github.com/pingdotgg/t3code/issues/60143) · `attributes()` runs linear `commonAttrs.includes` loops across 107 SVG attributes per node (**15.95 ms → 0.195 ms** on 10,000 `<path>` nodes in a standalone mirror).
-- [Plan fence check](https://github.com/pingdotgg/t3code/issues/60144) · `planCodeFenceOpenAfterLine` parses the full plan document even for early line cutoffs (**15.35 ms → 0.257 ms** on a 1,000-line plan at line 20).
-- [Nitro model-picker cache](https://github.com/pingdotgg/t3code/issues/60145) · `buildModelOptions` keys its cache on the selected model slug even for visible models (**12.48 ms → 0.230 ms** across 50 switches on a 600-model catalog).
+- [EPUB SVG attribute scan](https://github.com/pingdotgg/t3code/issues/60143) · `attributes()` runs linear `commonAttrs.includes` loops across 107 SVG attributes per node (**15.95 ms → 0.195 ms** on 10,000 `<path>` nodes in a standalone mirror). [Merged #60165](https://github.com/pingdotgg/t3code/pull/60165)
+- [Plan fence check](https://github.com/pingdotgg/t3code/issues/60144) · `planCodeFenceOpenAfterLine` parses the full plan document even for early line cutoffs (**15.35 ms → 0.257 ms** on a 1,000-line plan at line 20). [Open #60175](https://github.com/pingdotgg/t3code/pull/60175)
+- [Nitro model-picker cache](https://github.com/pingdotgg/t3code/issues/60145) · `buildModelOptions` keys its cache on the selected model slug even for visible models (**12.48 ms → 0.230 ms** across 50 switches on a 600-model catalog). [Open #60168](https://github.com/pingdotgg/t3code/pull/60168)
 - [Markdown HAST splices](https://github.com/pingdotgg/t3code/issues/60146) · `wordsHast` mutates HAST child arrays with in-place `splice` inside forward loops (**3.04 ms → 0.308 ms** on 12,000 items in a standalone mirror).
+- [Word missing-glyph merge](https://github.com/pingdotgg/t3code/issues/60196) · `withWholeMissingGlyphs` copies accumulated `glyphs` arrays on every consecutive run (**1.43 ms → 0.013 ms** on 2,000 runs in a standalone mirror).
+- [Codex directive slicing](https://github.com/pingdotgg/t3code/issues/60197) · `replaceDirectives` slices and copies the full document per directive (**1.40 ms → 0.030 ms** on 800 directives in a ~90 KB doc in a standalone mirror).
+- [Mobile ZIP flatten crash](https://github.com/pingdotgg/t3code/issues/60189) · `flattenZipTree` throws `RangeError: Maximum call stack size exceeded` on 130,000-file folders due to `...children` argument spread (Nitro and React Native).
 
 </details>
 
 <details>
-<summary><strong>6 Linux PR reviews · Boat VM</strong></summary>
+<summary><strong>12 Linux PR reviews · Boat VM</strong></summary>
 
-Checked out each branch on Ubuntu 24.04 x86_64 (8 vCPU, Node v24.22.1) in an isolated Boat VM, ran its test suite and posted review notes.
+Checked out each branch on Ubuntu 24.04 x86_64 (8 vCPU, Node v24.22.1) in isolated Boat VMs, ran its test suite and posted review notes.
+
+**Fix PRs for Dec 19 reports (6)**
+
+- [#60162](https://github.com/pingdotgg/t3code/pull/60162) (`#60142`) · Claude marketplace decode — `ClaudeSkills.test.ts` **12/12 passed** (2.43s) at `2ba4ed0794`. **Merged**
+- [#60164](https://github.com/pingdotgg/t3code/pull/60164) (`#60139`) · Relay hook inbox running totals — `HookInboxStore.test.ts` **5/5 passed** (607ms) at `3023d265df`. **Merged**
+- [#60165](https://github.com/pingdotgg/t3code/pull/60165) (`#60143`) · EPUB SVG attribute fast skip — `filePreview.test.ts` + `FilePreviewPanel.test.ts` **289/289 passed** (2.90s) at `fae7bdf97e`. **Merged**
+- [#60168](https://github.com/pingdotgg/t3code/pull/60168) (`#60145`) · Nitro visible-model cache key — `modelOptions.test.ts` **2/2 passed** (1.11s) at `6cd1ba5448`.
+- [#60172](https://github.com/pingdotgg/t3code/pull/60172) (`#60149`) · ACP narrowed session update decoding — `schema.test.ts` **4/4 passed** (787ms) at `073bd91532`. **Merged**
+- [#60173](https://github.com/pingdotgg/t3code/pull/60173) (`#60147`) · Chunked `HeldString` terminal sanitizer — `Manager.test.ts` **81 passed | 1 skipped** (12.48s) at `4892d3d6f9`.
+
+**Other open PRs (6)**
 
 - [#60044](https://github.com/pingdotgg/t3code/pull/60044) · POSIX capped literal Git searches — `WorkspaceSearchIndex.test.ts` **18/18 passed** (2.07s) at `e9fe1a9abb`.
-- [#60113](https://github.com/pingdotgg/t3code/pull/60113) · DOS code pages in RTF attachment text — `DocumentText.test.ts` **14/14 passed** (3.59s) at `285dd6107a`.
+- [#60113](https://github.com/pingdotgg/t3code/pull/60113) · DOS code pages in RTF attachment text — `DocumentText.test.ts` **14/14 passed** (3.59s) at `285dd6107a`. **Merged**
 - [#60099](https://github.com/pingdotgg/t3code/pull/60099) · Deleted characters in command output — `terminalOutput.test.ts` **36/36 passed** (287ms) at `b6e24d9206`.
 - [#60001](https://github.com/pingdotgg/t3code/pull/60001) · Stale GitHub checks waiting for retries — `gitHubPullRequestJson.test.ts` **28/28 passed** (378ms) at `1ea1f1b27f`.
 - [#60026](https://github.com/pingdotgg/t3code/pull/60026) · Saved relay descriptor reuse on reconnect — `Authorization.story.ts` **12/12 passed** (2.60s) at `8dacc6bbea`.
