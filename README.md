@@ -10,7 +10,7 @@ I’m Anand, an engineer, systems architect and founder of [Nomor Technology](ht
 
 <br clear="right" />
 
-![Open-source summary across T3 Code, Akshar, Flutter, and Freefall](https://raw.githubusercontent.com/nomobuilds/nomobuilds/6f8c859f1e917535356ec5b131e921b373f72f32/oss-overview.svg)
+![Open-source summary across T3 Code, Akshar, Flutter, and Freefall](https://raw.githubusercontent.com/nomobuilds/nomobuilds/af4984c0a970aa01c25bf2a8f3631d87e38055ab/oss-overview.svg)
 
 <p align="center"><a href="#nomor-technology"><strong>Nomor Technology &amp; Services</strong></a> · <a href="#t3-code"><strong>T3 Code</strong></a> · <a href="#akshar"><strong>Akshar</strong></a> · <a href="#flutter"><strong>Flutter</strong></a> · <a href="#freefall"><strong>Freefall</strong></a></p>
 
@@ -80,39 +80,39 @@ Every project below is publicly published with client permission on [nomor.tech/
 
 ## [T3 Code](https://github.com/pingdotgg/t3code)
 
-![25 merged PRs · 8 release credits (v0.1.17 and 7 nightlies) · 92 other reports fixed by contributors](https://raw.githubusercontent.com/nomobuilds/nomobuilds/6f8c859f1e917535356ec5b131e921b373f72f32/t3-results.svg)
+![26 merged PRs · 9 release credits (v0.1.17 and 8 nightlies) · 92 other reports fixed by contributors](https://raw.githubusercontent.com/nomobuilds/nomobuilds/af4984c0a970aa01c25bf2a8f3631d87e38055ab/t3-results.svg)
 
-Ten of [my 25 merged fixes](https://github.com/pingdotgg/t3code/pulls?q=is%3Apr+author%3Anomobuilds+is%3Amerged) touch mobile and fifteen are performance optimizations, with [3 performance patches](https://github.com/pingdotgg/t3code/pulls?q=is%3Apr+author%3Anomobuilds+is%3Aopen) open in review. As of [Dec 20, 2026](https://github.com/pingdotgg/t3code/commit/5d4d62926763836ba725d6b361e769917d894ae1), other contributors had fixed 92 of the [121 bugs I reported](https://github.com/pingdotgg/t3code/issues?q=is%3Aissue+author%3Anomobuilds).
+Ten of [my 26 merged fixes](https://github.com/pingdotgg/t3code/pulls?q=is%3Apr+author%3Anomobuilds+is%3Amerged) touch mobile and sixteen are performance optimizations, with [2 performance patches](https://github.com/pingdotgg/t3code/pulls?q=is%3Apr+author%3Anomobuilds+is%3Aopen) open in review. As of [Dec 20, 2026](https://github.com/pingdotgg/t3code/commit/6dd6a1fe3f9ae0fe8f301b2c42f85fe57bdeb79f), other contributors had fixed 92 of the [129 bugs I reported](https://github.com/pingdotgg/t3code/issues?q=is%3Aissue+author%3Anomobuilds).
 
-On Dec 19–20 I ran verified performance passes across server, relay, terminal, desktop, GitHub and mobile code: **21 PRs** (`15` merged, `3` open, `3` closed to rotate PR slots with branches kept on [my fork](https://github.com/nomobuilds/t3-fork)) and **37 standalone reports** (`32` merged, `3` with open PRs, `1` open, `1` closed not planned). Bars use a log10 scale because speedups span **13.9×** to **19,156×**.
+On Dec 19–20 I ran verified performance passes across server, relay, terminal, desktop, GitHub and mobile code: **21 PRs** (`16` merged, `2` open, `3` closed to rotate PR slots with branches kept on [my fork](https://github.com/nomobuilds/t3-fork)) and **37 standalone reports** (`32` merged, `3` with open PRs, `1` open, `1` closed not planned), plus **8 new verified Wave 1 issues** filed on Dec 20. Bars use a log10 scale because speedups span **13.9×** to **19,156×**.
 
-![Dec 19–20 optimization pass in T3 Code, base then trial in milliseconds on a log10 bar scale. Top Dec 19–20 PRs (12 of 18, checkmark means merged): Shown patch idx (merged) 34.28 to 0.226, Branch prefixes (merged) 123.4 to 1.09, DMG chunk search (merged) 9.56 to 0.091, Base ref choices (merged) 25.20 to 0.262, Split search (merged) 7.54 to 0.092, ACP shutdown (merged) 181.3 to 2.28, Diff fold Map (open) 136.1 to 1.82, Workflow inbox (merged) 0.536 to 0.0074, Composer tokens (open) 68.79 to 0.982, Thread search idx (merged) 0.720 to 0.043, Checkpoint diff (merged) 19.96 to 1.44, Nitro WS outbox (merged) 20.41 to 1.47. Top Dec 19 reports (8 of 37): GitHub 304 cache (merged) 25.54 to 0.0013, Remote tasks (merged) 2.83 to 0.0012, Transfer scan (merged) 3.99 to 0.0020, CDP payload (merged) 1.65 to 0.0008, Nitro test filter (open PR) 7.88 to 0.0050, ACP sessions idx (merged) 60.52 to 0.096, Live thought line (merged) 121.3 to 0.544, Ref cleanup CTE (merged) 127.5 to 0.661.](https://raw.githubusercontent.com/nomobuilds/nomobuilds/6f8c859f1e917535356ec5b131e921b373f72f32/t3-perf-dec19.svg)
+![Dec 19–20 optimization pass in T3 Code, base then trial in milliseconds on a log10 bar scale. Top Dec 19–20 PRs (12 of 18, checkmark means merged): Shown patch idx (merged) 34.28 to 0.226, Branch prefixes (merged) 123.4 to 1.09, DMG chunk search (merged) 9.56 to 0.091, Base ref choices (merged) 25.20 to 0.262, Split search (merged) 7.54 to 0.092, ACP shutdown (merged) 181.3 to 2.28, Diff fold Map (open) 136.1 to 1.82, Workflow inbox (merged) 0.536 to 0.0074, Composer tokens (open) 68.79 to 0.982, Thread search idx (merged) 0.720 to 0.043, Checkpoint diff (merged) 19.96 to 1.44, Nitro WS outbox (merged) 20.41 to 1.47. Top Dec 19 reports (8 of 37): GitHub 304 cache (merged) 25.54 to 0.0013, Remote tasks (merged) 2.83 to 0.0012, Transfer scan (merged) 3.99 to 0.0020, CDP payload (merged) 1.65 to 0.0008, Nitro test filter (open PR) 7.88 to 0.0050, ACP sessions idx (merged) 60.52 to 0.096, Live thought line (merged) 121.3 to 0.544, Ref cleanup CTE (merged) 127.5 to 0.661.](https://raw.githubusercontent.com/nomobuilds/nomobuilds/af4984c0a970aa01c25bf2a8f3631d87e38055ab/t3-perf-dec19.svg)
 
 <details>
-<summary><strong>Dec 19–20 performance PRs</strong> · 15 merged, 3 open, 3 rotated</summary>
+<summary><strong>Dec 19–20 performance PRs</strong> · 16 merged, 2 open, 3 rotated</summary>
 
 Small, single-problem patches verified with paired-median benchmarks and exact output equivalence on Apple silicon.
 
 | PR | Optimization | Paired Median (macOS) | Status |
 | :--- | :--- | :--- | :--- |
-| [#60907](https://github.com/pingdotgg/t3code/pull/60907) | Short-circuit `shownPatchIndices` after collecting 3 files | **34.28 → 0.226 ms** (151.61×) · `index: null`: 33.09 → 0.521 ms | **Merged** (main) |
+| [#60907](https://github.com/pingdotgg/t3code/pull/60907) | Short-circuit `shownPatchIndices` after collecting 3 files | **34.28 → 0.226 ms** (151.61×) · `index: null`: 33.09 → 0.521 ms | **Merged** (6517) |
 | [#60374](https://github.com/pingdotgg/t3code/pull/60374) | `O(1)` prefix lookups in `resolveAutoFeatureBranchName` | **123.4 → 1.09 ms** (112.73×, 10,000 branches) | **Merged** (6491) |
 | [#60408](https://github.com/pingdotgg/t3code/pull/60408) | Binary search overlapping chunks in `PartitionReader.read` | **9.56 → 0.091 ms** (105×) · e2e 13.80 → 3.54 ms | **Merged** (6491) |
-| [#60919](https://github.com/pingdotgg/t3code/pull/60919) | Index remote refs once in `buildBaseRefChoices` | **25.20 → 0.262 ms** (96.15×, 800×1,200 refs) | **Merged** (main) |
+| [#60919](https://github.com/pingdotgg/t3code/pull/60919) | Index remote refs once in `buildBaseRefChoices` | **25.20 → 0.262 ms** (96.15×, 800×1,200 refs) | **Merged** (6517) |
 | [#60192](https://github.com/pingdotgg/t3code/pull/60192) | Build grapheme offset table once per `splitSearchText` call | **7.54 → 0.092 ms** (81.6×, CJK) | **Merged** (6478) |
 | [#60132](https://github.com/pingdotgg/t3code/pull/60132) | Memoize POSIX process depths during ACP shutdown | **181.3 → 2.28 ms** (79.6×, 300 processes) | **Merged** (6478) |
 | [#60932](https://github.com/pingdotgg/t3code/pull/60932) | Clone test fold choices `Map` once in `foldAllPullRequestDiffs` | **136.1 → 1.82 ms** (74.81×, 100×100 ×500) | Open |
-| [#60847](https://github.com/pingdotgg/t3code/pull/60847) | Short-circuit workflow inbox `firstQuestion` traversal | **0.536 → 0.0074 ms** (72.7×) · 20-call: 7.58 → 0.061 ms | **Merged** (main) |
+| [#60847](https://github.com/pingdotgg/t3code/pull/60847) | Short-circuit workflow inbox `firstQuestion` traversal | **0.536 → 0.0074 ms** (72.7×) · 20-call: 7.58 → 0.061 ms | **Merged** (6517) |
 | [#60934](https://github.com/pingdotgg/t3code/pull/60934) | Guard math scan and binary-search overlaps in `composerContextEditorTokens` | **68.79 → 0.982 ms** (70.02×, math-heavy draft) | Open |
-| [#60853](https://github.com/pingdotgg/t3code/pull/60853) | Keep untouched thread search subjects cached across thread opens | **0.720 → 0.043 ms** (16.72×; Chromium 1.13 → 0.04 ms) | **Merged** (main) |
+| [#60853](https://github.com/pingdotgg/t3code/pull/60853) | Keep untouched thread search subjects cached across thread opens | **0.720 → 0.043 ms** (16.72×; Chromium 1.13 → 0.04 ms) | **Merged** (6517) |
 | [#60131](https://github.com/pingdotgg/t3code/pull/60131) | Compare checkpoint file summaries directly instead of `Schema.toEquivalence` | **19.96 → 1.44 ms** (13.9×, 1,000 files ×100) | **Merged** (6491) |
-| [#60854](https://github.com/pingdotgg/t3code/pull/60854) | Drain Nitro WebSocket outbox with head cursor instead of `shift` | **20.41 → 1.47 ms** (13.88×, 20,000 frames) | **Merged** (main) |
-| [#60945](https://github.com/pingdotgg/t3code/pull/60945) | Scan char codes instead of lookahead regex in `cjkSearchPairs` | **25.78 → 2.87 ms** (8.99×, 6K-char CJK ×50) · 7-char 3.35× | Open |
-| [#60896](https://github.com/pingdotgg/t3code/pull/60896) | Skip hidden RTF runs in one sticky regex scan | **21.16 → 2.66 ms** (7.95×) · wrapped 20.46 → 2.33 ms | **Merged** (main) |
-| [#60909](https://github.com/pingdotgg/t3code/pull/60909) | Parse PR `updatedAt` once per entry during Nitro list merge sort | **0.817 → 0.140 ms** (5.82×) · 3-env 0.269 → 0.073 ms | **Merged** (main) |
-| [#60884](https://github.com/pingdotgg/t3code/pull/60884) | Scan Niri KDL tokens by offset without per-token string slicing | **4.04 → 1.05 ms** (3.83×, 109.2 KB) · 1.9 KB ×50: 3.73× | **Merged** (main) |
-| [#60879](https://github.com/pingdotgg/t3code/pull/60879) | Skip per-CSI body slicing in terminal history sanitizer | **7.72 → 2.09 ms** (3.69×, 20×160 KiB SGR + OSC 133) | **Merged** (main) |
-| [#60887](https://github.com/pingdotgg/t3code/pull/60887) | Skip JSON round-trip in OpenCode compaction middleware when unchanged | **100.5 → 59.53 ms** (1.69×, 20×2.89 MiB pages) | **Merged** (main) |
+| [#60854](https://github.com/pingdotgg/t3code/pull/60854) | Drain Nitro WebSocket outbox with head cursor instead of `shift` | **20.41 → 1.47 ms** (13.88×, 20,000 frames) | **Merged** (6517) |
+| [#60945](https://github.com/pingdotgg/t3code/pull/60945) | Scan char codes instead of lookahead regex in `cjkSearchPairs` | **25.78 → 2.87 ms** (8.99×, 6K-char CJK ×50) · 7-char 3.35× | **Merged** (main) |
+| [#60896](https://github.com/pingdotgg/t3code/pull/60896) | Skip hidden RTF runs in one sticky regex scan | **21.16 → 2.66 ms** (7.95×) · wrapped 20.46 → 2.33 ms | **Merged** (6517) |
+| [#60909](https://github.com/pingdotgg/t3code/pull/60909) | Parse PR `updatedAt` once per entry during Nitro list merge sort | **0.817 → 0.140 ms** (5.82×) · 3-env 0.269 → 0.073 ms | **Merged** (6517) |
+| [#60884](https://github.com/pingdotgg/t3code/pull/60884) | Scan Niri KDL tokens by offset without per-token string slicing | **4.04 → 1.05 ms** (3.83×, 109.2 KB) · 1.9 KB ×50: 3.73× | **Merged** (6517) |
+| [#60879](https://github.com/pingdotgg/t3code/pull/60879) | Skip per-CSI body slicing in terminal history sanitizer | **7.72 → 2.09 ms** (3.69×, 20×160 KiB SGR + OSC 133) | **Merged** (6517) |
+| [#60887](https://github.com/pingdotgg/t3code/pull/60887) | Skip JSON round-trip in OpenCode compaction middleware when unchanged | **100.5 → 59.53 ms** (1.69×, 20×2.89 MiB pages) | **Merged** (6517) |
 | [#60133](https://github.com/pingdotgg/t3code/pull/60133) | Skip EOF state decode when a transcript has no unfinished tail | **2.71 → 0.0007 ms** (2,000 states) | Closed (rotated, on fork) |
 | [#60232](https://github.com/pingdotgg/t3code/pull/60232) | Replace prefix regex slicing and linear formula scans in `escapeProse` | **48.00 → 1.43 ms** (underscores) · bracketed 84.63 → 33.08 ms | Closed (rotated, on fork) |
 | [#60431](https://github.com/pingdotgg/t3code/pull/60431) | Memoize root comment lookups in Bitbucket `buildReviewThreads` | **8.72 → 1.29 ms** (6.75× deep reversed, 2,000 comments) | Closed (rotated, on fork) |
@@ -120,11 +120,15 @@ Small, single-problem patches verified with paired-median benchmarks and exact o
 </details>
 
 <details>
-<summary><strong>All 25 shipped fixes</strong> · demos and release credits</summary>
+<summary><strong>All 26 shipped fixes</strong> · demos and release credits</summary>
 
 The team recorded each shipped fix before and after. The first link is my report when I filed one, followed by the merged PR and demo where available.
 
 **Dec 20 · On main (pending next nightly)**
+
+- Scan char codes instead of lookahead regex in `cjkSearchPairs`. [#60945](https://github.com/pingdotgg/t3code/pull/60945) · **25.78 ms → 2.87 ms** (8.99×, 6,000-char CJK ×50) / **8.63 ms → 2.57 ms** (3.35×, 7-char CJK, synthetic)
+
+**[Dec 20 · Nightly 6517](https://github.com/pingdotgg/t3code/releases/tag/v0.1.18-nightly.20261220.6517)**
 
 - Index remote refs once in `buildBaseRefChoices`. [#60919](https://github.com/pingdotgg/t3code/pull/60919) · **25.20 ms → 0.262 ms** (800 local × 1,200 remote refs, synthetic)
 - Parse PR `updatedAt` once per entry during Nitro list merge sort. [#60909](https://github.com/pingdotgg/t3code/pull/60909) · **0.817 ms → 0.140 ms** unsorted (`7,628 → 500` `Date.parse` calls) / **0.269 ms → 0.073 ms** across 3 sorted envs (500 PRs, synthetic)
@@ -242,6 +246,24 @@ Filed on Dec 19 across Waves 1–4 against `main` (`ceac7e8b3d` → `3334902019`
 </details>
 
 <details>
+<summary><strong>8 Dec 20 verified bug & SQLite reports</strong> · 5 functional, 3 SQLite perf (open)</summary>
+
+Wave 1 read-only audit against `main` (`4709c22d70`), verified with standalone repros, paired-median benchmarks, and deduplication checks against issues, PRs, and recent commits.
+
+| Issue | Area | Finding & Proof | Status |
+| :--- | :--- | :--- | :--- |
+| [#61014](https://github.com/pingdotgg/t3code/issues/61014) | `apps/server` · Functional | `withChatGptSessionLock` makes `reacquire` unreachable via `Effect.raceFirst` and interrupts single-use OAuth refresh-token exchange mid-flight | Open |
+| [#61016](https://github.com/pingdotgg/t3code/issues/61016) | `apps/server` · Functional | `ThreadForkService.plan` leaks 7 transient/operational fields onto forked threads and side chats | Open |
+| [#61017](https://github.com/pingdotgg/t3code/issues/61017) | `apps/mobile` · Functional | Nitro `saveQueuedRunEdit` never removes deleted non-attachment context records, keeping stale mentions and failing validation past 200 records | Open |
+| [#61019](https://github.com/pingdotgg/t3code/issues/61019) | `apps/server` · Functional | GitLab `decodeMutationErrorsJson` silently succeeds on top-level GraphQL `errors` with `null` mutation payload, dropping Request Changes verdicts | Open |
+| [#61020](https://github.com/pingdotgg/t3code/issues/61020) | `apps/server` · Functional | `GitLabIssueTracker` fetches issue notes with `sort=asc` and without `activity_filter=only_comments`, hiding recent comments | Open |
+| [#61021](https://github.com/pingdotgg/t3code/issues/61021) | `apps/server` · SQLite Perf | `WorkflowStore.orphans` scans all historical cancelled `workflow_runs` every 15s instead of starting from `workflow_runs_unfinished` (**1.70 → 0.0087 ms**, **194×**) | Open |
+| [#61022](https://github.com/pingdotgg/t3code/issues/61022) | `apps/server` · SQLite Perf | `storageCleanup` `cleanWorktrees` full-scans & Schema-decodes deleted thread tombstones (**26.39 → 0.453 ms**, **58.3×** indexed; **28.86 → 2.54 ms**, **11.3×** SQL filter) | Open |
+| [#61023](https://github.com/pingdotgg/t3code/issues/61023) | `apps/server` · SQLite Perf | `CheckpointRestoreSafety` runs unmemoized N+1 `projects.get()` queries and a temp-B-tree sort on `getCheckpointScopeCwds` (**49.20 → 3.19 ms**, **15.4×**) | Open |
+
+</details>
+
+<details>
 <summary><strong>SQLite performance</strong> · 91.14 ms → 0.72 ms (127×) · chart, methodology & 21 merged fixes</summary>
 
 T3 checks child workflows every 15 seconds. With 1,024 running, it took **91.14 ms** to find that none had finished. Indexing each child by parent and wait cut my test to **0.72 ms**.
@@ -351,9 +373,36 @@ All three passed CI with iPhone simulator checks; closed on Dec 19 to free up up
 </details>
 
 <details>
-<summary><strong>20 external PR reviews, OpenCode, fork experiments & open reports</strong></summary>
+<summary><strong>42 external PR reviews, OpenCode, fork experiments & open reports</strong></summary>
 
-**18 Linux PR reviews · Boat VM** (Ubuntu 24.04 x86_64, 8 vCPU, Node v24.22.1) + **2 SQLite reviews** ([#58323](https://github.com/pingdotgg/t3code/pull/58323), [#58329](https://github.com/pingdotgg/t3code/pull/58329), both **Merged**).
+**22 Dec 20 formal PR reviews · Boat VM Waves 1–3** (Ubuntu 24.04.4 x86_64, Node v26.14.0, `vp v1.11.1`, formal `--comment` reviews).
+
+| Wave | PR | Tests & Check | Key Verified Finding |
+| :--- | :--- | :--- | :--- |
+| W1 | [#60949](https://github.com/pingdotgg/t3code/pull/60949#pullrequestreview-6429704593) | `100/100` · check pass | `recoverShells` second loop still runs inside `lock.withPermit`; `reconcile` fan-out lacks timeout |
+| W1 | [#60948](https://github.com/pingdotgg/t3code/pull/60948#pullrequestreview-6429706363) | `305/305` · check pass | `activateGoal` checks `activation.limited` only before `thread/goal/set`; OpenCode reason prefix ambiguity |
+| W1 | [#60911](https://github.com/pingdotgg/t3code/pull/60911#pullrequestreview-6429707616) | `247/247` · check pass | `recordedSteersAtStop` skips cached `live.transcriptPath`; `finalizeClaudeTurn` skips lookup on retry rewrite |
+| W1 | [#60941](https://github.com/pingdotgg/t3code/pull/60941#pullrequestreview-6429709217) | `97/97` · check pass | Raw HTML check disables block caching on JSX/generics/autolinks (`<View>` test sample) |
+| W1 | [#60803](https://github.com/pingdotgg/t3code/pull/60803#pullrequestreview-6429710658) | `3/3` · check pass | `prepare` throw leaves `managedRelaySessionAtom` active with live token reader |
+| W1 | [#60778](https://github.com/pingdotgg/t3code/pull/60778#pullrequestreview-6429712154) | `43/43` · check pass | `homeCanBeExplicitProject` checks unresolved `homeDir` (symlinked `HOME -> /` bypass) |
+| W1 | [#60712](https://github.com/pingdotgg/t3code/pull/60712#pullrequestreview-6429713035) | `33/33` · check pass | `json_set(..., '$.output', NULL)` keeps `"output": null`; pre-trim `octet_length` forces 1-row pages |
+| W2 | [#60962](https://github.com/pingdotgg/t3code/pull/60962#pullrequestreview-6429812074) | `22/22` · check pass | Duplicate day buckets dropped while `sessionsByProvider` still double-counts |
+| W2 | [#60952](https://github.com/pingdotgg/t3code/pull/60952#pullrequestreview-6429813784) | `25/25` · check pass | `HEAD` regex skips detached-HEAD plain checkouts; verified Git 2.43 removes `.git/worktrees` |
+| W2 | [#60953](https://github.com/pingdotgg/t3code/pull/60953#pullrequestreview-6429814782) | `29/29` · check pass | Solid correctness; minor extra scan & upfront map build on repeat-page no-ops |
+| W2 | [#60713](https://github.com/pingdotgg/t3code/pull/60713#pullrequestreview-6429817011) | `91/91` · check pass | `AGY_UNIFIED_LOGIN=0` mismatch; exact-case `SSL_CERT_*` checks; login env drift |
+| W2 | [#60564](https://github.com/pingdotgg/t3code/pull/60564#pullrequestreview-6429820439) | `13/13` · fmt fail | Formatting fail at lines 151–154; unconditional cooldown blocks `request.refresh === true` |
+| W2 | [#60533](https://github.com/pingdotgg/t3code/pull/60533#pullrequestreview-6429821771) | `35/35` · check pass | Bare `powershell.exe` without `-WindowStyle Hidden` / `SystemRoot`; omits `Roaming`/`OverDataLimit` |
+| W2 | [#60819](https://github.com/pingdotgg/t3code/pull/60819#pullrequestreview-6429824486) | `28/28` · i18n pass | `delayTypedWarning` skips 500 ms delay only on `insertFromPaste`, not drop/autocomplete |
+| W3 | [#60975](https://github.com/pingdotgg/t3code/pull/60975#pullrequestreview-6429875471) | `34/34` · check pass | Clean narrowing; `primaryServerConfigAtom` still ticks on host-pressure/provider updates |
+| W3 | [#60959](https://github.com/pingdotgg/t3code/pull/60959#pullrequestreview-6429875571) | `90/90` · check pass | Clean split; noted missing regression tests in `threadInbox` & `idleThreadPages` |
+| W3 | [#60954](https://github.com/pingdotgg/t3code/pull/60954#pullrequestreview-6429875637) | `19/19` · check pass | Clean planner fix; minor outer-parens note on `nonPlaceholderMessageCondition` |
+| W3 | [#60946](https://github.com/pingdotgg/t3code/pull/60946#pullrequestreview-6429875715) | `22/22` · check pass | Clean planner hint; `subjectFirst` covers only `"completed"` status |
+| W3 | [#60516](https://github.com/pingdotgg/t3code/pull/60516#pullrequestreview-6429877928) | `249/249` · check pass | Clean exit-code parse; non-empty `stdout`/`stderr` drops `fallbackValue` |
+| W3 | [#60491](https://github.com/pingdotgg/t3code/pull/60491#pullrequestreview-6429878030) | `161/161` · check pass | `model === selection?.model` retains stale thinking options on legacy suffixed ID transition |
+| W3 | [#60474](https://github.com/pingdotgg/t3code/pull/60474#pullrequestreview-6429878146) | `98/98` · check pass | Post-yield recheck omits `backgroundFinalizeGeneration` and `!hasDeferredBackgroundWork` |
+| W3 | [#60466](https://github.com/pingdotgg/t3code/pull/60466#pullrequestreview-6429878238) | `182/182` · i18n pass | Android Nitro skips `markdownWithNativeAutolinks` off iOS; `ThreadFeed` skips URL normalization |
+
+**18 earlier Linux PR reviews · Boat VM** (Ubuntu 24.04 x86_64, 8 vCPU, Node v24.22.1) + **2 SQLite reviews** ([#58323](https://github.com/pingdotgg/t3code/pull/58323), [#58329](https://github.com/pingdotgg/t3code/pull/58329), both **Merged**).
 
 | PR | Area | Verification | Status |
 | :--- | :--- | :--- | :--- |
@@ -399,12 +448,12 @@ Open-source, offline, privacy-first Nepali keyboard and language engine.
 
 ## [Flutter](https://github.com/flutter/flutter)
 
-11 open PRs across the Flutter SDK and documentation site.
+15 open PRs across the Flutter SDK and documentation site.
 
 <details>
-<summary><strong>11 open PRs</strong> · 5 SDK fixes, 6 documentation improvements</summary>
+<summary><strong>15 open PRs</strong> · 9 SDK fixes, 6 documentation improvements</summary>
 
-**SDK (`flutter/flutter` · 5 open)**
+**SDK (`flutter/flutter` · 9 open)**
 
 | PR | Title | Status |
 | :--- | :--- | :--- |
@@ -413,6 +462,10 @@ Open-source, offline, privacy-first Nepali keyboard and language engine.
 | [#199074](https://github.com/flutter/flutter/pull/199074) | Keep typing after clicking a label inside a `TextFieldTapRegion` with semantics enabled | Open |
 | [#199075](https://github.com/flutter/flutter/pull/199075) | Search `PATH` when the `which` utility is unavailable | Open |
 | [#199077](https://github.com/flutter/flutter/pull/199077) | Check invisible input styles without relying on CSS shorthand serialization | Open |
+| [#199079](https://github.com/flutter/flutter/pull/199079) | Prevent automatic Firefox updates in felt’s macOS test profile | Open |
+| [#199085](https://github.com/flutter/flutter/pull/199085) | Keep the first-run dialog from taking focus in headless Firefox on macOS | Open |
+| [#199088](https://github.com/flutter/flutter/pull/199088) | Send semantics updates when only the input type, locale or controlled nodes change | Open |
+| [#199090](https://github.com/flutter/flutter/pull/199090) | Load package-root `flutter_test_config.dart` in Chrome tests | Open |
 
 **Docs (`flutter/website` · 6 open)**
 
