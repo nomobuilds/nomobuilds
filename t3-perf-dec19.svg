@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1808" viewBox="0 0 672 1125" role="img" aria-labelledby="title description">
   <title id="title">Dec 19–20 optimization pass in T3 Code</title>
-  <desc id="description">Standalone paired medians in milliseconds, base then trial, on a log10 bar scale. Top Dec 19–20 PRs (12 of 17, checkmark means merged): Shown patch idx (merged) 34.28 to 0.226, Branch prefixes (merged) 123.4 to 1.09, DMG chunk search (merged) 9.56 to 0.091, Base ref choices (open) 25.20 to 0.262, Split search (merged) 7.54 to 0.092, ACP shutdown (merged) 181.3 to 2.28, Diff fold Map (open) 136.1 to 1.82, Workflow inbox (merged) 0.536 to 0.0074, Composer tokens (open) 68.79 to 0.982, Thread search idx (merged) 0.720 to 0.043, Checkpoint diff (merged) 19.96 to 1.44, Nitro WS outbox (merged) 20.41 to 1.47. Top Dec 19 reports (8 of 37): GitHub 304 cache (merged) 25.54 to 0.0013, Remote tasks (merged) 2.83 to 0.0012, Transfer scan (merged) 3.99 to 0.0020, CDP payload (merged) 1.65 to 0.0008, Nitro test filter (open PR) 7.88 to 0.0050, ACP sessions idx (merged) 60.52 to 0.096, Live thought line (merged) 121.3 to 0.544, Ref cleanup CTE (merged) 127.5 to 0.661.</desc>
+  <desc id="description">Standalone paired medians in milliseconds, base then trial, on a log10 bar scale. Top Dec 19–20 PRs (12 of 18, checkmark means merged): Shown patch idx (merged) 34.28 to 0.226, Branch prefixes (merged) 123.4 to 1.09, DMG chunk search (merged) 9.56 to 0.091, Base ref choices (merged) 25.20 to 0.262, Split search (merged) 7.54 to 0.092, ACP shutdown (merged) 181.3 to 2.28, Diff fold Map (open) 136.1 to 1.82, Workflow inbox (merged) 0.536 to 0.0074, Composer tokens (open) 68.79 to 0.982, Thread search idx (merged) 0.720 to 0.043, Checkpoint diff (merged) 19.96 to 1.44, Nitro WS outbox (merged) 20.41 to 1.47. Top Dec 19 reports (8 of 37): GitHub 304 cache (merged) 25.54 to 0.0013, Remote tasks (merged) 2.83 to 0.0012, Transfer scan (merged) 3.99 to 0.0020, CDP payload (merged) 1.65 to 0.0008, Nitro test filter (open PR) 7.88 to 0.0050, ACP sessions idx (merged) 60.52 to 0.096, Live thought line (merged) 121.3 to 0.544, Ref cleanup CTE (merged) 127.5 to 0.661.</desc>
   <defs>
     <linearGradient id="night" x2="1" y2=".3">
       <stop stop-color="#10233a"/>
@@ -33,7 +33,7 @@
     <text x="556" y="36" text-anchor="middle">Speedup</text>
   </g>
   <g font-family="Arial, Helvetica, sans-serif" font-size="13" letter-spacing="1.2" font-weight="700">
-    <text x="22" y="74" fill="#ffa790">TOP DEC 19–20 PRS (12 OF 17 · ✓ MERGED)</text>
+    <text x="22" y="74" fill="#ffa790">TOP DEC 19–20 PRS (12 OF 18 · ✓ MERGED)</text>
     <text x="22" y="690" fill="#8be2cf">TOP DEC 19 REPORTS (8 OF 37 · ✓ MERGED)</text>
   </g>
   <g font-family="Arial, Helvetica, sans-serif" font-size="23" fill="#f4f8ff">
@@ -62,11 +62,11 @@
       <text x="650" y="8" text-anchor="end" font-weight="700">105×</text>
     </g>
     <g transform="translate(0 255)">
-      <text x="22" y="8">Base ref choices</text>
+      <text x="22" y="8">Base ref choices <tspan fill="#93eed4" font-size="20">✓</tspan></text>
       <text x="315" y="8" text-anchor="end" fill="#ffc29e">25.20</text>
-      <text x="438" y="8" text-anchor="end" fill="#ffd08d" font-weight="700">0.262</text>
+      <text x="438" y="8" text-anchor="end" fill="#93eed4" font-weight="700">0.262</text>
       <rect x="460" y="-5" width="78" height="10" rx="3" fill="#40536c"/>
-      <rect x="460" y="-5" width="36.12" height="10" rx="3" fill="url(#amber)"/>
+      <rect x="460" y="-5" width="36.12" height="10" rx="3" fill="url(#mint)"/>
       <text x="650" y="8" text-anchor="end" font-weight="700">96.2×</text>
     </g>
     <g transform="translate(0 304)">
@@ -198,5 +198,5 @@
       <text x="650" y="8" text-anchor="end" font-weight="700">193×</text>
     </g>
   </g>
-  <text x="22" y="1113" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#9fb2cc">Log10 bar scale · standalone macOS medians (Node v26 / SQLite 3.54.1, main @ c5be61f0bb)</text>
+  <text x="22" y="1113" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#9fb2cc">Log10 bar scale · standalone macOS medians (Node v26 / SQLite 3.54.1, main @ 5d4d629267)</text>
 </svg>

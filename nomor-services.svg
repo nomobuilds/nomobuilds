@@ -1,0 +1,131 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="390" viewBox="0 0 720 260" role="img" aria-labelledby="title description">
+  <title id="title">Nomor Technology services and capabilities</title>
+  <desc id="description">Eight core capabilities across Nomor Technology, Limi Creatives, and ProtozoaHost: Full-Stack Web, Mobile Apps, Product UI/UX, E-Commerce, Dashboards and APIs, AI and Performance, Security and Care, and Teams and Hosting. One point of contact serving Nepal, the United States, and Australia with 18 public builds.</desc>
+  <defs>
+    <linearGradient id="nomor-dusk" x2="1" y2=".3">
+      <stop stop-color="#10233a"/>
+      <stop offset=".55" stop-color="#192b46"/>
+      <stop offset="1" stop-color="#272c49"/>
+    </linearGradient>
+  </defs>
+  <rect width="720" height="260" rx="16" fill="url(#nomor-dusk)"/>
+  <g font-family="Arial, Helvetica, sans-serif">
+    <!-- Header -->
+    <circle cx="20" cy="22" r="3" fill="#ffa790"/>
+    <text x="29" y="26" font-size="11.5" font-weight="700" letter-spacing="0.9" fill="#ffa790">NOMOR TECHNOLOGY · SERVICES &amp; CAPABILITIES</text>
+    <text x="704" y="26" text-anchor="end" font-size="11" fill="#9fb2cc">Kathmandu, Nepal · Davis, CA · nomor.tech</text>
+
+    <!-- Row 1 -->
+    <!-- Card 1: Full-Stack Web -->
+    <g transform="translate(16 42)">
+      <rect width="166" height="86" rx="11" fill="#ffffff" fill-opacity="0.045" stroke="#485973" stroke-opacity="0.65"/>
+      <rect x="12" y="10" width="22" height="22" rx="6" fill="#ffa790" fill-opacity="0.14"/>
+      <g transform="translate(15 13)" fill="none" stroke="#ffa790" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M5 4 1.5 8 5 12M11 4l3.5 4L11 12M9 3 7 13"/>
+      </g>
+      <text x="12" y="47" font-size="12.5" font-weight="700" fill="#ffffff">Full-Stack Web</text>
+      <text x="12" y="62" font-size="10.5" fill="#e4ecf7">Websites &amp; custom web apps</text>
+      <text x="12" y="76" font-size="9.8" fill="#9fb2cc">CMS, APIs &amp; technical SEO</text>
+    </g>
+
+    <!-- Card 2: Mobile Apps -->
+    <g transform="translate(190 42)">
+      <rect width="166" height="86" rx="11" fill="#ffffff" fill-opacity="0.045" stroke="#485973" stroke-opacity="0.65"/>
+      <rect x="12" y="10" width="22" height="22" rx="6" fill="#89c4ff" fill-opacity="0.14"/>
+      <g transform="translate(15 13)" fill="none" stroke="#89c4ff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="4" y="1.5" width="8" height="13" rx="1.8"/>
+        <path d="M7.2 12h1.6"/>
+      </g>
+      <text x="12" y="47" font-size="12.5" font-weight="700" fill="#ffffff">Mobile Apps</text>
+      <text x="12" y="62" font-size="10.5" fill="#e4ecf7">iOS &amp; Android, one codebase</text>
+      <text x="12" y="76" font-size="9.8" fill="#9fb2cc">Flutter, React Native &amp; PWA</text>
+    </g>
+
+    <!-- Card 3: Product UI/UX -->
+    <g transform="translate(364 42)">
+      <rect width="166" height="86" rx="11" fill="#ffffff" fill-opacity="0.045" stroke="#485973" stroke-opacity="0.65"/>
+      <rect x="12" y="10" width="22" height="22" rx="6" fill="#ffd08d" fill-opacity="0.14"/>
+      <g transform="translate(15 13)" fill="none" stroke="#ffd08d" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="1.8" y="1.8" width="5.2" height="5.2" rx="1"/>
+        <rect x="9" y="1.8" width="5.2" height="5.2" rx="1"/>
+        <rect x="1.8" y="9" width="5.2" height="5.2" rx="1"/>
+        <rect x="9" y="9" width="5.2" height="5.2" rx="1"/>
+      </g>
+      <text x="12" y="47" font-size="12.5" font-weight="700" fill="#ffffff">Product UI/UX</text>
+      <text x="12" y="62" font-size="10.5" fill="#e4ecf7">Research &amp; prototyping</text>
+      <text x="12" y="76" font-size="9.8" fill="#9fb2cc">Token-based design systems</text>
+    </g>
+
+    <!-- Card 4: E-Commerce -->
+    <g transform="translate(538 42)">
+      <rect width="166" height="86" rx="11" fill="#ffffff" fill-opacity="0.045" stroke="#485973" stroke-opacity="0.65"/>
+      <rect x="12" y="10" width="22" height="22" rx="6" fill="#8be2cf" fill-opacity="0.14"/>
+      <g transform="translate(15 13)" fill="none" stroke="#8be2cf" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M2.5 5.5h11l-1 8.5h-9Z"/>
+        <path d="M5.5 5.5V4a2.5 2.5 0 0 1 5 0v1.5"/>
+      </g>
+      <text x="12" y="47" font-size="12.5" font-weight="700" fill="#ffffff">E-Commerce</text>
+      <text x="12" y="62" font-size="10.5" fill="#e4ecf7">Stores &amp; marketplaces</text>
+      <text x="12" y="76" font-size="9.8" fill="#9fb2cc">Stripe, PayPal, eSewa, Khalti</text>
+    </g>
+
+    <!-- Row 2 -->
+    <!-- Card 5: Dashboards & APIs -->
+    <g transform="translate(16 136)">
+      <rect width="166" height="86" rx="11" fill="#ffffff" fill-opacity="0.045" stroke="#485973" stroke-opacity="0.65"/>
+      <rect x="12" y="10" width="22" height="22" rx="6" fill="#89c4ff" fill-opacity="0.14"/>
+      <g transform="translate(15 13)" fill="none" stroke="#89c4ff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+        <ellipse cx="8" cy="3.8" rx="5.5" ry="2.2"/>
+        <path d="M2.5 3.8v8.4c0 1.2 2.5 2.2 5.5 2.2s5.5-1 5.5-2.2V3.8"/>
+        <path d="M2.5 8c0 1.2 2.5 2.2 5.5 2.2s5.5-1 5.5-2.2"/>
+      </g>
+      <text x="12" y="47" font-size="12.5" font-weight="700" fill="#ffffff">Dashboards &amp; APIs</text>
+      <text x="12" y="62" font-size="10.5" fill="#e4ecf7">Admin &amp; internal tools</text>
+      <text x="12" y="76" font-size="9.8" fill="#9fb2cc">REST, GraphQL &amp; DB design</text>
+    </g>
+
+    <!-- Card 6: AI & Performance -->
+    <g transform="translate(190 136)">
+      <rect width="166" height="86" rx="11" fill="#ffffff" fill-opacity="0.045" stroke="#485973" stroke-opacity="0.65"/>
+      <rect x="12" y="10" width="22" height="22" rx="6" fill="#ffa790" fill-opacity="0.14"/>
+      <g transform="translate(15 13)" fill="none" stroke="#ffa790" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M9 1.5 3.2 9h4.6L7 14.5 12.8 7H8.2Z"/>
+      </g>
+      <text x="12" y="47" font-size="12.5" font-weight="700" fill="#ffffff">AI &amp; Performance</text>
+      <text x="12" y="62" font-size="10.5" fill="#e4ecf7">Agents, bots &amp; workflows</text>
+      <text x="12" y="76" font-size="9.8" fill="#9fb2cc">Measured runtime speedups</text>
+    </g>
+
+    <!-- Card 7: Security & Care -->
+    <g transform="translate(364 136)">
+      <rect width="166" height="86" rx="11" fill="#ffffff" fill-opacity="0.045" stroke="#485973" stroke-opacity="0.65"/>
+      <rect x="12" y="10" width="22" height="22" rx="6" fill="#8be2cf" fill-opacity="0.14"/>
+      <g transform="translate(15 13)" fill="none" stroke="#8be2cf" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M8 1.5 2.5 3.8v4.1c0 3.3 2.3 5.7 5.5 6.8 3.2-1.1 5.5-3.5 5.5-6.8V3.8Z"/>
+        <path d="m5.5 8 1.8 1.8L10.8 6"/>
+      </g>
+      <text x="12" y="47" font-size="12.5" font-weight="700" fill="#ffffff">Security &amp; Care</text>
+      <text x="12" y="62" font-size="10.5" fill="#e4ecf7">Audits, hardening &amp; HTTPS</text>
+      <text x="12" y="76" font-size="9.8" fill="#9fb2cc">Cloudflare &amp; compliance</text>
+    </g>
+
+    <!-- Card 8: Teams & Hosting -->
+    <g transform="translate(538 136)">
+      <rect width="166" height="86" rx="11" fill="#ffffff" fill-opacity="0.045" stroke="#485973" stroke-opacity="0.65"/>
+      <rect x="12" y="10" width="22" height="22" rx="6" fill="#ffd08d" fill-opacity="0.14"/>
+      <g transform="translate(15 13)" fill="none" stroke="#ffd08d" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="2" y="2" width="12" height="5" rx="1.2"/>
+        <rect x="2" y="9" width="12" height="5" rx="1.2"/>
+        <path d="M4.5 4.5h.01M4.5 11.5h.01"/>
+      </g>
+      <text x="12" y="47" font-size="12.5" font-weight="700" fill="#ffffff">Teams &amp; Hosting</text>
+      <text x="12" y="62" font-size="10.5" fill="#e4ecf7">Dedicated teams &amp; DevOps</text>
+      <text x="12" y="76" font-size="9.8" fill="#9fb2cc">Managed via ProtozoaHost</text>
+    </g>
+
+    <!-- Footer -->
+    <path d="M16 231h688" stroke="#485973" stroke-opacity="0.55"/>
+    <text x="16" y="249" font-size="10.5" fill="#9fb2cc">One point of contact · Nomor Engineering · Limi Creatives · ProtozoaHost</text>
+    <text x="704" y="249" text-anchor="end" font-size="10.5" font-weight="600" fill="#e4ecf7">18 public builds</text>
+  </g>
+</svg>
