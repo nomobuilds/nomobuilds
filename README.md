@@ -12,7 +12,7 @@ I’m Anand, an engineer, systems architect and founder of [Nomor Technology](ht
 
 ## [T3 Code](https://github.com/pingdotgg/t3code)
 
-![17 merged PRs · 8 release credits (v0.1.17 and 7 nightlies) · 92 other reports fixed by contributors](t3-results.svg?v=20261220-17)
+![17 merged PRs · 8 release credits (v0.1.17 and 7 nightlies) · 92 other reports fixed by contributors](https://raw.githubusercontent.com/nomobuilds/nomobuilds/207aaac710a4047ad75ea0ca1d1f8ea8264a6483/t3-results.svg)
 
 Seven of [my 17 merged fixes](https://github.com/pingdotgg/t3code/pulls?q=is%3Apr+author%3Anomobuilds+is%3Amerged) are on mobile and seven are performance optimizations, with [2 performance patches](https://github.com/pingdotgg/t3code/pulls?q=is%3Apr+author%3Anomobuilds+is%3Aopen) open in review. As of [Dec 20, 2026](https://github.com/pingdotgg/t3code/commit/d08e190761b7fa209ee2542705762ac19b796467), other contributors had fixed 92 of the [121 bugs I reported](https://github.com/pingdotgg/t3code/issues?q=is%3Aissue+author%3Anomobuilds).
 
@@ -235,7 +235,7 @@ All three passed CI with iPhone simulator checks; I closed them on Dec 19 to fre
 
 On Dec 19–20 I ran verified performance passes across server, relay, terminal, desktop, GitHub and mobile code: **12 PRs** (`7` merged, `2` open, `3` closed to rotate PR slots with branches kept on [my fork](https://github.com/nomobuilds/t3-fork)) and **37 standalone reports** (`32` already merged, `3` with open PRs, `1` open, `1` closed not planned). Bars below use a log10 scale because speedups run from **3.69×** to **19,156×**.
 
-![Dec 19–20 optimization pass in milliseconds, base to trial on a log10 bar scale. Dec 19–20 PRs: Branch prefixes (merged) 123.4 to 1.09, DMG chunk search (merged) 9.56 to 0.091, Split search (merged) 7.54 to 0.092, ACP shutdown (merged) 181.3 to 2.28, Workflow inbox (merged) 0.536 to 0.0074, Thread search idx (merged) 0.720 to 0.043, Checkpoint diff (merged) 19.96 to 1.44, Nitro WS outbox 20.41 to 1.47, CSI sanitizer 7.72 to 2.09. Top Dec 19 reports: GitHub 304 cache (merged) 25.54 to 0.0013, Remote tasks (merged) 2.83 to 0.0012, Transfer scan (merged) 3.99 to 0.0020, CDP payload (merged) 1.65 to 0.0008, Nitro test filter 7.88 to 0.0050, ACP sessions idx (merged) 60.52 to 0.096, Live thought line (merged) 121.3 to 0.544, Ref cleanup CTE (merged) 127.5 to 0.661.](t3-perf-dec19.svg?v=20261220-17)
+![Dec 19–20 optimization pass in milliseconds, base to trial on a log10 bar scale. Dec 19–20 PRs: Branch prefixes (merged) 123.4 to 1.09, DMG chunk search (merged) 9.56 to 0.091, Split search (merged) 7.54 to 0.092, ACP shutdown (merged) 181.3 to 2.28, Workflow inbox (merged) 0.536 to 0.0074, Thread search idx (merged) 0.720 to 0.043, Checkpoint diff (merged) 19.96 to 1.44, Nitro WS outbox 20.41 to 1.47, CSI sanitizer 7.72 to 2.09. Top Dec 19 reports: GitHub 304 cache (merged) 25.54 to 0.0013, Remote tasks (merged) 2.83 to 0.0012, Transfer scan (merged) 3.99 to 0.0020, CDP payload (merged) 1.65 to 0.0008, Nitro test filter 7.88 to 0.0050, ACP sessions idx (merged) 60.52 to 0.096, Live thought line (merged) 121.3 to 0.544, Ref cleanup CTE (merged) 127.5 to 0.661.](https://raw.githubusercontent.com/nomobuilds/nomobuilds/207aaac710a4047ad75ea0ca1d1f8ea8264a6483/t3-perf-dec19.svg)
 
 <details>
 <summary><strong>12 Dec 19–20 performance PRs · 7 merged, 2 open, 3 closed for slot rotation</strong></summary>
