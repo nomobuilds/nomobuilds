@@ -4,28 +4,92 @@
 
 I’m Anand, an engineer, systems architect and founder of [Nomor Technology](https://nomor.tech/) in Kathmandu. I build tools for coding agents. I want to start work on my Mac, pick it up on my phone and keep going without explaining the project twice.
 
-[Follow on X](https://x.com/Shahanandnp) · [LinkedIn](https://www.linkedin.com/in/shahanandnp/) · [Nomor](https://nomor.tech/)
+[Follow on X](https://x.com/Shahanandnp) · [LinkedIn](https://www.linkedin.com/in/shahanandnp/) · [Nomor](https://nomor.tech/) · [Company GitHub](https://github.com/Nomor-Technology-Nomor-LLC)
 
 ![Profile views](https://komarev.com/ghpvc/?username=nomobuilds&label=Profile+views&color=192b46&style=flat)
 
 <br clear="right" />
 
-![Open-source summary across T3 Code, Akshar, Flutter, and Freefall](https://raw.githubusercontent.com/nomobuilds/nomobuilds/07581ce7419495689bc26697c1854b790aaf8bdd/oss-overview.svg)
+![Open-source summary across T3 Code, Akshar, Flutter, and Freefall](https://raw.githubusercontent.com/nomobuilds/nomobuilds/6f8c859f1e917535356ec5b131e921b373f72f32/oss-overview.svg)
 
-<p align="center"><a href="#t3-code"><strong>T3 Code</strong></a> · <a href="#akshar"><strong>Akshar</strong></a> · <a href="#flutter"><strong>Flutter</strong></a> · <a href="#freefall"><strong>Freefall</strong></a></p>
+<p align="center"><a href="#nomor-technology"><strong>Nomor Technology &amp; Services</strong></a> · <a href="#t3-code"><strong>T3 Code</strong></a> · <a href="#akshar"><strong>Akshar</strong></a> · <a href="#flutter"><strong>Flutter</strong></a> · <a href="#freefall"><strong>Freefall</strong></a></p>
+
+## [Nomor Technology](https://github.com/Nomor-Technology-Nomor-LLC)
+
+**Simple idea. Serious work.** Founded in 2023 in Maitidevi, Kathmandu (`UTC+5:45`) with **Nomor LLC** in Davis, California handling US contracting and billing. One point of contact coordinates engineering (**[Nomor Technology](https://nomor.tech)**), brand design and content (**[Limi Creatives](https://limicreatives.com)**), and managed hosting (**[ProtozoaHost](https://protozoahost.com)**, since 2019) — full org profile at **[github.com/Nomor-Technology-Nomor-LLC](https://github.com/Nomor-Technology-Nomor-LLC)**.
+
+![Nomor Technology services and capabilities: Full-Stack Web, Mobile Apps, Product UI/UX, E-Commerce, Dashboards and APIs, AI and Performance, Security and Care, and Teams and Hosting.](https://raw.githubusercontent.com/nomobuilds/nomobuilds/6f8c859f1e917535356ec5b131e921b373f72f32/nomor-services.svg)
+
+<details>
+<summary><strong>Services &amp; the Nomor Group</strong> · 8 core capabilities, 3 specialized companies</summary>
+
+Service offerings reflect our live public catalog at [nomor.tech/services](https://nomor.tech/services).
+
+| Pillar | What We Build &amp; Run | Group Lead |
+| :--- | :--- | :--- |
+| **Full-Stack Web &amp; Technical SEO** | Business websites with a CMS, custom web applications, clean architecture, structured data, sitemaps, redirects, and metadata | Nomor Technology |
+| **Mobile Apps (iOS &amp; Android)** | Cross-platform apps built with Flutter, React Native, or PWAs, including App Store &amp; Google Play launch, push notifications, analytics, and in-app payments | Nomor Technology |
+| **Product UI/UX &amp; Design Systems** | UX research, wireframes, interactive prototyping, responsive UI design, and token-based design systems (plus standalone brand identity and copy) | Nomor Technology &amp; Limi Creatives |
+| **E-Commerce &amp; Marketplaces** | Online stores and multi-vendor marketplaces with catalogs, checkout, and payment rails including Stripe, PayPal, eSewa, Khalti, and Fonepay | Nomor Technology |
+| **Dashboards, APIs &amp; Databases** | Admin panels, internal operations tools, REST &amp; GraphQL API integrations, and database design | Nomor Technology |
+| **AI, Automation &amp; Performance** | Custom AI chatbots, workflow automation bots, AI/coding-agent integrations, and benchmark-verified runtime optimization | Nomor Technology |
+| **Security Hardening &amp; Compliance** | Security audits, hardening, malware removal, hacked-site repair, HTTPS, Cloudflare protection, and compliance support | Nomor Technology |
+| **Dedicated Teams, DevOps &amp; Hosting** | Dedicated engineering teams or fixed-scope projects, post-launch updates and fixes, domains (including `.np`), SSL, VPS, dedicated/GPU servers, and migrations | Nomor Technology &amp; ProtozoaHost |
+
+**The Nomor Group**
+
+| Company | Focus | Role in the Group |
+| :--- | :--- | :--- |
+| **[Nomor Technology](https://nomor.tech)** | Software Engineering &amp; AI | Full-stack web, mobile apps, UI/UX systems, APIs, security, DevOps &amp; US contracting via Nomor LLC |
+| **[Limi Creatives](https://limicreatives.com)** | Brand, Design &amp; Content | Brand identity, graphic design, standalone UI/UX, copywriting, content, social media, paid ads &amp; marketing SEO |
+| **[ProtozoaHost](https://protozoahost.com)** | Managed Hosting &amp; Domains | Shared, WordPress, cloud, VPS, dedicated/GPU &amp; app hosting, domains (including `.np`), SSL &amp; migrations (since 2019) |
+
+<sub>Also in development across our group (announced on <a href="https://nomor.tech">nomor.tech</a>): <strong>NomorCloud</strong>, <strong>NomorKit</strong>, and <strong>Nomor.ai</strong>.</sub>
+
+</details>
+
+<details>
+<summary><strong>18 public client builds</strong> · Nepal, United States &amp; Australia</summary>
+
+Every project below is publicly published with client permission on [nomor.tech/work](https://nomor.tech/work). Client codebases remain private.
+
+| Category | Project | Scope | Public Links |
+| :--- | :--- | :--- | :--- |
+| **Web &amp; Mobile Platforms** | **ShopIt Nepal** | Grocery delivery web store + iOS &amp; Android apps (hosting &amp; care) | [Case study](https://nomor.tech/work/shopit-nepal/) · [Live site](https://shopitnepal.com/) |
+| **Web &amp; Mobile Platforms** | **Bull House Investment** | NEPSE market data, analysis &amp; courses on web + Android (hosting &amp; care) | [Case study](https://nomor.tech/work/bullhouse-investment/) · [Live site](https://bullhouseinvestment.com/) |
+| **E-Commerce &amp; Marketplaces** | **Nepathangka** | Worldwide handcrafted Himalayan art online store (design &amp; build) | [Case study](https://nomor.tech/work/nepa-thangka/) · [Live site](https://nepathangka.com/) |
+| **E-Commerce &amp; Marketplaces** | **Palki Marketplace** | Marketplace frontend on a token-based design system (private launch) | [Case study](https://nomor.tech/work/palki-marketplace/) |
+| **Finance, Education &amp; Consulting** | **SSquare Tax &amp; Accounting** | Davis, CA tax &amp; accounting firm website (design &amp; build) | [Case study](https://nomor.tech/work/ssquare/) · [Live site](https://ssquare.org/) |
+| **Finance, Education &amp; Consulting** | **Mortgage Superheroes** | Australian mortgage broker site with borrowing calculator (design &amp; build) | [Case study](https://nomor.tech/work/mortgage-superheroes/) · [Live site](https://mortgagesuperheroes.com.au/) |
+| **Finance, Education &amp; Consulting** | **Javelin Education** | Education consultancy destinations, classes &amp; consultations (design &amp; build) | [Case study](https://nomor.tech/work/javelin-education/) · [Live site](https://javelineducational.com/) |
+| **Finance, Education &amp; Consulting** | **DMS Pvt. Ltd.** | Construction claims &amp; dispute consultancy website (design, build &amp; hosting) | [Case study](https://nomor.tech/work/dms-nepal/) · [Live site](https://dmsnp.com/) |
+| **Events, Travel &amp; Public Services** | **Kathmandu Fashion Week** | Editorial digital runway &amp; participant platform (UI/UX &amp; build) | [Case study](https://nomor.tech/work/kathmandu-fashion-week/) · [Live site](https://kathmandufashionweek.org) |
+| **Events, Travel &amp; Public Services** | **Next Models Nepal** | Modelling &amp; events agency platform (managed hosting &amp; care) | [Case study](https://nomor.tech/work/next-models-nepal/) · [Live site](https://nextmodelsnepal.com/) |
+| **Events, Travel &amp; Public Services** | **Easy Go Ventures** | Travel agency packages, blog &amp; enquiries (design, build &amp; hosting) | [Case study](https://nomor.tech/work/easygo-ventures/) · [Live site](https://easygoventures.com/) |
+| **Events, Travel &amp; Public Services** | **Sab Bahan Sewa** | 24/7 Nepali-language mortuary vehicle service website | [Case study](https://nomor.tech/work/sab-bahan-sewa/) · [Live site](https://sabbahansewa.com/) |
+| **Energy, Infrastructure &amp; B2B** | **Himali Hydro Fund** | 9 MW Sona Khola Hydropower corporate site (WordPress &amp; hosting) | [Case study](https://nomor.tech/work/himali-hydro-fund/) · [Live site](https://himalihydrofund.com/) |
+| **Energy, Infrastructure &amp; B2B** | **House of Construct** | Structural procurement catalog, RFQ uploads &amp; quotation tracking | [Case study](https://nomor.tech/work/house-of-construct/) · [Live site](https://houseofconstruct.com/) |
+| **Energy, Infrastructure &amp; B2B** | **Peace Marketing Company** | Construction chemicals &amp; tools online catalog (design &amp; build) | [Case study](https://nomor.tech/work/peace-marketing-company/) · [Live site](https://pmcktm.com/) |
+| **Energy, Infrastructure &amp; B2B** | **Vision Infrastructure** | Hydropower, road &amp; building construction site with notice board | [Case study](https://nomor.tech/work/vision-infrastructure/) · [Live site](https://visioninfra.com.np/) |
+| **Nomor Group** | **ProtozoaHost** | Hosting &amp; domains website redesign for our group company | [Case study](https://nomor.tech/work/protozoahost/) · [Live site](https://protozoahost.com) |
+| **Nomor Group** | **Limi Creatives** | Creative &amp; marketing agency website for our group company | [Case study](https://nomor.tech/work/limi-creatives/) · [Live site](https://limicreatives.com/) |
+
+</details>
+
+**Work with us:** [nomor.tech/contact](https://nomor.tech/contact) · [hello@nomor.tech](mailto:hello@nomor.tech) · [Services](https://nomor.tech/services) · [Portfolio](https://nomor.tech/work) · [Company GitHub](https://github.com/Nomor-Technology-Nomor-LLC)
 
 ## [T3 Code](https://github.com/pingdotgg/t3code)
 
-![24 merged PRs · 8 release credits (v0.1.17 and 7 nightlies) · 92 other reports fixed by contributors](https://raw.githubusercontent.com/nomobuilds/nomobuilds/07581ce7419495689bc26697c1854b790aaf8bdd/t3-results.svg)
+![25 merged PRs · 8 release credits (v0.1.17 and 7 nightlies) · 92 other reports fixed by contributors](https://raw.githubusercontent.com/nomobuilds/nomobuilds/6f8c859f1e917535356ec5b131e921b373f72f32/t3-results.svg)
 
-Ten of [my 24 merged fixes](https://github.com/pingdotgg/t3code/pulls?q=is%3Apr+author%3Anomobuilds+is%3Amerged) touch mobile and fourteen are performance optimizations, with [3 performance patches](https://github.com/pingdotgg/t3code/pulls?q=is%3Apr+author%3Anomobuilds+is%3Aopen) open in review. As of [Dec 20, 2026](https://github.com/pingdotgg/t3code/commit/c5be61f0bb646c8b5e09b1d6364e0dfe3e9488b0), other contributors had fixed 92 of the [121 bugs I reported](https://github.com/pingdotgg/t3code/issues?q=is%3Aissue+author%3Anomobuilds).
+Ten of [my 25 merged fixes](https://github.com/pingdotgg/t3code/pulls?q=is%3Apr+author%3Anomobuilds+is%3Amerged) touch mobile and fifteen are performance optimizations, with [3 performance patches](https://github.com/pingdotgg/t3code/pulls?q=is%3Apr+author%3Anomobuilds+is%3Aopen) open in review. As of [Dec 20, 2026](https://github.com/pingdotgg/t3code/commit/5d4d62926763836ba725d6b361e769917d894ae1), other contributors had fixed 92 of the [121 bugs I reported](https://github.com/pingdotgg/t3code/issues?q=is%3Aissue+author%3Anomobuilds).
 
-On Dec 19–20 I ran verified performance passes across server, relay, terminal, desktop, GitHub and mobile code: **20 PRs** (`14` merged, `3` open, `3` closed to rotate PR slots with branches kept on [my fork](https://github.com/nomobuilds/t3-fork)) and **37 standalone reports** (`32` merged, `3` with open PRs, `1` open, `1` closed not planned). Bars use a log10 scale because speedups span **13.9×** to **19,156×**.
+On Dec 19–20 I ran verified performance passes across server, relay, terminal, desktop, GitHub and mobile code: **21 PRs** (`15` merged, `3` open, `3` closed to rotate PR slots with branches kept on [my fork](https://github.com/nomobuilds/t3-fork)) and **37 standalone reports** (`32` merged, `3` with open PRs, `1` open, `1` closed not planned). Bars use a log10 scale because speedups span **13.9×** to **19,156×**.
 
-![Dec 19–20 optimization pass in T3 Code, base then trial in milliseconds on a log10 bar scale. Top Dec 19–20 PRs (12 of 17, checkmark means merged): Shown patch idx (merged) 34.28 to 0.226, Branch prefixes (merged) 123.4 to 1.09, DMG chunk search (merged) 9.56 to 0.091, Base ref choices (open) 25.20 to 0.262, Split search (merged) 7.54 to 0.092, ACP shutdown (merged) 181.3 to 2.28, Diff fold Map (open) 136.1 to 1.82, Workflow inbox (merged) 0.536 to 0.0074, Composer tokens (open) 68.79 to 0.982, Thread search idx (merged) 0.720 to 0.043, Checkpoint diff (merged) 19.96 to 1.44, Nitro WS outbox (merged) 20.41 to 1.47. Top Dec 19 reports (8 of 37): GitHub 304 cache (merged) 25.54 to 0.0013, Remote tasks (merged) 2.83 to 0.0012, Transfer scan (merged) 3.99 to 0.0020, CDP payload (merged) 1.65 to 0.0008, Nitro test filter (open PR) 7.88 to 0.0050, ACP sessions idx (merged) 60.52 to 0.096, Live thought line (merged) 121.3 to 0.544, Ref cleanup CTE (merged) 127.5 to 0.661.](https://raw.githubusercontent.com/nomobuilds/nomobuilds/07581ce7419495689bc26697c1854b790aaf8bdd/t3-perf-dec19.svg)
+![Dec 19–20 optimization pass in T3 Code, base then trial in milliseconds on a log10 bar scale. Top Dec 19–20 PRs (12 of 18, checkmark means merged): Shown patch idx (merged) 34.28 to 0.226, Branch prefixes (merged) 123.4 to 1.09, DMG chunk search (merged) 9.56 to 0.091, Base ref choices (merged) 25.20 to 0.262, Split search (merged) 7.54 to 0.092, ACP shutdown (merged) 181.3 to 2.28, Diff fold Map (open) 136.1 to 1.82, Workflow inbox (merged) 0.536 to 0.0074, Composer tokens (open) 68.79 to 0.982, Thread search idx (merged) 0.720 to 0.043, Checkpoint diff (merged) 19.96 to 1.44, Nitro WS outbox (merged) 20.41 to 1.47. Top Dec 19 reports (8 of 37): GitHub 304 cache (merged) 25.54 to 0.0013, Remote tasks (merged) 2.83 to 0.0012, Transfer scan (merged) 3.99 to 0.0020, CDP payload (merged) 1.65 to 0.0008, Nitro test filter (open PR) 7.88 to 0.0050, ACP sessions idx (merged) 60.52 to 0.096, Live thought line (merged) 121.3 to 0.544, Ref cleanup CTE (merged) 127.5 to 0.661.](https://raw.githubusercontent.com/nomobuilds/nomobuilds/6f8c859f1e917535356ec5b131e921b373f72f32/t3-perf-dec19.svg)
 
 <details>
-<summary><strong>Dec 19–20 performance PRs</strong> · 14 merged, 3 open, 3 rotated</summary>
+<summary><strong>Dec 19–20 performance PRs</strong> · 15 merged, 3 open, 3 rotated</summary>
 
 Small, single-problem patches verified with paired-median benchmarks and exact output equivalence on Apple silicon.
 
@@ -34,7 +98,7 @@ Small, single-problem patches verified with paired-median benchmarks and exact o
 | [#60907](https://github.com/pingdotgg/t3code/pull/60907) | Short-circuit `shownPatchIndices` after collecting 3 files | **34.28 → 0.226 ms** (151.61×) · `index: null`: 33.09 → 0.521 ms | **Merged** (main) |
 | [#60374](https://github.com/pingdotgg/t3code/pull/60374) | `O(1)` prefix lookups in `resolveAutoFeatureBranchName` | **123.4 → 1.09 ms** (112.73×, 10,000 branches) | **Merged** (6491) |
 | [#60408](https://github.com/pingdotgg/t3code/pull/60408) | Binary search overlapping chunks in `PartitionReader.read` | **9.56 → 0.091 ms** (105×) · e2e 13.80 → 3.54 ms | **Merged** (6491) |
-| [#60919](https://github.com/pingdotgg/t3code/pull/60919) | Index remote refs once in `buildBaseRefChoices` | **25.20 → 0.262 ms** (96.15×, 800×1,200 refs) | Open (`in-progress`) |
+| [#60919](https://github.com/pingdotgg/t3code/pull/60919) | Index remote refs once in `buildBaseRefChoices` | **25.20 → 0.262 ms** (96.15×, 800×1,200 refs) | **Merged** (main) |
 | [#60192](https://github.com/pingdotgg/t3code/pull/60192) | Build grapheme offset table once per `splitSearchText` call | **7.54 → 0.092 ms** (81.6×, CJK) | **Merged** (6478) |
 | [#60132](https://github.com/pingdotgg/t3code/pull/60132) | Memoize POSIX process depths during ACP shutdown | **181.3 → 2.28 ms** (79.6×, 300 processes) | **Merged** (6478) |
 | [#60932](https://github.com/pingdotgg/t3code/pull/60932) | Clone test fold choices `Map` once in `foldAllPullRequestDiffs` | **136.1 → 1.82 ms** (74.81×, 100×100 ×500) | Open |
@@ -43,6 +107,7 @@ Small, single-problem patches verified with paired-median benchmarks and exact o
 | [#60853](https://github.com/pingdotgg/t3code/pull/60853) | Keep untouched thread search subjects cached across thread opens | **0.720 → 0.043 ms** (16.72×; Chromium 1.13 → 0.04 ms) | **Merged** (main) |
 | [#60131](https://github.com/pingdotgg/t3code/pull/60131) | Compare checkpoint file summaries directly instead of `Schema.toEquivalence` | **19.96 → 1.44 ms** (13.9×, 1,000 files ×100) | **Merged** (6491) |
 | [#60854](https://github.com/pingdotgg/t3code/pull/60854) | Drain Nitro WebSocket outbox with head cursor instead of `shift` | **20.41 → 1.47 ms** (13.88×, 20,000 frames) | **Merged** (main) |
+| [#60945](https://github.com/pingdotgg/t3code/pull/60945) | Scan char codes instead of lookahead regex in `cjkSearchPairs` | **25.78 → 2.87 ms** (8.99×, 6K-char CJK ×50) · 7-char 3.35× | Open |
 | [#60896](https://github.com/pingdotgg/t3code/pull/60896) | Skip hidden RTF runs in one sticky regex scan | **21.16 → 2.66 ms** (7.95×) · wrapped 20.46 → 2.33 ms | **Merged** (main) |
 | [#60909](https://github.com/pingdotgg/t3code/pull/60909) | Parse PR `updatedAt` once per entry during Nitro list merge sort | **0.817 → 0.140 ms** (5.82×) · 3-env 0.269 → 0.073 ms | **Merged** (main) |
 | [#60884](https://github.com/pingdotgg/t3code/pull/60884) | Scan Niri KDL tokens by offset without per-token string slicing | **4.04 → 1.05 ms** (3.83×, 109.2 KB) · 1.9 KB ×50: 3.73× | **Merged** (main) |
@@ -55,12 +120,13 @@ Small, single-problem patches verified with paired-median benchmarks and exact o
 </details>
 
 <details>
-<summary><strong>All 24 shipped fixes</strong> · demos and release credits</summary>
+<summary><strong>All 25 shipped fixes</strong> · demos and release credits</summary>
 
 The team recorded each shipped fix before and after. The first link is my report when I filed one, followed by the merged PR and demo where available.
 
 **Dec 20 · On main (pending next nightly)**
 
+- Index remote refs once in `buildBaseRefChoices`. [#60919](https://github.com/pingdotgg/t3code/pull/60919) · **25.20 ms → 0.262 ms** (800 local × 1,200 remote refs, synthetic)
 - Parse PR `updatedAt` once per entry during Nitro list merge sort. [#60909](https://github.com/pingdotgg/t3code/pull/60909) · **0.817 ms → 0.140 ms** unsorted (`7,628 → 500` `Date.parse` calls) / **0.269 ms → 0.073 ms** across 3 sorted envs (500 PRs, synthetic)
 - Short-circuit `shownPatchIndices` after collecting 3 files. [#60907](https://github.com/pingdotgg/t3code/pull/60907) · **34.28 ms → 0.226 ms** (`hideTestFiles: true, index: 4`) / **33.09 ms → 0.521 ms** (`index: null`, 400-file PR ×200, synthetic)
 - Scan Niri KDL tokens by offset without per-token string slicing. [#60884](https://github.com/pingdotgg/t3code/pull/60884) · **4.04 ms → 1.05 ms** (109.2 KB `config.kdl`) / **3.21 ms → 0.859 ms** (1.9 KB ×50, synthetic)
