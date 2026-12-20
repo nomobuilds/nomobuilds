@@ -4,7 +4,9 @@
 
 I’m Anand, an engineer, systems architect and founder of [Nomor Technology](https://nomor.tech/) in Kathmandu. I build tools for coding agents. I want to start work on my Mac, pick it up on my phone and keep going without explaining the project twice.
 
-[Follow on X](https://x.com/Shahanandnp) · [LinkedIn](https://www.linkedin.com/in/shahanandnp/) · [Nomor](https://nomor.tech/)<img src="https://komarev.com/ghpvc/?username=nomobuilds&style=pixel" alt="" width="1" height="1" />
+[Follow on X](https://x.com/Shahanandnp) · [LinkedIn](https://www.linkedin.com/in/shahanandnp/) · [Nomor](https://nomor.tech/)
+
+![Profile views](https://komarev.com/ghpvc/?username=nomobuilds&label=Profile+views&color=192b46&style=flat)
 
 <br clear="right" />
 
