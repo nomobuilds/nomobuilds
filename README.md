@@ -6,6 +6,8 @@ I’m Anand, an engineer, systems architect and founder of [Nomor Technology](ht
 
 [Follow on X](https://x.com/Shahanandnp) · [LinkedIn](https://www.linkedin.com/in/shahanandnp/) · [Nomor](https://nomor.tech/)
 
+![Profile views](https://komarev.com/ghpvc/?username=nomobuilds&label=Profile+views&color=192b46&style=flat)
+
 <br clear="right" />
 
 ## [T3 Code](https://github.com/pingdotgg/t3code)
