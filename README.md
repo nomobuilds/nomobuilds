@@ -12,9 +12,9 @@ I’m Anand, an engineer, systems architect and founder of [Nomor Technology](ht
 
 ## [T3 Code](https://github.com/pingdotgg/t3code)
 
-![16 merged PRs · 8 release credits (v0.1.17 and 7 nightlies) · 92 other reports fixed by contributors](t3-results.svg)
+![17 merged PRs · 8 release credits (v0.1.17 and 7 nightlies) · 92 other reports fixed by contributors](t3-results.svg?v=20261220-17)
 
-Seven of [my 16 merged fixes](https://github.com/pingdotgg/t3code/pulls?q=is%3Apr+author%3Anomobuilds+is%3Amerged) are on mobile, and [2 performance patches](https://github.com/pingdotgg/t3code/pulls?q=is%3Apr+author%3Anomobuilds+is%3Aopen) are open in review. As of [Dec 20, 2026](https://github.com/pingdotgg/t3code/commit/ea800f67a2a740f8646e60f46b7be5dcd9f79b8c), other contributors had fixed 92 of the [121 bugs I reported](https://github.com/pingdotgg/t3code/issues?q=is%3Aissue+author%3Anomobuilds).
+Seven of [my 17 merged fixes](https://github.com/pingdotgg/t3code/pulls?q=is%3Apr+author%3Anomobuilds+is%3Amerged) are on mobile and seven are performance optimizations, with [2 performance patches](https://github.com/pingdotgg/t3code/pulls?q=is%3Apr+author%3Anomobuilds+is%3Aopen) open in review. As of [Dec 20, 2026](https://github.com/pingdotgg/t3code/commit/d08e190761b7fa209ee2542705762ac19b796467), other contributors had fixed 92 of the [121 bugs I reported](https://github.com/pingdotgg/t3code/issues?q=is%3Aissue+author%3Anomobuilds).
 
 ### SQLite performance
 
@@ -128,12 +128,13 @@ From a 26-report pass across database scans, provider adapters and background co
 ### Mobile, web and server
 
 <details>
-<summary><strong>My 16 fixes · demos and release credits</strong></summary>
+<summary><strong>My 17 fixes · demos and release credits</strong></summary>
 
 The team recorded each shipped fix before and after. The first link is my report when I filed one, followed by the merged PR and demo where available.
 
 **Dec 20 · On main (pending next nightly)**
 
+- Keep untouched thread search subjects cached across thread opens. [#60853](https://github.com/pingdotgg/t3code/pull/60853) · **0.720 ms → 0.043 ms** (2,000 threads, synthetic; maintainer Chromium check **1.13 ms → 0.04 ms**, 28×)
 - Short-circuit workflow inbox `firstQuestion` traversal. [#60847](https://github.com/pingdotgg/t3code/pull/60847) · **0.536 ms → 0.0074 ms** single-call / **7.58 ms → 0.061 ms** 20-call (10 trees × 2,048 nodes, synthetic)
 
 **[Dec 19 · Nightly 6491](https://github.com/pingdotgg/t3code/releases/tag/v0.1.18-nightly.20261219.6491)**
@@ -232,12 +233,12 @@ All three passed CI with iPhone simulator checks; I closed them on Dec 19 to fre
 
 ### On my fork and upstream
 
-On Dec 19–20 I ran verified performance passes across server, relay, terminal, desktop, GitHub and mobile code: **11 PRs** (`6` merged, `2` open, `3` closed to rotate PR slots with branches kept on [my fork](https://github.com/nomobuilds/t3-fork)) and **37 standalone reports** (`32` already merged, `3` with open PRs, `1` open, `1` closed not planned). Bars below use a log10 scale because speedups run from **13.9×** to **19,156×**.
+On Dec 19–20 I ran verified performance passes across server, relay, terminal, desktop, GitHub and mobile code: **12 PRs** (`7` merged, `2` open, `3` closed to rotate PR slots with branches kept on [my fork](https://github.com/nomobuilds/t3-fork)) and **37 standalone reports** (`32` already merged, `3` with open PRs, `1` open, `1` closed not planned). Bars below use a log10 scale because speedups run from **3.69×** to **19,156×**.
 
-![Dec 19–20 optimization pass in milliseconds, base to trial on a log10 bar scale. Dec 19–20 PRs: Branch prefixes (merged) 123.4 to 1.09, DMG chunk search (merged) 9.56 to 0.091, Split search (merged) 7.54 to 0.092, ACP shutdown (merged) 181.3 to 2.28, Workflow inbox (merged) 0.536 to 0.0074, Thread search idx 0.720 to 0.043, Checkpoint diff (merged) 19.96 to 1.44, Nitro WS outbox 20.41 to 1.47. Top Dec 19 reports: GitHub 304 cache (merged) 25.54 to 0.0013, Remote tasks (merged) 2.83 to 0.0012, Transfer scan (merged) 3.99 to 0.0020, CDP payload (merged) 1.65 to 0.0008, Nitro test filter 7.88 to 0.0050, ACP sessions idx (merged) 60.52 to 0.096, Live thought line (merged) 121.3 to 0.544, Ref cleanup CTE (merged) 127.5 to 0.661.](t3-perf-dec19.svg)
+![Dec 19–20 optimization pass in milliseconds, base to trial on a log10 bar scale. Dec 19–20 PRs: Branch prefixes (merged) 123.4 to 1.09, DMG chunk search (merged) 9.56 to 0.091, Split search (merged) 7.54 to 0.092, ACP shutdown (merged) 181.3 to 2.28, Workflow inbox (merged) 0.536 to 0.0074, Thread search idx (merged) 0.720 to 0.043, Checkpoint diff (merged) 19.96 to 1.44, Nitro WS outbox 20.41 to 1.47, CSI sanitizer 7.72 to 2.09. Top Dec 19 reports: GitHub 304 cache (merged) 25.54 to 0.0013, Remote tasks (merged) 2.83 to 0.0012, Transfer scan (merged) 3.99 to 0.0020, CDP payload (merged) 1.65 to 0.0008, Nitro test filter 7.88 to 0.0050, ACP sessions idx (merged) 60.52 to 0.096, Live thought line (merged) 121.3 to 0.544, Ref cleanup CTE (merged) 127.5 to 0.661.](t3-perf-dec19.svg?v=20261220-17)
 
 <details>
-<summary><strong>11 Dec 19–20 performance PRs · 6 merged, 2 open, 3 closed for slot rotation</strong></summary>
+<summary><strong>12 Dec 19–20 performance PRs · 7 merged, 2 open, 3 closed for slot rotation</strong></summary>
 
 Small, single-problem patches verified with paired-median benchmarks and exact output equivalence on Apple silicon.
 
@@ -247,8 +248,9 @@ Small, single-problem patches verified with paired-median benchmarks and exact o
 - [Auto feature branch prefixes](https://github.com/pingdotgg/t3code/pull/60374) · Use `O(1)` prefix lookups in `resolveAutoFeatureBranchName` (**123.4 ms → 1.09 ms** on 10,000 branches with 500 colliding prefixes, 112.73×). **Merged** (Nightly 6491)
 - [DMG chunk binary search](https://github.com/pingdotgg/t3code/pull/60408) · Binary search overlapping chunks in `PartitionReader.read` (**9.56 ms → 0.091 ms** isolated, **13.80 ms → 3.54 ms** warm end-to-end on 5,000 chunks × 2,000 reads). **Merged** (Nightly 6491)
 - [Workflow inbox traversal](https://github.com/pingdotgg/t3code/pull/60847) · Short-circuit `firstQuestion` with an early-return loop instead of `.map().find()` (**0.536 ms → 0.0074 ms** single-call, **7.58 ms → 0.061 ms** 20-call on 10 trees × 2,048 nodes). **Merged** (on `main`)
-- [Thread search open ledger](https://github.com/pingdotgg/t3code/pull/60853) · Track per-thread `localOpenedAt` timestamps in the `WeakMap` cache instead of invalidating all threads (**0.720 ms → 0.043 ms** on 2,000 threads after 1 claim, 16.72×). Open
+- [Thread search open ledger](https://github.com/pingdotgg/t3code/pull/60853) · Track per-thread `localOpenedAt` timestamps in the `WeakMap` cache instead of invalidating all threads (**0.720 ms → 0.043 ms** on 2,000 threads after 1 claim, 16.72×; maintainer Chromium check **1.13 ms → 0.04 ms**, 28×). **Merged** (on `main`)
 - [Nitro WebSocket outbox](https://github.com/pingdotgg/t3code/pull/60854) · Replace `#outbox.shift()` with a head cursor and periodic compaction (**20.41 ms → 1.47 ms** on 20,000 queued outbound frames, 13.88×). Open
+- [CSI terminal history sanitizer](https://github.com/pingdotgg/t3code/pull/60879) · Gate CSI body extraction and closure allocation on strippable final bytes and coalesce kept runs (**7.72 ms → 2.09 ms** on 20 × 160 KiB SGR + OSC 133, 3.69×; **12.07 ms → 7.69 ms** on mixed queries). Open
 - [Usage transcript EOF](https://github.com/pingdotgg/t3code/pull/60133) · Skip EOF state decode when a transcript has no unfinished tail (**2.71 ms → 0.0007 ms** on 2,000 states). Closed on Dec 20 to free a PR slot (branch kept on fork)
 - [Markdown clipboard `escapeProse`](https://github.com/pingdotgg/t3code/pull/60232) · Replace prefix regex slicing and linear formula scans (**48.00 ms → 1.43 ms** on underscore-prefixed Windows paths; **84.63 ms → 33.08 ms** on bracketed paths). Closed on Dec 20 to free a PR slot (branch kept on fork)
 - [Bitbucket review threads](https://github.com/pingdotgg/t3code/pull/60431) · Memoize root comment lookups in `buildReviewThreads` (**8.72 ms → 1.29 ms** deep reversed, 6.75×; **7.88 ms → 1.16 ms** deep forward on 2,000 comments; includes `@juliusmarminge`’s `25c80958ba`). Closed on Dec 20 to free a PR slot (branch kept on fork)
