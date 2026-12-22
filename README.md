@@ -44,14 +44,13 @@ Selected client work: [nomor.tech/work](https://nomor.tech/work) · Contact: [no
 
 ## Open Source
 
-Outside client work, I spend time reading codebases, fixing reliability and performance issues, and contributing upstream across developer tools, mobile frameworks, and Nepali language software.
+Outside client work, I spend time reading codebases, reporting reproducible bugs, and shipping reliability and performance fixes across developer tools, mobile frameworks, and Nepali language software.
 
 | Project | Focus |
 | :--- | :--- |
-| **[T3 Code](https://github.com/pingdotgg/t3code)** | Server, SQLite, performance, and mobile client fixes ([merged PRs](https://github.com/pingdotgg/t3code/pulls?q=is%3Apr+author%3Anomobuilds+is%3Amerged)) |
+| **[T3 Code](https://github.com/pingdotgg/t3code)** | Server, SQLite, performance, and mobile client fixes ([merged PRs](https://github.com/pingdotgg/t3code/pulls?q=is%3Apr+author%3Anomobuilds+is%3Amerged) · [issues](https://github.com/pingdotgg/t3code/issues?q=is%3Aissue+author%3Anomobuilds)) |
 | **[Akshar](https://github.com/Rajsitaula/akshar)** | Nepali next-word ranking performance and CI benchmark tooling ([merged PRs](https://github.com/Rajsitaula/akshar/pulls?q=is%3Apr+author%3Anomobuilds+is%3Amerged)) |
-| **[Flutter](https://github.com/flutter/flutter)** | SDK tooling, web testing, and documentation fixes |
-| **[Freefall](https://github.com/walidboulanouar/freefall)** | Input validation and typing work for macOS automation |
+| **[Flutter](https://github.com/flutter/flutter)** | SDK tooling, web testing, accessibility, and docs bug reports ([issues](https://github.com/search?q=org%3Aflutter+is%3Aissue+author%3Anomobuilds&type=issues)) |
 
 ---
 
