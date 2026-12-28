@@ -6,7 +6,7 @@
 
 **Backend Engineer &amp; Solutions Architect** in Kathmandu, Nepal
 
-[Interactive profile ↗](https://nomobuilds.github.io/nomobuilds/) &nbsp; <img src="https://komarev.com/ghpvc/?username=nomobuilds&amp;color=16645e&amp;style=flat&amp;label=Profile+views" alt="Approximate profile views" title="Approximate image loads across this README and my profile site">
+<img src="https://komarev.com/ghpvc/?username=nomobuilds&amp;color=16645e&amp;style=flat&amp;label=Profile+views" alt="Approximate profile views" title="Approximate image loads across this README and my profile site">
 
 <picture>
   <source media="(max-width: 650px)" srcset="docs/assets/timeline-small.svg">
