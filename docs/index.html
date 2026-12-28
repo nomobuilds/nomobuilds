@@ -229,8 +229,8 @@
         color: #72351d;
         border-radius: 50%;
         cursor: pointer;
-        width: 33px;
-        height: 33px;
+        width: 44px;
+        height: 44px;
         display: grid;
         place-items: center;
         padding: 0;
@@ -252,6 +252,78 @@
         letter-spacing: -0.55px;
         max-width: 95%;
         text-wrap: pretty;
+      }
+      .quote a:hover,
+      .quote :focus-visible {
+        color: #7a2b16;
+        outline-color: #a43f20;
+      }
+      .credit {
+        margin-top: 14px;
+        color: #734026;
+        font-size: 13px;
+        overflow-wrap: anywhere;
+      }
+      .credit strong {
+        display: block;
+        font-size: 15px;
+        margin-bottom: 3px;
+      }
+      #contact {
+        margin: 24px 0 12px;
+        padding: clamp(16px, 3vw, 26px);
+        color: #fff4dc;
+        background: #114e4a;
+        border-radius: var(--radius, 12px);
+        display: grid;
+        grid-template-columns: 1fr auto;
+        gap: 8px 12px;
+        align-items: center;
+      }
+      #contact h2 {
+        font:
+          normal clamp(24px, 3.6vw, 33px) / 1.12 Georgia,
+          serif;
+        letter-spacing: -0.5px;
+      }
+      #contact p {
+        font-size: 15px;
+      }
+      #contact img {
+        grid-column: 2;
+        grid-row: 1/4;
+        width: clamp(85px, 15vw, 142px);
+        height: auto;
+      }
+      #contact a {
+        color: #ffd599;
+        text-decoration: none;
+        font-weight: 600;
+      }
+      #contact a:hover {
+        text-decoration: underline;
+      }
+      #contact a:focus-visible {
+        outline-color: #ffd599;
+      }
+      #contact .email {
+        font-size: clamp(19px, 3vw, 25px);
+        width: fit-content;
+        overflow-wrap: anywhere;
+      }
+      #contact nav {
+        grid-column: 1/-1;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 4px 22px;
+        border-top: 1px solid #fff4dc40;
+        padding-top: 12px;
+        margin-top: 6px;
+        font-size: 14px;
+      }
+      #contact nav a {
+        color: #fff4dc;
+        padding: 4px 0;
       }
       details {
         border-top: 1px solid var(--rule);
@@ -295,21 +367,6 @@
       }
       details a {
         color: var(--teal);
-      }
-      footer {
-        display: flex;
-        align-items: center;
-        gap: 15px;
-        margin: 17px 0 8px;
-        flex-wrap: wrap;
-        font-size: 13px;
-      }
-      footer a {
-        text-decoration: none;
-        font-weight: 550;
-      }
-      footer a:hover {
-        text-decoration: underline;
       }
       .location {
         font: 12px var(--mono);
@@ -395,8 +452,16 @@
         summary span {
           display: none;
         }
-        footer {
-          gap: 11px;
+        #contact img {
+          grid-row: 1;
+          width: 58px;
+        }
+        #contact p,
+        #contact .email {
+          grid-column: 1/-1;
+        }
+        #contact nav {
+          column-gap: 16px;
         }
         .location {
           width: 100%;
@@ -479,16 +544,33 @@
         >
         <div class="pager">
           <span id="idx"></span
-          ><button hidden type="button" aria-label="Next thought" title="Next thought" id="next">
+          ><button
+            hidden
+            type="button"
+            aria-label="Shuffle quotes"
+            title="Shuffle quotes"
+            id="next"
+          >
             <svg viewBox="0 0 22 22" stroke="currentColor" fill="none" stroke-width="1.8">
-              <path d="M3 11h16m-7-7 7 7-7 7" />
+              <path
+                d="M2 5h3c5 0 7 12 12 12h3m-4-4 4 4-4 4M2 17h3q2 0 4-3M13 8q2-3 4-3h3m-4-4 4 4-4 4"
+              />
             </svg>
           </button>
         </div>
       </div>
-      <blockquote id="line" aria-live="polite">
-        “When someone says the app is slow, I ask them to show me where they’re waiting.”
-      </blockquote>
+      <div aria-live="polite" aria-atomic="true">
+        <blockquote id="line">“Have a grand vision, but not a grand design.”</blockquote>
+        <p class="credit">
+          <strong id="author">— Bill de hÓra</strong>
+          <a
+            id="source"
+            href="https://yoshi389111.github.io/kinokobooks/soft_en/Great_software_is_not_built,_it_is_grown.htm"
+            >Great software is not built, it is grown</a
+          >
+          · <a href="https://creativecommons.org/licenses/by/3.0/us/">CC BY 3.0 US</a>
+        </p>
+      </div>
     </section>
     <details>
       <summary>
@@ -510,57 +592,24 @@
         <a href="https://github.com/pingdotgg/t3code/pull/58485">merged the fix</a>.
       </p>
     </details>
-    <footer>
-      <span class="location"
-        ><svg fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-          <path d="M12 22S4 14 4 9a8 8 0 1 1 16 0c0 5-8 13-8 13Z" />
-          <circle cx="12" cy="9" r="2.5" /></svg
-        >Kathmandu, Nepal</span
-      >
-      <a href="https://nomor.tech/work">Work ↗</a><a href="https://x.com/Shahanandnp">X ↗</a
-      ><a href="https://www.linkedin.com/in/shahanandnp/">LinkedIn ↗</a
-      ><a href="mailto:hello@nomor.tech">Email ↗</a>
-    </footer>
-    <script>
-      const thoughts = [
-        "When someone says the app is slow, I ask them to show me where they’re waiting.",
-        "Before I fix a bug, I want to know how to break it again.",
-        "I like to stop a task halfway through and see what the next person has to deal with.",
-        "If we can fix it upstream, why carry the same patch through every update?",
-        "Once the tests pass, I go back and try the thing that annoyed me in the first place.",
-      ];
-      const key = "nomobuilds.thought.v1";
-      let index = Math.floor(Math.random() * thoughts.length);
-      try {
-        const last = localStorage.getItem(key);
-        if (
-          last !== null &&
-          Number.isInteger(Number(last)) &&
-          Number(last) >= 0 &&
-          Number(last) < thoughts.length
-        ) {
-          index = (Number(last) + 1) % thoughts.length;
-        }
-      } catch {
-        // Without browser storage, use the random starting point.
-      }
-      function paint() {
-        const number = (n) => String(n).padStart(2, "0");
-        document.getElementById("idx").textContent =
-          number(index + 1) + " / " + number(thoughts.length);
-        document.getElementById("line").textContent = "“" + thoughts[index] + "”";
-        try {
-          localStorage.setItem(key, String(index));
-        } catch {
-          // The button still works when storage is blocked.
-        }
-      }
-      paint();
-      document.getElementById("next").hidden = false;
-      document.getElementById("next").onclick = () => {
-        index = (index + 1) % thoughts.length;
-        paint();
-      };
-    </script>
+    <section id="contact" aria-labelledby="reach">
+      <h2 id="reach">How to reach me</h2>
+      <img src="assets/letter.svg" alt="" width="132" height="112" />
+      <p>Tell me what you’re building and where you’re stuck.</p>
+      <a class="email" href="mailto:hello@nomor.tech">hello@nomor.tech ↗</a>
+      <nav aria-label="Elsewhere">
+        <span class="location"
+          ><svg fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path d="M12 22S4 14 4 9a8 8 0 1 1 16 0c0 5-8 13-8 13Z" />
+            <circle cx="12" cy="9" r="2.5" /></svg
+          >Kathmandu, Nepal</span
+        >
+        <a href="https://x.com/Shahanandnp">X ↗</a>
+        <a href="https://www.linkedin.com/in/shahanandnp/">LinkedIn ↗</a>
+        <a href="https://nomor.tech/work">Work ↗</a>
+      </nav>
+    </section>
+    <script src="quotes.js"></script>
+    <script src="shuffle.js"></script>
   </body>
 </html>

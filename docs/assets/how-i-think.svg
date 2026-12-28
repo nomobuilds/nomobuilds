@@ -1,18 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1100" height="195" viewBox="0 0 1100 195">
   <title>How I think</title>
-  <style>
-    .thought { opacity: 0 }
-    .first { opacity: 1 }
-    @media (prefers-reduced-motion: no-preference) {
-      .thought { animation: show 45s linear infinite backwards }
-      @keyframes show { 0%,18% {opacity:1} 19%,99% {opacity:0} 100% {opacity:1} }
-      .q0 { animation-delay: -45s }
-      .q1 { animation-delay: -36s }
-      .q2 { animation-delay: -27s }
-      .q3 { animation-delay: -18s }
-      .q4 { animation-delay: -9s }
-    }
-  </style>
   <rect width="1100" height="195" rx="18" fill="#fcf0d8"/>
   <g fill="none" stroke="#a43f20" stroke-width="1.6" transform="translate(52 44)">
     <path transform="rotate(0)" d="M0-4Q-7-9 0-15Q7-9 0-4Z"/>
@@ -25,25 +12,8 @@
     <path transform="rotate(315)" d="M0-4Q-7-9 0-15Q7-9 0-4Z"/>
     <circle r="4" fill="#ffc46d"/>
   </g>
-  <text x="84" y="52" font-family="monospace" font-size="23" fill="#a43f20" font-weight="bold" letter-spacing="3">READ AT YOUR OWN PACE ↗</text>
-  <g class="thought q0 first" font-family="Georgia,serif" font-size="42" fill="#302c24">
-    <text x="34" y="111">“When someone says the app is slow, I ask them</text><text x="34" y="161">to show me where they’re waiting.”</text>
-    <text x="955" y="52" font-family="monospace" font-size="22" fill="#a43f20">01 / 05</text>
-  </g>
-  <g class="thought q1" font-family="Georgia,serif" font-size="42" fill="#302c24">
-    <text x="34" y="111">“Before I fix a bug, I want to know how</text><text x="34" y="161">to break it again.”</text>
-    <text x="955" y="52" font-family="monospace" font-size="22" fill="#a43f20">02 / 05</text>
-  </g>
-  <g class="thought q2" font-family="Georgia,serif" font-size="42" fill="#302c24">
-    <text x="34" y="111">“I like to stop a task halfway through and see</text><text x="34" y="161">what the next person has to deal with.”</text>
-    <text x="955" y="52" font-family="monospace" font-size="22" fill="#a43f20">03 / 05</text>
-  </g>
-  <g class="thought q3" font-family="Georgia,serif" font-size="42" fill="#302c24">
-    <text x="34" y="111">“If we can fix it upstream, why carry the</text><text x="34" y="161">same patch through every update?”</text>
-    <text x="955" y="52" font-family="monospace" font-size="22" fill="#a43f20">04 / 05</text>
-  </g>
-  <g class="thought q4" font-family="Georgia,serif" font-size="42" fill="#302c24">
-    <text x="34" y="111">“Once the tests pass, I go back and try the</text><text x="34" y="161">thing that annoyed me in the first place.”</text>
-    <text x="955" y="52" font-family="monospace" font-size="22" fill="#a43f20">05 / 05</text>
-  </g>
+  <text x="84" y="52" font-family="monospace" font-size="23" fill="#a43f20" font-weight="bold" letter-spacing="3">A LINE I COME BACK TO</text>
+  <text x="35" y="114" font-family="Georgia,serif" font-size="45" fill="#302c24">“Have a grand vision, but not a grand design.”</text>
+  <text x="39" y="162" font-family="sans-serif" font-size="28" fill="#785135">— Bill de hÓra</text>
+  <text x="1060" y="162" text-anchor="end" font-family="sans-serif" font-size="26" fill="#a43f20">Shuffle quotes ↗</text>
 </svg>
