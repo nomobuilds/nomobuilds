@@ -39,13 +39,11 @@
       a:hover {
         color: var(--red);
       }
-      button,
       summary,
       a {
         touch-action: manipulation;
       }
       a:focus-visible,
-      button:focus-visible,
       summary:focus-visible {
         outline: 3px solid var(--teal);
         outline-offset: 4px;
@@ -202,13 +200,7 @@
         overflow: hidden;
       }
       .top {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 9px;
         color: #a43f20;
-      }
-      .top > span {
         display: flex;
         gap: 9px;
         align-items: center;
@@ -216,33 +208,6 @@
       .flower {
         width: 22px;
         height: 22px;
-      }
-      .pager {
-        display: flex;
-        align-items: center;
-        gap: 12px;
-        font: 12px var(--mono);
-      }
-      button {
-        border: 1px solid #ceb794;
-        background: transparent;
-        color: #72351d;
-        border-radius: 50%;
-        cursor: pointer;
-        width: 44px;
-        height: 44px;
-        display: grid;
-        place-items: center;
-        padding: 0;
-      }
-      button[hidden] {
-        display: none;
-      }
-      button:hover {
-        background: #ffe0b2;
-      }
-      button svg {
-        width: 17px;
       }
       blockquote {
         margin: 8px 0 0;
@@ -253,21 +218,18 @@
         max-width: 95%;
         text-wrap: pretty;
       }
-      .quote a:hover,
-      .quote :focus-visible {
-        color: #7a2b16;
+      #author {
+        display: inline-block;
+        margin-top: 12px;
+        color: #734026;
+        font-size: 15px;
+        font-weight: 700;
+        text-decoration: none;
         outline-color: #a43f20;
       }
-      .credit {
-        margin-top: 14px;
-        color: #734026;
-        font-size: 13px;
-        overflow-wrap: anywhere;
-      }
-      .credit strong {
-        display: block;
-        font-size: 15px;
-        margin-bottom: 3px;
+      #author:hover,
+      #author:focus-visible {
+        text-decoration: underline;
       }
       #contact {
         margin: 24px 0 12px;
@@ -522,55 +484,27 @@
       >
     </div>
     <section class="quote" id="thoughts">
-      <div class="top">
-        <span class="mini"
-          ><svg
-            class="flower"
-            viewBox="-16 -16 32 32"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="1.5"
-          >
-            <path transform="rotate(0)" d="M0-4Q-7-9 0-15Q7-9 0-4Z" />
-            <path transform="rotate(45)" d="M0-4Q-7-9 0-15Q7-9 0-4Z" />
-            <path transform="rotate(90)" d="M0-4Q-7-9 0-15Q7-9 0-4Z" />
-            <path transform="rotate(135)" d="M0-4Q-7-9 0-15Q7-9 0-4Z" />
-            <path transform="rotate(180)" d="M0-4Q-7-9 0-15Q7-9 0-4Z" />
-            <path transform="rotate(225)" d="M0-4Q-7-9 0-15Q7-9 0-4Z" />
-            <path transform="rotate(270)" d="M0-4Q-7-9 0-15Q7-9 0-4Z" />
-            <path transform="rotate(315)" d="M0-4Q-7-9 0-15Q7-9 0-4Z" />
-            <circle r="4" fill="#ffc46d" /></svg
-          >How I think</span
+      <div class="top mini">
+        <svg
+          class="flower"
+          viewBox="-16 -16 32 32"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.5"
         >
-        <div class="pager">
-          <span id="idx"></span
-          ><button
-            hidden
-            type="button"
-            aria-label="Shuffle quotes"
-            title="Shuffle quotes"
-            id="next"
-          >
-            <svg viewBox="0 0 22 22" stroke="currentColor" fill="none" stroke-width="1.8">
-              <path
-                d="M2 5h3c5 0 7 12 12 12h3m-4-4 4 4-4 4M2 17h3q2 0 4-3M13 8q2-3 4-3h3m-4-4 4 4-4 4"
-              />
-            </svg>
-          </button>
-        </div>
+          <path transform="rotate(0)" d="M0-4Q-7-9 0-15Q7-9 0-4Z" />
+          <path transform="rotate(45)" d="M0-4Q-7-9 0-15Q7-9 0-4Z" />
+          <path transform="rotate(90)" d="M0-4Q-7-9 0-15Q7-9 0-4Z" />
+          <path transform="rotate(135)" d="M0-4Q-7-9 0-15Q7-9 0-4Z" />
+          <path transform="rotate(180)" d="M0-4Q-7-9 0-15Q7-9 0-4Z" />
+          <path transform="rotate(225)" d="M0-4Q-7-9 0-15Q7-9 0-4Z" />
+          <path transform="rotate(270)" d="M0-4Q-7-9 0-15Q7-9 0-4Z" />
+          <path transform="rotate(315)" d="M0-4Q-7-9 0-15Q7-9 0-4Z" />
+          <circle r="4" fill="#ffc46d" /></svg
+        >How I think
       </div>
-      <div aria-live="polite" aria-atomic="true">
-        <blockquote id="line">“Have a grand vision, but not a grand design.”</blockquote>
-        <p class="credit">
-          <strong id="author">— Bill de hÓra</strong>
-          <a
-            id="source"
-            href="https://yoshi389111.github.io/kinokobooks/soft_en/Great_software_is_not_built,_it_is_grown.htm"
-            >Great software is not built, it is grown</a
-          >
-          · <a href="https://creativecommons.org/licenses/by/3.0/us/">CC BY 3.0 US</a>
-        </p>
-      </div>
+      <blockquote id="line">“Have a grand vision, but not a grand design.”</blockquote>
+      <a id="author" href="credits.html" title="Source and license">— Bill de hÓra</a>
     </section>
     <details>
       <summary>
@@ -610,6 +544,6 @@
       </nav>
     </section>
     <script src="quotes.js"></script>
-    <script src="shuffle.js"></script>
+    <script src="quote.js"></script>
   </body>
 </html>

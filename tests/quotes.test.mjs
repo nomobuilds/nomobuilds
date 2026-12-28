@@ -6,11 +6,12 @@ import { runInNewContext } from "node:vm";
 const read = (path) => readFileSync(new URL("../docs/" + path, import.meta.url), "utf8");
 const quotes = runInNewContext(read("quotes.js") + "\nquotes");
 const html = read("index.html");
-const script = read("shuffle.js");
+const script = read("quote.js");
+const credits = read("credits.html");
+const creditScript = credits.match(/<script>([\s\S]*?)<\/script>/)[1];
 
 function visit(localStorage, random, collection = quotes) {
   const nodes = Object.fromEntries([...html.matchAll(/ id="([^"]+)"/g)].map(([, id]) => [id, {}]));
-  nodes.next.hidden = true;
   const document = { getElementById: (id) => nodes[id] };
   runInNewContext(script, {
     document,
@@ -32,32 +33,37 @@ test("distinct, attributed selections with direct essay links and a matching fal
     );
   }
   const fallback = quotes.find(({ text }) => html.includes("“" + text + "”"));
-  assert.ok(html.includes(fallback.source) && html.includes(fallback.author));
-  assert.match(html, /<button\b[^>]*\bhidden\b[^>]*id="next"/);
-  assert.equal(visit(null, Math.random, []).next.hidden, true);
+  assert.ok(html.includes(fallback.author) && credits.includes(fallback.source));
+  assert.equal(visit(null, Math.random, []).line.textContent, undefined);
 });
 
-test("each card appears once per cycle, with its own credit, even when storage is blocked", () => {
-  for (const random of [() => 0, () => 0.999999, Math.random]) {
-    const page = visit(null, random);
-    assert.equal(page.next.hidden, false);
-    let previous;
-    for (let cycle = 0; cycle < 2; cycle++) {
-      const seen = new Set();
-      for (let i = 0; i < quotes.length; i++) {
-        const { line, author, source } = page;
-        const card = quotes.find(({ text }) => line.textContent === "“" + text + "”");
-        assert.notEqual(previous, card);
-        assert.equal(author.textContent, "— " + card.author);
-        assert.equal(source.href, card.source);
-        assert.equal(source.textContent, card.title === card.text ? "Essay title" : card.title);
-        seen.add(card);
-        previous = card;
-        page.next.onclick();
-      }
-      assert.equal(seen.size, quotes.length);
-    }
+test("the profile card has no pager, shuffle prompt or source row", () => {
+  const readme = read("../README.md");
+  for (const surface of [html, readme, read("assets/how-i-think.svg")]) {
+    assert.doesNotMatch(surface, /<button|id="idx"|shuffle|essay title|CC BY|\d+\s*\/\s*200/i);
   }
+  assert.match(html, /src="quote.js"/);
+  assert.match(readme, /Approximate profile views/);
+});
+
+test("every draw has the matching author and separate credit even without storage", () => {
+  quotes.forEach((card, index) => {
+    const { line, author } = visit(null, () => (index + 0.5) / quotes.length);
+    assert.equal(line.textContent, "“" + card.text + "”");
+    assert.equal(author.textContent, "— " + card.author);
+    const nodes = Object.fromEntries(
+      [...credits.matchAll(/ id="([^"]+)"/g)].map(([, id]) => [id, {}]),
+    );
+    runInNewContext(creditScript, {
+      document: { getElementById: (id) => nodes[id] },
+      quotes,
+      location: new URL(author.href, "https://nomobuilds.github.io/nomobuilds/"),
+    });
+    assert.equal(nodes.author.textContent, card.author);
+    assert.equal(nodes.essay.href, card.source);
+    assert.equal(nodes.essay.textContent, card.title);
+    assert.equal(nodes.line.textContent, line.textContent);
+  });
 });
 
 test("a reload skips the last card, and stale storage is harmless", () => {
