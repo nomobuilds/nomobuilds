@@ -110,7 +110,7 @@
         display: block;
         width: 100%;
         height: auto;
-        mask-image: linear-gradient(transparent, #000 6%, #000 94%, transparent);
+        mask-image: linear-gradient(transparent, #000 3%, #000 96%, transparent);
       }
       .route {
         display: flex;
@@ -266,6 +266,12 @@
           display: none;
         }
       }
+      @container (max-width: 310px) {
+        .book small {
+          letter-spacing: 0.07em;
+          max-width: 72cqw;
+        }
+      }
       @container (max-width: 290px) {
         .place svg {
           display: none;
@@ -276,7 +282,10 @@
   <body>
     <header>
       <div class="book">
-        <small>Mithila &nbsp; <span aria-hidden="true">→</span> &nbsp; Kathmandu</small>
+        <small
+          >Mithila <span aria-hidden="true">→</span> Sindhuli
+          <span aria-hidden="true">→</span> Kathmandu</small
+        >
         <h1>Anand Shah</h1>
         <p>Backend Engineer &amp; Solutions Architect</p>
       </div>
@@ -365,7 +374,7 @@
           class="cover"
           width="2172"
           height="724"
-          alt="Three ponds reflect Janakpur’s evening lights below Janaki Mandir and the gateway to Rajdevi Mandir. Maithili women light lamps by the lotuses. A mountain river leads to Swayambhu and the shrines beside Pashupatinath."
+          alt="Moonlit Nepal in one painting. Janaki Mandir towers over three ponds beside the Rajdevi gateway. Khurkot Bridge spans the Sun Koshi in Sindhuli. Pashupatinath overlooks the Bagmati ghats, with Swayambhu on a distant hill."
           src="assets/mithila-to-kathmandu.png"
       /></a>
       <div class="route">
