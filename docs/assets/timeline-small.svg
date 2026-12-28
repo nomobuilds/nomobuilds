@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="620" height="252" viewBox="0 0 620 252">
+  <title>Building since 2013</title>
+  <style>
+    text { fill: #27333c }
+    g { color: #13685f }
+    g:last-of-type { color: #a83918 }
+    .year { fill: currentColor }
+    @media (prefers-color-scheme: dark) {
+      text { fill: #e6edf3 }
+      g { color: #6fcec2 }
+      g:last-of-type { color: #ffad79 }
+    }
+  </style>
+  <path d="M13 65H601 M13 193H601" stroke="#88949b" stroke-opacity=".5" stroke-width="2"/>
+  <g transform="translate(12 0)">
+    <text class="year" font-family="monospace" font-size="28" font-weight="bold" y="38">2013</text>
+    <path fill="currentColor" d="M9 55l10 10-10 10L-1 65Z"/>
+    <text y="114" font-size="27" font-family="Arial,sans-serif">Started building</text>
+  </g>
+  <g transform="translate(315 0)">
+    <text class="year" font-family="monospace" font-size="28" font-weight="bold" y="38">2019</text>
+    <path fill="currentColor" d="M9 55l10 10-10 10L-1 65Z"/>
+    <text y="114" font-size="27" font-family="Arial,sans-serif">ProtozoaHost</text>
+  </g>
+  <g transform="translate(12 128)">
+    <text class="year" font-family="monospace" font-size="28" font-weight="bold" y="38">2024</text>
+    <path fill="currentColor" d="M9 55l10 10-10 10L-1 65Z"/>
+    <text y="114" font-size="27" font-family="Arial,sans-serif">Building with AI</text>
+  </g>
+  <g transform="translate(315 128)">
+    <text class="year" font-family="monospace" font-size="28" font-weight="bold" y="38">Mar 2026</text>
+    <path fill="currentColor" d="M9 55l10 10-10 10L-1 65Z"/>
+    <text y="114" font-size="27" font-family="Arial,sans-serif">Got serious about AI</text>
+  </g>
+</svg>
