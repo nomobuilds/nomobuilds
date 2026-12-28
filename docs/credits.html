@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Quote credits · Anand Shah</title>
+    <style>
+      body {
+        max-width: 36rem;
+        margin: 10vh auto;
+        padding: 1.5rem;
+        font:
+          1rem/1.6 system-ui,
+          sans-serif;
+        color: #302c24;
+        background: #fcf0d8;
+      }
+      a {
+        color: #11655f;
+        text-underline-offset: 3px;
+      }
+      blockquote {
+        margin: 1.5rem 0;
+        font:
+          1.7rem/1.3 Georgia,
+          serif;
+      }
+    </style>
+  </head>
+  <body>
+    <a href="./#thoughts">← Anand Shah</a>
+    <blockquote id="line">“Have a grand vision, but not a grand design.”</blockquote>
+    <strong id="author">Bill de hÓra</strong>
+    <p>
+      <span id="kind">Excerpt from</span>
+      <a
+        id="essay"
+        href="https://yoshi389111.github.io/kinokobooks/soft_en/Great_software_is_not_built,_it_is_grown.htm"
+        >Great software is not built, it is grown</a
+      >
+    </p>
+    <a href="https://creativecommons.org/licenses/by/3.0/us/" rel="license">CC BY 3.0 US</a>
+    <script src="quotes.js"></script>
+    <script>
+      const card =
+        typeof quotes !== "undefined" &&
+        quotes.find(({ text }) => "#" + encodeURIComponent(text) === location.hash);
+      if (card) {
+        document.getElementById("line").textContent = "“" + card.text + "”";
+        document.getElementById("author").textContent = card.author;
+        document.getElementById("kind").textContent =
+          card.text === card.title ? "Essay title" : "Excerpt from";
+        const essay = document.getElementById("essay");
+        essay.textContent = card.title;
+        essay.href = card.source;
+      }
+    </script>
+  </body>
+</html>

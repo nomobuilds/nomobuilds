@@ -39,9 +39,7 @@
 <details open>
 <summary><strong>How I think</strong></summary>
 
-[![“Have a grand vision, but not a grand design.” — Bill de hÓra. Shuffle quotes.](docs/assets/how-i-think.svg)](https://nomobuilds.github.io/nomobuilds/#thoughts)
-
-[Great software is not built, it is grown](https://yoshi389111.github.io/kinokobooks/soft_en/Great_software_is_not_built,_it_is_grown.htm) · [CC BY 3.0 US](https://creativecommons.org/licenses/by/3.0/us/) &nbsp; / &nbsp; [Shuffle 200 lines ↗](https://nomobuilds.github.io/nomobuilds/#thoughts)
+[![“Have a grand vision, but not a grand design.” — Bill de hÓra](docs/assets/how-i-think.svg)](https://nomobuilds.github.io/nomobuilds/#thoughts)
 
 </details>
 
