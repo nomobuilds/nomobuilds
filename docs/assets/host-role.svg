@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="64">
+  <title>ProtozoaHost — Sysadmin &amp; DevOps</title>
+  <style>
+    text { font: 600 14px -apple-system, "Segoe UI", sans-serif; fill: #20262b }
+    .role { font-size: 13px; font-weight: 400; fill: #535c66 }
+    path { stroke: #d9dfe4; stroke-width: 1px }
+    @media (prefers-color-scheme: dark) {
+      text { fill: #e6edf3 }
+      .role { fill: #b0b8c2 }
+      path { stroke: #343a43 }
+    }
+    @media (min-width: 310px) {
+      text { font-size: 13px; transform: translateY(11px) }
+      .role { font-size: 12px; transform: translate(94%, -9px); text-anchor: end }
+    }
+    @media (max-width: 192px) {
+      text { font-size: 12px }
+      .role { font-size: 11px }
+    }
+  </style>
+  <path d="M0 0.5H2000 M0 63.5H2000"/>
+  <text x="3%" y="26">ProtozoaHost ↗</text>
+  <text class="role" x="3%" y="46">Sysadmin &amp; DevOps</text>
+</svg>

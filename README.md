@@ -1,47 +1,19 @@
-[![Mithila to Kathmandu, Nepal](docs/assets/mithila-to-kathmandu.png)](https://nomobuilds.github.io/nomobuilds/)
+<a href="https://nomobuilds.github.io/nomobuilds/">
+  <picture>
+    <source media="(max-width: 650px)" srcset="docs/assets/nepal-mobile.png">
+    <img src="docs/assets/nepal.png" width="100%" alt="Anand Shah — Backend Engineer &amp; Solutions Architect. Mithila to Kathmandu, Nepal. Building since 2013.">
+  </picture>
+</a>
 
-<img align="right" src="docs/assets/portrait.png" alt="Illustrated portrait of Anand" width="86">
-
-# Anand Shah
-
-**Backend Engineer &amp; Solutions Architect** in Kathmandu, Nepal
-
-<img src="https://komarev.com/ghpvc/?username=nomobuilds&amp;color=16645e&amp;style=flat&amp;label=Profile+views" alt="Approximate profile views" title="Approximate image loads across this README and my profile site">
-
-<picture>
-  <source media="(max-width: 650px)" srcset="docs/assets/timeline-small.svg">
-  <img src="docs/assets/timeline.svg" alt="I started building in 2013, launched ProtozoaHost in 2019, started building with AI in 2024 and got serious about it in March 2026.">
-</picture>
-
-### Three companies I founded
+I started building software in 2013 and launched ProtozoaHost in 2019. I still write code, run servers and make videos across the three companies I founded.
 
 <p>
-  <a href="https://nomor.tech/"><img align="left" width="96" src="docs/assets/nomor.svg" alt="Nomor Technology"></a>
-  <a href="https://nomor.tech/"><strong>Nomor Technology</strong></a><br>
-  CEO &amp; software engineer
-  <br clear="left">
+  <a href="https://nomor.tech/"><picture><source media="(max-width: 960px)" width="100%" srcset="docs/assets/nomor-role.svg"><img width="32%" src="docs/assets/nomor-role.svg" alt="Nomor Technology — CEO &amp; software engineer"></picture></a>
+  <a href="https://protozoahost.com/"><picture><source media="(max-width: 960px)" width="100%" srcset="docs/assets/host-role.svg"><img width="32%" src="docs/assets/host-role.svg" alt="ProtozoaHost — Sysadmin &amp; DevOps"></picture></a>
+  <a href="https://limicreatives.com/"><picture><source media="(max-width: 960px)" width="100%" srcset="docs/assets/limi-role.svg"><img width="32%" src="docs/assets/limi-role.svg" alt="Limi Creatives — Creative direction &amp; video"></picture></a>
 </p>
 
-<p>
-  <a href="https://protozoahost.com/"><img align="left" width="96" src="docs/assets/protozoahost.svg" alt="ProtozoaHost"></a>
-  <a href="https://protozoahost.com/"><strong>ProtozoaHost</strong></a><br>
-  Sysadmin &amp; DevOps
-  <br clear="left">
-</p>
-
-<p>
-  <a href="https://limicreatives.com/"><img align="left" width="96" src="docs/assets/limi.svg" alt="Limi Creatives"></a>
-  <a href="https://limicreatives.com/"><strong>Limi Creatives</strong></a><br>
-  Creative direction &amp; video
-  <br clear="left">
-</p>
-
-<details open>
-<summary><strong>How I think</strong></summary>
-
-[![“Have a grand vision, but not a grand design.” — Bill de hÓra](docs/assets/how-i-think.svg)](https://nomobuilds.github.io/nomobuilds/#thoughts)
-
-</details>
+<a href="https://nomobuilds.github.io/nomobuilds/#thoughts"><img width="100%" src="docs/assets/how-i-think.svg" alt="“Have a grand vision, but not a grand design.” — Bill de hÓra"></a>
 
 <details>
 <summary><strong>My work on T3 Code</strong></summary>
@@ -52,12 +24,9 @@
 
 </details>
 
-## How to reach me
+---
 
-<a href="mailto:hello@nomor.tech"><img align="right" src="docs/assets/letter.svg" width="92" alt="Email Anand"></a>
+How to reach me<br>
+**[hello@nomor.tech&nbsp;↗](mailto:hello@nomor.tech)** &nbsp; [X&nbsp;↗](https://x.com/Shahanandnp)&nbsp;&nbsp;&nbsp;[LinkedIn&nbsp;↗](https://www.linkedin.com/in/shahanandnp/)&nbsp;&nbsp;&nbsp;[Work&nbsp;↗](https://nomor.tech/work)
 
-Tell me what you’re building and where you’re stuck.
-
-**[hello@nomor.tech](mailto:hello@nomor.tech)**
-
-[X ↗](https://x.com/Shahanandnp) &nbsp; / &nbsp; [LinkedIn ↗](https://www.linkedin.com/in/shahanandnp/) &nbsp; / &nbsp; [Work ↗](https://nomor.tech/work)
+<img src="https://komarev.com/ghpvc/?username=nomobuilds&amp;color=16645e&amp;style=flat&amp;label=Profile+views" alt="Approximate profile views" title="Approximate image loads across this README and my profile site">

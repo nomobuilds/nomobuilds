@@ -16,533 +16,331 @@
         color-scheme: light dark;
       }
       body {
-        padding: clamp(12px, 3vw, 32px);
+        --muted: light-dark(#535c66, #b0b8c2);
+        --rule: light-dark(#d9dfe4, #343a43);
         margin: 0 auto;
-        max-width: 960px;
-        background: transparent;
-        color: var(--foreground, light-dark(#202d31, #ecede9));
+        padding: clamp(14px, 4vw, 32px);
+        max-width: 880px;
+        background: light-dark(#fff, #0d1117);
+        color: light-dark(#20262b, #e6edf3);
         font:
-          16px/1.48 -apple-system,
+          15px/1.5 -apple-system,
           BlinkMacSystemFont,
           "Segoe UI",
           sans-serif;
-        --faint: color-mix(in srgb, currentColor 64%, transparent);
-        --rule: color-mix(in srgb, currentColor 17%, transparent);
-        --mono: var(--font-mono, "SFMono-Regular", Consolas, monospace);
-        --red: light-dark(#a83918, #ffad79);
-        --teal: light-dark(#11655f, #6fcec2);
+        container-type: inline-size;
       }
       a {
         color: inherit;
+        text-decoration: none;
+      }
+      a:hover,
+      details a {
+        text-decoration: underline;
         text-underline-offset: 3px;
-      }
-      a:hover {
-        color: var(--red);
-      }
-      summary,
-      a {
-        touch-action: manipulation;
       }
       a:focus-visible,
       summary:focus-visible {
-        outline: 3px solid var(--teal);
-        outline-offset: 4px;
-      }
-      #art {
-        display: block;
-        width: 100%;
-        height: auto;
-        border-radius: 12px;
-      }
-      header {
-        display: grid;
-        grid-template-columns: auto 1fr auto;
-        align-items: center;
-        gap: 17px;
-        margin: 19px 0 0;
-      }
-      header > img {
-        width: 79px;
-        border-radius: 20px;
-        display: block;
+        outline: 2px solid light-dark(#a03e21, #ffc699);
+        outline-offset: 3px;
       }
       h1,
       h2,
-      p {
+      p,
+      blockquote {
         margin: 0;
+      }
+      header {
+        position: relative;
+        isolation: isolate;
+        overflow: hidden;
+        border-radius: 1.2cqw;
+        background: #ffebcd;
+        color: #133f40;
+      }
+      .book {
+        padding: 4cqw 5cqw 0;
+      }
+      .book small {
+        display: block;
+        font:
+          bold max(9px, 1.65cqw) / 1.3 ui-monospace,
+          monospace;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: #a03e21;
       }
       h1 {
         font:
-          600 clamp(33px, 5vw, 45px) / 1.06 Georgia,
+          normal max(34px, 9.6cqw) / 1.03 Georgia,
           serif;
-        letter-spacing: -1.75px;
+        letter-spacing: -0.06em;
+        margin: 0.9cqw 0 0.75cqw;
       }
-      header p {
-        font-size: 16px;
-        font-weight: 550;
-        letter-spacing: -0.35px;
-        margin-top: 5px;
+      .book p {
+        font-size: max(12px, 2.5cqw);
+        font-weight: 600;
+        letter-spacing: -0.02em;
+        text-wrap: balance;
       }
-      aside img {
-        display: block;
-        max-width: 100%;
-        height: auto;
-      }
-      .mini {
-        font: 600 11px/1.3 var(--mono);
-        text-transform: uppercase;
-        letter-spacing: 1.4px;
-      }
-      .rail {
-        display: grid;
-        grid-template-columns: 1.02fr 1.12fr 1fr 1.17fr;
-        list-style: none;
-        padding: 0;
-        margin: 25px 0 26px;
-        gap: 0;
-      }
-      .rail li {
-        position: relative;
-        display: flex;
-        flex-direction: column;
-        padding: 0 6px 0 0;
-      }
-      .rail li:after {
-        content: "";
+      .stamp {
         position: absolute;
-        top: 31px;
-        left: 5px;
-        right: -2px;
-        border-top: 1px solid var(--rule);
+        right: 5%;
+        top: 8%;
+        width: 16%;
+        color: #b94526;
+        transform: rotate(13deg);
       }
-      .rail li:last-child:after {
-        display: none;
-      }
-      .rail b {
-        font: 600 14px/20px var(--mono);
-        color: var(--teal);
-      }
-      .rail b:after {
-        position: relative;
+      .cover {
         display: block;
-        content: "";
-        background: currentColor;
-        transform: rotate(45deg);
-        width: 8px;
-        height: 8px;
-        margin: 8px 0 10px 2px;
-        z-index: 1;
-      }
-      .rail li:last-child b {
-        color: var(--red);
-      }
-      .rail span {
-        font-size: 14px;
-        line-height: 1.35;
-      }
-      h2 {
-        display: flex;
-        align-items: center;
-        font-weight: 620;
-        font-size: 18px;
-        letter-spacing: -0.4px;
-        gap: 13px;
-        margin-bottom: 12px;
-      }
-      h2:after {
-        flex: 1;
-        content: "";
-        border-top: 1px solid var(--rule);
-      }
-      .work {
-        display: grid;
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-        gap: 12px;
-      }
-      .work a {
-        text-decoration: none;
-        display: flex;
-        flex-direction: column;
-        padding: 0 0 4px;
-        gap: 2px;
-        line-height: 1.4;
-      }
-      .work img {
         width: 100%;
         height: auto;
-        display: block;
-        margin-bottom: 6px;
-        border-radius: 10px;
-      }
-      .work b {
-        display: flex;
-        justify-content: space-between;
-        gap: 4px;
-        font-size: 16px;
-        letter-spacing: -0.36px;
-      }
-      .work b:after {
-        content: "↗";
-        color: var(--faint);
-        font-weight: 400;
-      }
-      .work span {
-        font-size: 13.5px;
-        color: var(--faint);
-      }
-      .quote {
-        margin: 21px 0 16px;
-        padding: 17px 21px 19px;
-        background: #fcf0d8;
-        color: #302c24;
-        border-radius: var(--radius, 12px);
+        margin-top: -4cqw;
         position: relative;
-        overflow: hidden;
+        z-index: -1;
+        mask-image: linear-gradient(transparent, #000 17%);
       }
-      .top {
-        color: #a43f20;
-        display: flex;
+      .intro {
+        font-size: clamp(14px, 2.32cqw, 17px);
+        line-height: 1.6;
+        margin: 18px 0;
+        text-wrap: pretty;
+      }
+      .jobs {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        border-block: 1px solid var(--rule);
+        padding: 14px 0;
         gap: 9px;
-        align-items: center;
       }
-      .flower {
-        width: 22px;
-        height: 22px;
+      .jobs a + a {
+        border-left: 1px solid var(--rule);
+        padding-left: 2.5cqw;
+      }
+      .jobs b {
+        display: block;
+        letter-spacing: -0.28px;
+      }
+      .jobs b::after {
+        content: " ↗";
+        font-size: 12px;
+        color: var(--muted);
+      }
+      .jobs span {
+        font-size: 13px;
+        color: var(--muted);
+      }
+      #thoughts {
+        margin: 21px 0;
+        padding-left: 16px;
+        border-left: 3px solid #d57548;
       }
       blockquote {
-        margin: 8px 0 0;
         font:
-          normal clamp(21px, 3.27vw, 29px) / 1.24 Georgia,
+          italic clamp(18px, 3.15cqw, 24px) / 1.3 Georgia,
           serif;
-        letter-spacing: -0.55px;
-        max-width: 95%;
         text-wrap: pretty;
       }
       #author {
         display: inline-block;
-        margin-top: 12px;
-        color: #734026;
-        font-size: 15px;
-        font-weight: 700;
-        text-decoration: none;
-        outline-color: #a43f20;
-      }
-      #author:hover,
-      #author:focus-visible {
-        text-decoration: underline;
-      }
-      #contact {
-        margin: 24px 0 12px;
-        padding: clamp(16px, 3vw, 26px);
-        color: #fff4dc;
-        background: #114e4a;
-        border-radius: var(--radius, 12px);
-        display: grid;
-        grid-template-columns: 1fr auto;
-        gap: 8px 12px;
-        align-items: center;
-      }
-      #contact h2 {
-        font:
-          normal clamp(24px, 3.6vw, 33px) / 1.12 Georgia,
-          serif;
-        letter-spacing: -0.5px;
-      }
-      #contact p {
-        font-size: 15px;
-      }
-      #contact img {
-        grid-column: 2;
-        grid-row: 1/4;
-        width: clamp(85px, 15vw, 142px);
-        height: auto;
-      }
-      #contact a {
-        color: #ffd599;
-        text-decoration: none;
-        font-weight: 600;
-      }
-      #contact a:hover {
-        text-decoration: underline;
-      }
-      #contact a:focus-visible {
-        outline-color: #ffd599;
-      }
-      #contact .email {
-        font-size: clamp(19px, 3vw, 25px);
-        width: fit-content;
-        overflow-wrap: anywhere;
-      }
-      #contact nav {
-        grid-column: 1/-1;
-        display: flex;
-        flex-wrap: wrap;
-        gap: 4px 22px;
-        border-top: 1px solid #fff4dc40;
-        padding-top: 12px;
+        font-size: 13px;
         margin-top: 6px;
-        font-size: 14px;
-      }
-      #contact nav a {
-        color: #fff4dc;
-        padding: 4px 0;
-      }
-      details {
-        border-top: 1px solid var(--rule);
-        border-bottom: 1px solid var(--rule);
+        color: var(--muted);
       }
       summary {
-        list-style: none;
         cursor: pointer;
-        display: flex;
-        align-items: center;
-        gap: 10px;
-        padding: 13px 1px;
         font-size: 14px;
-        font-weight: 550;
-      }
-      summary::-webkit-details-marker {
-        display: none;
-      }
-      summary span {
-        font-size: 12px;
-        color: var(--faint);
-        font-weight: 400;
-      }
-      summary svg {
-        width: 17px;
-        color: var(--teal);
-      }
-      summary:after {
-        content: "+";
-        margin-left: auto;
-        font: 19px var(--mono);
-        color: var(--faint);
-      }
-      details[open] summary:after {
-        content: "−";
+        font-weight: 600;
       }
       details p {
-        margin: 0 0 14px;
         max-width: 72ch;
-        font-size: 14px;
+        margin-top: 10px;
       }
-      details a {
-        color: var(--teal);
-      }
-      .location {
-        font: 12px var(--mono);
-        color: var(--faint);
-        margin-right: auto;
+      footer {
+        border-top: 1px solid var(--rule);
+        margin-top: 18px;
+        padding-top: 14px;
         display: flex;
         align-items: center;
-        gap: 5px;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 10px;
       }
-      .location svg {
-        width: 15px;
+      footer h2 {
+        font-size: 13px;
+        font-weight: 500;
+        color: var(--muted);
+        margin-bottom: 3px;
       }
-      @media (max-width: 590px) {
-        header {
-          gap: 10px;
-          grid-template-columns: auto 1fr;
-          margin-top: 14px;
-        }
-        header > img {
-          width: 49px;
-          border-radius: 13px;
-        }
-        h1 {
-          font-size: 29px;
-          letter-spacing: -1px;
-        }
-        header p {
-          font-size: 13px;
-          letter-spacing: -0.28px;
-          line-height: 1.3;
-        }
-        aside {
-          grid-column: 1/-1;
-          justify-self: start;
-        }
-        .rail {
-          grid-template-columns: 1fr 1fr;
-          gap: 14px 0;
-          margin: 20px 0;
-        }
-        .rail li:nth-child(2):after {
-          display: none;
-        }
-        .rail span {
-          font-size: 13px;
-        }
-        .rail b {
-          font-size: 13px;
-        }
-        .work {
-          grid-template-columns: 1fr;
-          gap: 10px;
-        }
-        .work a {
-          display: grid;
-          grid-template-columns: 94px 1fr;
-          gap: 1px 14px;
-          padding: 0;
-        }
-        .work img {
-          grid-row: 1 / 3;
-          align-self: center;
-          margin: 0;
-          border-radius: 7px;
-        }
-        .work b {
-          align-self: end;
-          font-size: 15px;
-        }
-        .work span {
-          font-size: 13px;
-        }
-        h2 {
-          font-size: 17px;
-        }
-        .quote {
-          padding: 13px 16px 16px;
-        }
-        blockquote {
-          max-width: none;
-          margin-top: 9px;
-        }
-        summary span {
-          display: none;
-        }
-        #contact img {
-          grid-row: 1;
-          width: 58px;
-        }
-        #contact p,
-        #contact .email {
-          grid-column: 1/-1;
-        }
-        #contact nav {
-          column-gap: 16px;
-        }
-        .location {
-          width: 100%;
-        }
+      footer a {
+        font-weight: 600;
       }
-      @media (max-width: 370px) {
-        header > img {
-          display: none;
-        }
-        header {
+      footer nav {
+        display: flex;
+        gap: 16px;
+        font-size: 14px;
+      }
+      aside {
+        margin-top: 20px;
+      }
+      @container (max-width:570px) {
+        .jobs {
           grid-template-columns: 1fr;
         }
-        .work a {
-          grid-template-columns: 78px 1fr;
+        .jobs a {
+          display: flex;
+          flex-wrap: wrap;
+          gap: 1px 8px;
+          justify-content: space-between;
+          align-items: baseline;
+          font-size: 14px;
+        }
+        .jobs a + a {
+          border: none;
+          padding-left: 0;
+        }
+        .jobs span {
+          font-size: 12px;
+        }
+        .stamp {
+          top: 5%;
+          right: 4%;
+          width: 19%;
         }
       }
     </style>
   </head>
   <body>
-    <img
-      id="art"
-      src="assets/mithila-to-kathmandu.png"
-      alt="Mithila fish and flowers, Janaki Mandir, terraced hills and the rooftops of Kathmandu"
-    />
     <header>
-      <img src="assets/portrait.png" alt="" />
-      <div>
+      <div class="book">
+        <small>Mithila &nbsp; <span aria-hidden="true">→</span> &nbsp; Kathmandu</small>
         <h1>Anand Shah</h1>
         <p>Backend Engineer &amp; Solutions Architect</p>
       </div>
-      <aside title="Approximate image loads across the profile and this page">
-        <img
-          referrerpolicy="no-referrer"
-          src="https://komarev.com/ghpvc/?username=nomobuilds&amp;color=16645e&amp;style=flat&amp;label=Profile+views"
-          width="121"
-          height="20"
-          alt="Profile views"
-        />
-      </aside>
+      <svg class="stamp" viewBox="0 0 104 104" fill="none" stroke="currentColor" aria-hidden="true">
+        <defs><path id="arc" d="M 52,52 m -36,0 a 36,36 0 1,1 72,0 a 36,36 0 1,1 -72,0" /></defs>
+        <circle cx="52" cy="52" r="48" />
+        <circle cx="52" cy="52" r="45" stroke-dasharray="1 2" />
+        <circle cx="52" cy="52" r="31" />
+        <text
+          font-size="9"
+          letter-spacing="1.85"
+          font-family="monospace"
+          fill="currentColor"
+          stroke="none"
+          font-weight="bold"
+        >
+          <textPath href="#arc" textLength="211" lengthAdjust="spacingAndGlyphs" startOffset="6">
+            NEPAL / BUILDING SINCE 2013 /
+          </textPath>
+        </text>
+        <g transform="translate(52 52)">
+          <path
+            transform="rotate(0)"
+            d="M0 -5 Q-10 -15 0 -26 Q10 -15 0 -5ZM0 -5V-20"
+            stroke-width="1.6"
+          />
+          <path
+            transform="rotate(45)"
+            d="M0 -5 Q-10 -15 0 -26 Q10 -15 0 -5ZM0 -5V-20"
+            stroke-width="1.6"
+          />
+          <path
+            transform="rotate(90)"
+            d="M0 -5 Q-10 -15 0 -26 Q10 -15 0 -5ZM0 -5V-20"
+            stroke-width="1.6"
+          />
+          <path
+            transform="rotate(135)"
+            d="M0 -5 Q-10 -15 0 -26 Q10 -15 0 -5ZM0 -5V-20"
+            stroke-width="1.6"
+          />
+          <path
+            transform="rotate(180)"
+            d="M0 -5 Q-10 -15 0 -26 Q10 -15 0 -5ZM0 -5V-20"
+            stroke-width="1.6"
+          />
+          <path
+            transform="rotate(225)"
+            d="M0 -5 Q-10 -15 0 -26 Q10 -15 0 -5ZM0 -5V-20"
+            stroke-width="1.6"
+          />
+          <path
+            transform="rotate(270)"
+            d="M0 -5 Q-10 -15 0 -26 Q10 -15 0 -5ZM0 -5V-20"
+            stroke-width="1.6"
+          />
+          <path
+            transform="rotate(315)"
+            d="M0 -5 Q-10 -15 0 -26 Q10 -15 0 -5ZM0 -5V-20"
+            stroke-width="1.6"
+          />
+          <circle r="6" fill="currentColor" />
+        </g></svg
+      ><img
+        class="cover"
+        width="2172"
+        height="724"
+        alt="Mithila fish and flowers, Janaki Mandir, terraced hills and the rooftops of Kathmandu"
+        src="assets/mithila-to-kathmandu.png"
+      />
     </header>
-    <ol aria-label="Milestones" class="rail">
-      <li><b>2013</b><span>Started building</span></li>
-      <li><b>2019</b><span>Launched ProtozoaHost</span></li>
-      <li><b>2024</b><span>Started building with AI</span></li>
-      <li><b>Mar 2026</b><span>Got serious about AI</span></li>
-    </ol>
-    <h2>Three companies I founded</h2>
-    <div class="work">
-      <a href="https://nomor.tech/"
-        ><img src="assets/nomor.svg" alt="" width="386" height="163" /><b>Nomor Technology</b
-        ><span>CEO &amp; software engineer</span></a
-      ><a href="https://protozoahost.com/"
-        ><img src="assets/protozoahost.svg" alt="" width="386" height="163" /><b>ProtozoaHost</b
-        ><span>Systems administration &amp; DevOps</span></a
-      ><a href="https://limicreatives.com/"
-        ><img src="assets/limi.svg" alt="" width="386" height="163" /><b>Limi Creatives</b
-        ><span>Creative direction &amp; video</span></a
-      >
-    </div>
-    <section class="quote" id="thoughts">
-      <div class="top mini">
-        <svg
-          class="flower"
-          viewBox="-16 -16 32 32"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="1.5"
-        >
-          <path transform="rotate(0)" d="M0-4Q-7-9 0-15Q7-9 0-4Z" />
-          <path transform="rotate(45)" d="M0-4Q-7-9 0-15Q7-9 0-4Z" />
-          <path transform="rotate(90)" d="M0-4Q-7-9 0-15Q7-9 0-4Z" />
-          <path transform="rotate(135)" d="M0-4Q-7-9 0-15Q7-9 0-4Z" />
-          <path transform="rotate(180)" d="M0-4Q-7-9 0-15Q7-9 0-4Z" />
-          <path transform="rotate(225)" d="M0-4Q-7-9 0-15Q7-9 0-4Z" />
-          <path transform="rotate(270)" d="M0-4Q-7-9 0-15Q7-9 0-4Z" />
-          <path transform="rotate(315)" d="M0-4Q-7-9 0-15Q7-9 0-4Z" />
-          <circle r="4" fill="#ffc46d" /></svg
-        >How I think
-      </div>
-      <blockquote id="line">“Have a grand vision, but not a grand design.”</blockquote>
-      <a id="author" href="credits.html" title="Source and license">— Bill de hÓra</a>
-    </section>
-    <details>
-      <summary>
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-          <path d="M7 6l-6 6 6 6m10-12 6 6-6 6M14 3l-4 18" /></svg
-        >My work on T3 Code <span>Two fixes worth a look</span>
-      </summary>
-      <p>
-        <strong>Two tasks, one reply.</strong> If the task holding the reply got interrupted, both
-        could get stuck. I
-        <a href="https://github.com/pingdotgg/t3code/pull/64606">changed the handoff</a> so the
-        other task could pick it up.
+    <main>
+      <p class="intro">
+        I started building software in 2013 and launched ProtozoaHost in 2019. I still write code,
+        run servers and make videos across the three companies I founded.
       </p>
-      <p>
-        <strong>91 ms to find out nothing had finished.</strong> In
-        <a href="https://github.com/pingdotgg/t3code/issues/58465"
-          >my test with 1,024 running tasks</a
-        >, a different SQLite index brought the median check down to 0.72 ms. The T3 team
-        <a href="https://github.com/pingdotgg/t3code/pull/58485">merged the fix</a>.
-      </p>
-    </details>
-    <section id="contact" aria-labelledby="reach">
-      <h2 id="reach">How to reach me</h2>
-      <img src="assets/letter.svg" alt="" width="132" height="112" />
-      <p>Tell me what you’re building and where you’re stuck.</p>
-      <a class="email" href="mailto:hello@nomor.tech">hello@nomor.tech ↗</a>
-      <nav aria-label="Elsewhere">
-        <span class="location"
-          ><svg fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-            <path d="M12 22S4 14 4 9a8 8 0 1 1 16 0c0 5-8 13-8 13Z" />
-            <circle cx="12" cy="9" r="2.5" /></svg
-          >Kathmandu, Nepal</span
+      <nav aria-label="Companies I founded" class="jobs">
+        <a href="https://nomor.tech/"
+          ><b>Nomor Technology</b><span>CEO &amp; software engineer</span></a
+        ><a href="https://protozoahost.com/"
+          ><b>ProtozoaHost</b><span>Sysadmin &amp; DevOps</span></a
+        ><a href="https://limicreatives.com/"
+          ><b>Limi Creatives</b><span>Creative direction &amp; video</span></a
         >
-        <a href="https://x.com/Shahanandnp">X ↗</a>
-        <a href="https://www.linkedin.com/in/shahanandnp/">LinkedIn ↗</a>
-        <a href="https://nomor.tech/work">Work ↗</a>
       </nav>
-    </section>
+
+      <div id="thoughts">
+        <blockquote id="line">“Have a grand vision, but not a grand design.”</blockquote>
+        <a id="author" href="credits.html" title="Source and license">— Bill de hÓra</a>
+      </div>
+      <details>
+        <summary>My work on T3 Code</summary>
+        <p>
+          <strong>Two tasks, one reply.</strong> If the task holding the reply got interrupted, both
+          could get stuck. I
+          <a href="https://github.com/pingdotgg/t3code/pull/64606">changed the handoff</a> so the
+          other task could pick it up.
+        </p>
+        <p>
+          <strong>91 ms to find out nothing had finished.</strong> In
+          <a href="https://github.com/pingdotgg/t3code/issues/58465"
+            >my test with 1,024 running tasks</a
+          >, a different SQLite index brought the median check down to 0.72 ms. The T3 team
+          <a href="https://github.com/pingdotgg/t3code/pull/58485">merged the fix</a>.
+        </p>
+      </details>
+    </main>
+    <footer id="contact">
+      <div>
+        <h2>How to reach me</h2>
+        <a href="mailto:hello@nomor.tech">hello@nomor.tech ↗</a>
+      </div>
+      <nav aria-label="Elsewhere">
+        <a href="https://x.com/Shahanandnp">X ↗</a
+        ><a href="https://www.linkedin.com/in/shahanandnp/">LinkedIn ↗</a
+        ><a href="https://nomor.tech/work">Work ↗</a>
+      </nav>
+    </footer>
+    <aside title="Approximate image loads across the profile and this page">
+      <img
+        referrerpolicy="no-referrer"
+        src="https://komarev.com/ghpvc/?username=nomobuilds&amp;color=16645e&amp;style=flat&amp;label=Profile+views"
+        width="121"
+        height="20"
+        alt="Profile views"
+      />
+    </aside>
     <script src="quotes.js"></script>
     <script src="quote.js"></script>
   </body>
