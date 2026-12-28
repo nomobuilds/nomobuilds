@@ -8,9 +8,10 @@
 
 [Interactive profile ↗](https://nomobuilds.github.io/nomobuilds/) &nbsp; <img src="https://komarev.com/ghpvc/?username=nomobuilds&amp;color=16645e&amp;style=flat&amp;label=Profile+views" alt="Approximate profile views" title="Approximate image loads across this README and my profile site">
 
-<br clear="right">
-
-![I started building in 2013, launched ProtozoaHost in 2019, started building with AI in 2024 and got serious about it in March 2026.](docs/assets/timeline.svg)
+<picture>
+  <source media="(max-width: 650px)" srcset="docs/assets/timeline-small.svg">
+  <img src="docs/assets/timeline.svg" alt="I started building in 2013, launched ProtozoaHost in 2019, started building with AI in 2024 and got serious about it in March 2026.">
+</picture>
 
 ### Three companies I founded
 
@@ -18,7 +19,12 @@
 | :--- | :--- | :--- |
 | **[Nomor Technology](https://nomor.tech/)**<br>CEO &amp; software engineer | **[ProtozoaHost](https://protozoahost.com/)**<br>Systems administration &amp; DevOps | **[Limi Creatives](https://limicreatives.com/)**<br>Creative direction &amp; video |
 
+<details open>
+<summary><strong>How I think</strong></summary>
+
 [![How I think. When someone says the app is slow, I ask them to show me where they’re waiting. Open the interactive version to read all five thoughts.](docs/assets/how-i-think.svg)](https://nomobuilds.github.io/nomobuilds/#thoughts)
+
+</details>
 
 <details>
 <summary><strong>My work on T3 Code</strong></summary>

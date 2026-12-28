@@ -25,7 +25,7 @@
     <path transform="rotate(315)" d="M0-4Q-7-9 0-15Q7-9 0-4Z"/>
     <circle r="4" fill="#ffc46d"/>
   </g>
-  <text x="84" y="52" font-family="monospace" font-size="23" fill="#a43f20" font-weight="bold" letter-spacing="3">HOW I THINK</text>
+  <text x="84" y="52" font-family="monospace" font-size="23" fill="#a43f20" font-weight="bold" letter-spacing="3">READ AT YOUR OWN PACE ↗</text>
   <g class="thought q0 first" font-family="Georgia,serif" font-size="42" fill="#302c24">
     <text x="34" y="111">“When someone says the app is slow, I ask them</text><text x="34" y="161">to show me where they’re waiting.”</text>
     <text x="955" y="52" font-family="monospace" font-size="22" fill="#a43f20">01 / 05</text>
