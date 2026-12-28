@@ -15,9 +15,26 @@
 
 ### Three companies I founded
 
-| [![Software and AI](docs/assets/nomor.svg)](https://nomor.tech/) | [![Hosting](docs/assets/protozoahost.svg)](https://protozoahost.com/) | [![Marketing and video](docs/assets/limi.svg)](https://limicreatives.com/) |
-| :--- | :--- | :--- |
-| **[Nomor Technology](https://nomor.tech/)**<br>CEO &amp; software engineer | **[ProtozoaHost](https://protozoahost.com/)**<br>Systems administration &amp; DevOps | **[Limi Creatives](https://limicreatives.com/)**<br>Creative direction &amp; video |
+<p>
+  <a href="https://nomor.tech/"><img align="left" width="96" src="docs/assets/nomor.svg" alt="Nomor Technology"></a>
+  <a href="https://nomor.tech/"><strong>Nomor Technology</strong></a><br>
+  CEO &amp; software engineer
+  <br clear="left">
+</p>
+
+<p>
+  <a href="https://protozoahost.com/"><img align="left" width="96" src="docs/assets/protozoahost.svg" alt="ProtozoaHost"></a>
+  <a href="https://protozoahost.com/"><strong>ProtozoaHost</strong></a><br>
+  Sysadmin &amp; DevOps
+  <br clear="left">
+</p>
+
+<p>
+  <a href="https://limicreatives.com/"><img align="left" width="96" src="docs/assets/limi.svg" alt="Limi Creatives"></a>
+  <a href="https://limicreatives.com/"><strong>Limi Creatives</strong></a><br>
+  Creative direction &amp; video
+  <br clear="left">
+</p>
 
 <details open>
 <summary><strong>How I think</strong></summary>
