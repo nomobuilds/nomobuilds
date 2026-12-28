@@ -1,9 +1,6 @@
-<a href="https://nomobuilds.github.io/nomobuilds/">
-  <picture>
-    <source media="(max-width: 650px)" srcset="docs/assets/nepal-mobile.png">
-    <img src="docs/assets/nepal.png" width="100%" alt="Anand Shah — Backend Engineer &amp; Solutions Architect. Building since 2013. My hometown is Janakpur, Nepal. I work in Kathmandu, Nepal. A night painting brings together Janaki Mandir and three ponds, Khurkot Bridge in Sindhuli, and Pashupatinath above the Bagmati.">
-  </picture>
-</a>
+# Anand Shah
+
+**Backend Engineer & Solutions Architect**
 
 I started building software in 2013 and launched ProtozoaHost in 2019. I still write code, run servers and make videos across the three companies I founded.
 
