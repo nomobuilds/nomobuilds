@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 132 112" width="132" height="112">
+  <title>A letter from Kathmandu</title>
+  <g stroke="#185853" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" transform="rotate(-7 66 56)">
+    <path fill="#368581" d="M12 46 63 9q3-2 6 0l51 37v47q0 6-6 6H18q-6 0-6-6Z"/>
+    <rect x="24" y="17" width="84" height="66" rx="4" fill="#fff4dd"/>
+    <path fill="#eeac5a" stroke="#a43f20" d="M50 47a16 16 0 1 1 32 0Z"/>
+    <path fill="#77beb0" d="m24 54 18-13 16 13 22-21 28 21v27H24Z"/>
+    <path fill="#fff4dd" d="m69 44 11-11 12 9-9-2-3 4-4-3Z"/>
+    <path fill="#eaaaa0" d="M12 46 66 79l54-33v47q0 6-6 6H18q-6 0-6-6Z"/>
+    <path fill="#ffd599" d="m14 97 47-32q5-4 10 0l47 32q-2 2-5 2H19q-3 0-5-2Z"/>
+    <path d="M22 93h88" fill="none" stroke="#a43f20" stroke-dasharray="3 5"/>
+    <circle cx="66" cy="73" r="10" fill="#b24426" stroke="#fff4dd"/>
+    <path stroke="#fff4dd" stroke-width="1.5" d="M60 73h12m-6-6v12m-4-10 8 8m0-8-8 8"/>
+  </g>
+</svg>

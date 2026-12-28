@@ -6,7 +6,7 @@
 
 **Backend Engineer &amp; Solutions Architect** in Kathmandu, Nepal
 
-[Interactive profile ↗](https://nomobuilds.github.io/nomobuilds/) &nbsp; <img src="https://komarev.com/ghpvc/?username=nomobuilds&amp;color=16645e&amp;style=flat&amp;label=Profile+views" alt="Approximate profile views" title="Approximate image loads across this README and my profile site">
+<img src="https://komarev.com/ghpvc/?username=nomobuilds&amp;color=16645e&amp;style=flat&amp;label=Profile+views" alt="Approximate profile views" title="Approximate image loads across this README and my profile site">
 
 <picture>
   <source media="(max-width: 650px)" srcset="docs/assets/timeline-small.svg">
@@ -39,7 +39,9 @@
 <details open>
 <summary><strong>How I think</strong></summary>
 
-[![How I think. When someone says the app is slow, I ask them to show me where they’re waiting. Open the interactive version to read all five thoughts.](docs/assets/how-i-think.svg)](https://nomobuilds.github.io/nomobuilds/#thoughts)
+[![“Have a grand vision, but not a grand design.” — Bill de hÓra. Shuffle quotes.](docs/assets/how-i-think.svg)](https://nomobuilds.github.io/nomobuilds/#thoughts)
+
+[Great software is not built, it is grown](https://yoshi389111.github.io/kinokobooks/soft_en/Great_software_is_not_built,_it_is_grown.htm) · [CC BY 3.0 US](https://creativecommons.org/licenses/by/3.0/us/) &nbsp; / &nbsp; [Shuffle 200 lines ↗](https://nomobuilds.github.io/nomobuilds/#thoughts)
 
 </details>
 
@@ -52,6 +54,12 @@
 
 </details>
 
----
+## How to reach me
 
-[Work](https://nomor.tech/work) &nbsp; / &nbsp; [X](https://x.com/Shahanandnp) &nbsp; / &nbsp; [LinkedIn](https://www.linkedin.com/in/shahanandnp/) &nbsp; / &nbsp; [Email](mailto:hello@nomor.tech)
+<a href="mailto:hello@nomor.tech"><img align="right" src="docs/assets/letter.svg" width="92" alt="Email Anand"></a>
+
+Tell me what you’re building and where you’re stuck.
+
+**[hello@nomor.tech](mailto:hello@nomor.tech)**
+
+[X ↗](https://x.com/Shahanandnp) &nbsp; / &nbsp; [LinkedIn ↗](https://www.linkedin.com/in/shahanandnp/) &nbsp; / &nbsp; [Work ↗](https://nomor.tech/work)
