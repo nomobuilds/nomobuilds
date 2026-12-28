@@ -1,0 +1,566 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta
+      name="description"
+      content="Anand Shah, Backend Engineer &amp; Solutions Architect in Kathmandu. Building since 2013."
+    />
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Anand Shah — Backend Engineer &amp; Solutions Architect</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      html {
+        color-scheme: light dark;
+      }
+      body {
+        padding: clamp(12px, 3vw, 32px);
+        margin: 0 auto;
+        max-width: 960px;
+        background: transparent;
+        color: var(--foreground, light-dark(#202d31, #ecede9));
+        font:
+          16px/1.48 -apple-system,
+          BlinkMacSystemFont,
+          "Segoe UI",
+          sans-serif;
+        --faint: color-mix(in srgb, currentColor 64%, transparent);
+        --rule: color-mix(in srgb, currentColor 17%, transparent);
+        --mono: var(--font-mono, "SFMono-Regular", Consolas, monospace);
+        --red: light-dark(#a83918, #ffad79);
+        --teal: light-dark(#11655f, #6fcec2);
+      }
+      a {
+        color: inherit;
+        text-underline-offset: 3px;
+      }
+      a:hover {
+        color: var(--red);
+      }
+      button,
+      summary,
+      a {
+        touch-action: manipulation;
+      }
+      a:focus-visible,
+      button:focus-visible,
+      summary:focus-visible {
+        outline: 3px solid var(--teal);
+        outline-offset: 4px;
+      }
+      #art {
+        display: block;
+        width: 100%;
+        height: auto;
+        border-radius: 12px;
+      }
+      header {
+        display: grid;
+        grid-template-columns: auto 1fr auto;
+        align-items: center;
+        gap: 17px;
+        margin: 19px 0 0;
+      }
+      header > img {
+        width: 79px;
+        border-radius: 20px;
+        display: block;
+      }
+      h1,
+      h2,
+      p {
+        margin: 0;
+      }
+      h1 {
+        font:
+          600 clamp(33px, 5vw, 45px) / 1.06 Georgia,
+          serif;
+        letter-spacing: -1.75px;
+      }
+      header p {
+        font-size: 16px;
+        font-weight: 550;
+        letter-spacing: -0.35px;
+        margin-top: 5px;
+      }
+      aside img {
+        display: block;
+        max-width: 100%;
+        height: auto;
+      }
+      .mini {
+        font: 600 11px/1.3 var(--mono);
+        text-transform: uppercase;
+        letter-spacing: 1.4px;
+      }
+      .rail {
+        display: grid;
+        grid-template-columns: 1.02fr 1.12fr 1fr 1.17fr;
+        list-style: none;
+        padding: 0;
+        margin: 25px 0 26px;
+        gap: 0;
+      }
+      .rail li {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        padding: 0 6px 0 0;
+      }
+      .rail li:after {
+        content: "";
+        position: absolute;
+        top: 31px;
+        left: 5px;
+        right: -2px;
+        border-top: 1px solid var(--rule);
+      }
+      .rail li:last-child:after {
+        display: none;
+      }
+      .rail b {
+        font: 600 14px/20px var(--mono);
+        color: var(--teal);
+      }
+      .rail b:after {
+        position: relative;
+        display: block;
+        content: "";
+        background: currentColor;
+        transform: rotate(45deg);
+        width: 8px;
+        height: 8px;
+        margin: 8px 0 10px 2px;
+        z-index: 1;
+      }
+      .rail li:last-child b {
+        color: var(--red);
+      }
+      .rail span {
+        font-size: 14px;
+        line-height: 1.35;
+      }
+      h2 {
+        display: flex;
+        align-items: center;
+        font-weight: 620;
+        font-size: 18px;
+        letter-spacing: -0.4px;
+        gap: 13px;
+        margin-bottom: 12px;
+      }
+      h2:after {
+        flex: 1;
+        content: "";
+        border-top: 1px solid var(--rule);
+      }
+      .work {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 12px;
+      }
+      .work a {
+        text-decoration: none;
+        display: flex;
+        flex-direction: column;
+        padding: 0 0 4px;
+        gap: 2px;
+        line-height: 1.4;
+      }
+      .work img {
+        width: 100%;
+        height: auto;
+        display: block;
+        margin-bottom: 6px;
+        border-radius: 10px;
+      }
+      .work b {
+        display: flex;
+        justify-content: space-between;
+        gap: 4px;
+        font-size: 16px;
+        letter-spacing: -0.36px;
+      }
+      .work b:after {
+        content: "↗";
+        color: var(--faint);
+        font-weight: 400;
+      }
+      .work span {
+        font-size: 13.5px;
+        color: var(--faint);
+      }
+      .quote {
+        margin: 21px 0 16px;
+        padding: 17px 21px 19px;
+        background: #fcf0d8;
+        color: #302c24;
+        border-radius: var(--radius, 12px);
+        position: relative;
+        overflow: hidden;
+      }
+      .top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 9px;
+        color: #a43f20;
+      }
+      .top > span {
+        display: flex;
+        gap: 9px;
+        align-items: center;
+      }
+      .flower {
+        width: 22px;
+        height: 22px;
+      }
+      .pager {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        font: 12px var(--mono);
+      }
+      button {
+        border: 1px solid #ceb794;
+        background: transparent;
+        color: #72351d;
+        border-radius: 50%;
+        cursor: pointer;
+        width: 33px;
+        height: 33px;
+        display: grid;
+        place-items: center;
+        padding: 0;
+      }
+      button[hidden] {
+        display: none;
+      }
+      button:hover {
+        background: #ffe0b2;
+      }
+      button svg {
+        width: 17px;
+      }
+      blockquote {
+        margin: 8px 0 0;
+        font:
+          normal clamp(21px, 3.27vw, 29px) / 1.24 Georgia,
+          serif;
+        letter-spacing: -0.55px;
+        max-width: 95%;
+        text-wrap: pretty;
+      }
+      details {
+        border-top: 1px solid var(--rule);
+        border-bottom: 1px solid var(--rule);
+      }
+      summary {
+        list-style: none;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 13px 1px;
+        font-size: 14px;
+        font-weight: 550;
+      }
+      summary::-webkit-details-marker {
+        display: none;
+      }
+      summary span {
+        font-size: 12px;
+        color: var(--faint);
+        font-weight: 400;
+      }
+      summary svg {
+        width: 17px;
+        color: var(--teal);
+      }
+      summary:after {
+        content: "+";
+        margin-left: auto;
+        font: 19px var(--mono);
+        color: var(--faint);
+      }
+      details[open] summary:after {
+        content: "−";
+      }
+      details p {
+        margin: 0 0 14px;
+        max-width: 72ch;
+        font-size: 14px;
+      }
+      details a {
+        color: var(--teal);
+      }
+      footer {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        margin: 17px 0 8px;
+        flex-wrap: wrap;
+        font-size: 13px;
+      }
+      footer a {
+        text-decoration: none;
+        font-weight: 550;
+      }
+      footer a:hover {
+        text-decoration: underline;
+      }
+      .location {
+        font: 12px var(--mono);
+        color: var(--faint);
+        margin-right: auto;
+        display: flex;
+        align-items: center;
+        gap: 5px;
+      }
+      .location svg {
+        width: 15px;
+      }
+      @media (max-width: 590px) {
+        header {
+          gap: 10px;
+          grid-template-columns: auto 1fr;
+          margin-top: 14px;
+        }
+        header > img {
+          width: 49px;
+          border-radius: 13px;
+        }
+        h1 {
+          font-size: 29px;
+          letter-spacing: -1px;
+        }
+        header p {
+          font-size: 13px;
+          letter-spacing: -0.28px;
+          line-height: 1.3;
+        }
+        aside {
+          grid-column: 1/-1;
+          justify-self: start;
+        }
+        .rail {
+          grid-template-columns: 1fr 1fr;
+          gap: 14px 0;
+          margin: 20px 0;
+        }
+        .rail li:nth-child(2):after {
+          display: none;
+        }
+        .rail span {
+          font-size: 13px;
+        }
+        .rail b {
+          font-size: 13px;
+        }
+        .work {
+          grid-template-columns: 1fr;
+          gap: 10px;
+        }
+        .work a {
+          display: grid;
+          grid-template-columns: 94px 1fr;
+          gap: 1px 14px;
+          padding: 0;
+        }
+        .work img {
+          grid-row: 1 / 3;
+          align-self: center;
+          margin: 0;
+          border-radius: 7px;
+        }
+        .work b {
+          align-self: end;
+          font-size: 15px;
+        }
+        .work span {
+          font-size: 13px;
+        }
+        h2 {
+          font-size: 17px;
+        }
+        .quote {
+          padding: 13px 16px 16px;
+        }
+        blockquote {
+          max-width: none;
+          margin-top: 9px;
+        }
+        summary span {
+          display: none;
+        }
+        footer {
+          gap: 11px;
+        }
+        .location {
+          width: 100%;
+        }
+      }
+      @media (max-width: 370px) {
+        header > img {
+          display: none;
+        }
+        header {
+          grid-template-columns: 1fr;
+        }
+        .work a {
+          grid-template-columns: 78px 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <img
+      id="art"
+      src="assets/mithila-to-kathmandu.png"
+      alt="Mithila fish and flowers, Janaki Mandir, terraced hills and the rooftops of Kathmandu"
+    />
+    <header>
+      <img src="assets/portrait.png" alt="" />
+      <div>
+        <h1>Anand Shah</h1>
+        <p>Backend Engineer &amp; Solutions Architect</p>
+      </div>
+      <aside title="Approximate image loads across the profile and this page">
+        <img
+          referrerpolicy="no-referrer"
+          src="https://komarev.com/ghpvc/?username=nomobuilds&amp;color=16645e&amp;style=flat&amp;label=Profile+views"
+          width="121"
+          height="20"
+          alt="Profile views"
+        />
+      </aside>
+    </header>
+    <ol aria-label="Milestones" class="rail">
+      <li><b>2013</b><span>Started building</span></li>
+      <li><b>2019</b><span>Launched ProtozoaHost</span></li>
+      <li><b>2024</b><span>Started building with AI</span></li>
+      <li><b>Mar 2026</b><span>Got serious about AI</span></li>
+    </ol>
+    <h2>Three companies I founded</h2>
+    <div class="work">
+      <a href="https://nomor.tech/"
+        ><img src="assets/nomor.svg" alt="" width="386" height="163" /><b>Nomor Technology</b
+        ><span>CEO &amp; software engineer</span></a
+      ><a href="https://protozoahost.com/"
+        ><img src="assets/protozoahost.svg" alt="" width="386" height="163" /><b>ProtozoaHost</b
+        ><span>Systems administration &amp; DevOps</span></a
+      ><a href="https://limicreatives.com/"
+        ><img src="assets/limi.svg" alt="" width="386" height="163" /><b>Limi Creatives</b
+        ><span>Creative direction &amp; video</span></a
+      >
+    </div>
+    <section class="quote" id="thoughts">
+      <div class="top">
+        <span class="mini"
+          ><svg
+            class="flower"
+            viewBox="-16 -16 32 32"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.5"
+          >
+            <path transform="rotate(0)" d="M0-4Q-7-9 0-15Q7-9 0-4Z" />
+            <path transform="rotate(45)" d="M0-4Q-7-9 0-15Q7-9 0-4Z" />
+            <path transform="rotate(90)" d="M0-4Q-7-9 0-15Q7-9 0-4Z" />
+            <path transform="rotate(135)" d="M0-4Q-7-9 0-15Q7-9 0-4Z" />
+            <path transform="rotate(180)" d="M0-4Q-7-9 0-15Q7-9 0-4Z" />
+            <path transform="rotate(225)" d="M0-4Q-7-9 0-15Q7-9 0-4Z" />
+            <path transform="rotate(270)" d="M0-4Q-7-9 0-15Q7-9 0-4Z" />
+            <path transform="rotate(315)" d="M0-4Q-7-9 0-15Q7-9 0-4Z" />
+            <circle r="4" fill="#ffc46d" /></svg
+          >How I think</span
+        >
+        <div class="pager">
+          <span id="idx">01 / 05</span
+          ><button hidden type="button" aria-label="Next thought" title="Next thought" id="next">
+            <svg viewBox="0 0 22 22" stroke="currentColor" fill="none" stroke-width="1.8">
+              <path d="M3 11h16m-7-7 7 7-7 7" />
+            </svg>
+          </button>
+        </div>
+      </div>
+      <blockquote id="line" aria-live="polite">
+        “When someone says the app is slow, I ask them to show me where they’re waiting.”
+      </blockquote>
+    </section>
+    <details>
+      <summary>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M7 6l-6 6 6 6m10-12 6 6-6 6M14 3l-4 18" /></svg
+        >My work on T3 Code <span>Two fixes worth a look</span>
+      </summary>
+      <p>
+        <strong>Two tasks, one reply.</strong> If the task holding the reply got interrupted, both
+        could get stuck. I
+        <a href="https://github.com/pingdotgg/t3code/pull/64606">changed the handoff</a> so the
+        other task could pick it up.
+      </p>
+      <p>
+        <strong>91 ms to find out nothing had finished.</strong> In
+        <a href="https://github.com/pingdotgg/t3code/issues/58465"
+          >my test with 1,024 running tasks</a
+        >, a different SQLite index brought the median check down to 0.72 ms. The T3 team
+        <a href="https://github.com/pingdotgg/t3code/pull/58485">merged the fix</a>.
+      </p>
+    </details>
+    <footer>
+      <span class="location"
+        ><svg fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+          <path d="M12 22S4 14 4 9a8 8 0 1 1 16 0c0 5-8 13-8 13Z" />
+          <circle cx="12" cy="9" r="2.5" /></svg
+        >Kathmandu, Nepal</span
+      >
+      <a href="https://nomor.tech/work">Work ↗</a><a href="https://x.com/Shahanandnp">X ↗</a
+      ><a href="https://www.linkedin.com/in/shahanandnp/">LinkedIn ↗</a
+      ><a href="mailto:hello@nomor.tech">Email ↗</a>
+    </footer>
+    <script>
+      const thoughts = [
+        "When someone says the app is slow, I ask them to show me where they’re waiting.",
+        "Before I fix a bug, I want to know how to break it again.",
+        "I like to stop a task halfway through and see what the next person has to deal with.",
+        "If we can fix it upstream, why carry the same patch through every update?",
+        "Once the tests pass, I go back and try the thing that annoyed me in the first place.",
+      ];
+      const key = "nomobuilds.thought.v1";
+      let index = Math.floor(Math.random() * thoughts.length);
+      try {
+        const last = localStorage.getItem(key);
+        if (
+          last !== null &&
+          Number.isInteger(Number(last)) &&
+          Number(last) >= 0 &&
+          Number(last) < thoughts.length
+        ) {
+          index = (Number(last) + 1) % thoughts.length;
+        }
+      } catch {
+        // Without browser storage, use the random starting point.
+      }
+      function paint() {
+        const number = (n) => String(n).padStart(2, "0");
+        document.getElementById("idx").textContent =
+          number(index + 1) + " / " + number(thoughts.length);
+        document.getElementById("line").textContent = "“" + thoughts[index] + "”";
+        try {
+          localStorage.setItem(key, String(index));
+        } catch {
+          // The button still works when storage is blocked.
+        }
+      }
+      paint();
+      document.getElementById("next").hidden = false;
+      document.getElementById("next").onclick = () => {
+        index = (index + 1) % thoughts.length;
+        paint();
+      };
+    </script>
+  </body>
+</html>
