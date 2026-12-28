@@ -1,7 +1,7 @@
 <a href="https://nomobuilds.github.io/nomobuilds/">
   <picture>
     <source media="(max-width: 650px)" srcset="docs/assets/nepal-mobile.png">
-    <img src="docs/assets/nepal.png" width="100%" alt="Anand Shah — Backend Engineer &amp; Solutions Architect. Building since 2013. An evening painting of Nepal, from the lamps of Janaki Mandir in Mithila to the pagoda rooftops of Kathmandu.">
+    <img src="docs/assets/nepal.png" width="100%" alt="Anand Shah — Backend Engineer &amp; Solutions Architect. Building since 2013. My hometown is Janakpur, Nepal. I work in Kathmandu, Nepal. A night painting links Janaki Mandir, the lotus pond and mountain rivers to Swayambhu and Pashupatinath.">
   </picture>
 </a>
 

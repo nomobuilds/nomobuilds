@@ -55,7 +55,7 @@
         isolation: isolate;
         overflow: hidden;
         border-radius: 1.2cqw;
-        background: linear-gradient(180deg, #111e39, #25365a 29%, #405d8e 42%);
+        background: linear-gradient(180deg, #050e22, #09234c 33%, #08172c 68%);
         color: #fff1d7;
       }
       .book {
@@ -86,25 +86,65 @@
       .stars {
         position: absolute;
         width: 23%;
-        top: 6%;
+        top: 3cqw;
         right: 21%;
       }
       .stamp {
         position: absolute;
         right: 5%;
-        top: 8%;
+        top: 4cqw;
         width: 16%;
         color: #ffca8c;
         transform: rotate(13deg);
+      }
+      .panorama {
+        display: block;
+        cursor: zoom-in;
+        margin-top: 0.4cqw;
+      }
+      .panorama:focus-visible {
+        outline: 3px solid #ffca8c;
+        outline-offset: -4px;
       }
       .cover {
         display: block;
         width: 100%;
         height: auto;
-        margin-top: -1cqw;
-        position: relative;
-        z-index: -1;
-        mask-image: linear-gradient(transparent, #000 7%);
+        mask-image: linear-gradient(transparent, #000 6%, #000 94%, transparent);
+      }
+      .route {
+        display: flex;
+        gap: 2.6cqw;
+        padding: 1.2cqw 4cqw 2.6cqw;
+        align-items: center;
+        background: #08172c;
+      }
+      .place {
+        display: flex;
+        gap: 1.2cqw;
+        align-items: center;
+        font:
+          max(14px, 2.85cqw) / 1.2 Georgia,
+          serif;
+        letter-spacing: -0.02em;
+      }
+      .place small {
+        display: block;
+        color: #ffca8c;
+        font:
+          bold max(9px, 1.38cqw) / 1.65 ui-monospace,
+          monospace;
+        text-transform: uppercase;
+        letter-spacing: 0.13em;
+      }
+      .place svg {
+        width: 3.7cqw;
+        color: #ffca8c;
+      }
+      .trail {
+        flex: 1;
+        min-width: 0;
+        color: #ffca8c;
       }
       .intro {
         font-size: clamp(14px, 2.32cqw, 17px);
@@ -209,9 +249,26 @@
           font-size: 12px;
         }
         .stamp {
-          top: 5%;
+          top: 3cqw;
           right: 4%;
           width: 19%;
+        }
+      }
+      @container (max-width: 450px) {
+        .route {
+          justify-content: space-between;
+          padding-block: 2cqw 3.5cqw;
+        }
+        .place svg {
+          width: 5cqw;
+        }
+        .trail {
+          display: none;
+        }
+      }
+      @container (max-width: 290px) {
+        .place svg {
+          display: none;
         }
       }
     </style>
@@ -303,13 +360,58 @@
           />
           <circle r="6" fill="currentColor" />
         </g></svg
-      ><img
-        class="cover"
-        width="2172"
-        height="724"
-        alt="At dusk, lamps glow by a Mithila fish mural and Janaki Mandir. A cyclist crosses a bridge toward the lit pagodas of Kathmandu."
-        src="assets/mithila-to-kathmandu.png"
-      />
+      ><a class="panorama" href="assets/mithila-to-kathmandu.png" title="Open the full painting"
+        ><img
+          class="cover"
+          width="2172"
+          height="724"
+          alt="Janakpur at blue hour. Maithili women sit beside lamps, makhana and lotus flowers at Janaki Mandir. Across the river, Swayambhu and Pashupatinath rise above Kathmandu."
+          src="assets/mithila-to-kathmandu.png"
+      /></a>
+      <div class="route">
+        <div class="place">
+          <svg
+            viewBox="0 0 32 40"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.7"
+            aria-hidden="true"
+          >
+            <path d="M16 38C13 34 2 24 2 16a14 14 0 1 1 28 0c0 8-11 18-14 22Z" />
+            <path d="m8 16 8-7 8 7m-14-2v8h12v-8m-8 8v-5h4v5" />
+          </svg>
+          <div><small>Hometown</small>Janakpur, Nepal</div>
+        </div>
+        <svg
+          class="trail"
+          viewBox="0 0 280 36"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.5"
+          aria-hidden="true"
+        >
+          <path stroke-dasharray="3 5" d="M5 20C45 -7 66 36 112 19 M168 19C210 3 238 34 275 14" />
+          <circle cx="4" cy="20" r="2.5" />
+          <circle cx="276" cy="14" r="2.5" />
+          <path
+            d="M140 30Q126 16 140 3Q154 16 140 30ZM134 14Q129 10 120 11Q121 27 140 30Q159 27 160 11Q151 10 146 14M120 30H160"
+          />
+        </svg>
+        <div class="place">
+          <svg
+            viewBox="0 0 32 40"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.7"
+            aria-hidden="true"
+          >
+            <path d="M16 38C13 34 2 24 2 16a14 14 0 1 1 28 0c0 8-11 18-14 22Z" />
+            <rect x="8" y="11" width="16" height="10" rx="1.5" />
+            <path d="M6 23h20" />
+          </svg>
+          <div><small>Where I work</small>Kathmandu, Nepal</div>
+        </div>
+      </div>
     </header>
     <main>
       <p class="intro">
